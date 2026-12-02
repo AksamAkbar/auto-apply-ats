@@ -13,7 +13,7 @@ from ..config import (
 from .ats_scorer import analyze_job_keywords
 from .resume_tailorer import tailor_resume_for_job
 from .pdf_generator import generate_ats_pdf
-from .live_fetcher import fetch_all_live_jobs
+from .live_fetcher import fetch_all_live_jobs, extract_experience_requirement
 from ..database import (
     save_job, record_skill_gaps, calculate_location_priority,
     prune_stale_unapplied_jobs
@@ -24,33 +24,25 @@ def generate_job_id(title: str, company: str, location: str) -> str:
     return hashlib.md5(raw.encode('utf-8')).hexdigest()[:12]
 
 def is_experience_eligible(exp_text: str, title: str, description: str) -> bool:
-    title_lower = title.lower()
-    full_text = f"{exp_text} {title} {description}".lower()
-    
-    # Strictly reject senior / lead / manager / principal / director / 3+ to 10+ years
+    title_lower = (title or "").lower()
+
+    # Strictly reject senior / lead / manager / principal / director / level-II+ titles
     disqualifiers = [
         "senior", "sr.", "sr ", "lead", "principal", "manager", "director", "head of",
-        "vp", "chief", "architect", "staff", "l3", "l4", "l5", " 3+", " 4+", " 5+",
-        "key account", "enterprise account", "regional"
+        "vp", "vice president", "avp", "chief", "architect", "staff", "l3", "l4", "l5",
+        " 3+", " 4+", " 5+", "key account", "enterprise account", "regional"
     ]
     if any(d in title_lower for d in disqualifiers):
-        # Allow only if explicitly junior, associate, or trainee
         if not any(a in title_lower for a in ["junior", "associate", "trainee", "entry", "intern"]):
             if "account manager" not in title_lower or any(s in title_lower for s in ["senior", "sr.", "key account", "enterprise", "regional", "director"]):
                 return False
 
-    # Check for experience mentions like "3+ years", "4-6 years", "5 years", "8+ years"
-    high_exp_patterns = [
-        r'\b[3-9]\+?\s*(?:to\s*\d+\s*)?years?',
-        r'\b1[0-9]\+?\s*years?',
-        r'\b(?:3|4|5|6|7|8|9)\s*-\s*\d+\s*years?',
-        r'\b[3-9]\s*plus\s*years?'
-    ]
-    for pattern in high_exp_patterns:
-        if re.search(pattern, full_text):
-            return False
+    # Reject Level II / III / IV titles (e.g. Business Analyst II, Account Manager II)
+    if re.search(r'\b(?:ii|iii|iv|v)\b', title_lower):
+        return False
 
-    return True
+    ok, _ = extract_experience_requirement(title, description, explicit_exp=exp_text)
+    return ok
 
 def is_education_eligible(description: str) -> bool:
     desc_lower = description.lower()
@@ -696,13 +688,13 @@ def _process_candidate_pool(pool: List[Dict[str, Any]], max_results: int, is_liv
             "title": title,
             "company": raw_job.get("company", ""),
             "location": location,
-            "description": description[:2200],
+            "description": description[:4500],
             "url": raw_job.get("url", "#"),
             "source": raw_job.get("source", "Live ATS"),
             "posted_date": posted_date,
             "days_ago": days_ago,
             "is_hot": is_hot,
-            "experience_req": raw_job.get("experience_req", "0-2 Years"),
+            "experience_req": raw_job.get("experience_req") or "Not Specified (Check Portal)",
             "baseline_score": baseline_score,
             "tailored_score": tailored_score,
             "status": "ready_for_review",

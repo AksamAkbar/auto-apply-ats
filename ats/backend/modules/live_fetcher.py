@@ -1,13 +1,15 @@
 import concurrent.futures
 import html
+import json
 import os
 import re
-from datetime import datetime, timezone
+import time
+from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
 import requests
 
-USER_AGENT = "AutoApplyATS/2.0 (Live Job Discovery)"
+USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
 REQUEST_TIMEOUT = 10
 
 # Verified public Greenhouse company boards (India, GCC, Remote/APAC/Global)
@@ -66,6 +68,65 @@ ASHBY_BOARDS: List[Tuple[str, str]] = [
     ("ElevenLabs", "elevenlabs"),
 ]
 
+# Verified public Workday career sites
+WORKDAY_BOARDS: List[Tuple[str, str, str]] = [
+    ("Accenture", "https://accenture.wd103.myworkdayjobs.com/wday/cxs/accenture/AccentureCareers/jobs", "https://accenture.wd103.myworkdayjobs.com/en-US/AccentureCareers"),
+    ("Barclays", "https://barclays.wd3.myworkdayjobs.com/wday/cxs/barclays/External_Career_Site_Barclays/jobs", "https://barclays.wd3.myworkdayjobs.com/en-US/External_Career_Site_Barclays"),
+    ("Citi", "https://citi.wd5.myworkdayjobs.com/wday/cxs/citi/2/jobs", "https://citi.wd5.myworkdayjobs.com/en-US/2"),
+]
+
+LINKEDIN_SEARCH_QUERIES: List[Tuple[str, str]] = [
+    ("Data Analyst", "Bengaluru, Karnataka, India"),
+    ("Business Analyst", "Bengaluru, Karnataka, India"),
+    ("Pricing Analyst", "Bengaluru, Karnataka, India"),
+    ("Data Analyst", "Kerala, India"),
+    ("Business Analyst", "Kerala, India"),
+    ("Data Analyst", "Mumbai, Maharashtra, India"),
+    ("Business Analyst", "Hyderabad, Telangana, India"),
+    ("Operations Analyst", "Chennai, Tamil Nadu, India"),
+    ("Data Analyst", "Dubai, United Arab Emirates"),
+    ("Business Analyst", "Dubai, United Arab Emirates"),
+    ("Pricing Analyst", "Dubai, United Arab Emirates"),
+    ("Operations Analyst", "Dubai, United Arab Emirates"),
+    ("Reporting Analyst", "Dubai, United Arab Emirates"),
+    ("BI Analyst", "Dubai, United Arab Emirates"),
+    ("Revenue Analyst", "Dubai, United Arab Emirates"),
+    ("Account Manager", "Dubai, United Arab Emirates"),
+    ("Data Analyst", "Abu Dhabi, United Arab Emirates"),
+    ("Business Analyst", "United Arab Emirates"),
+]
+
+BAYT_SEARCH_URLS: List[str] = [
+    "https://www.bayt.com/en/uae/jobs/data-analyst-jobs/",
+    "https://www.bayt.com/en/uae/jobs/business-analyst-jobs/",
+    "https://www.bayt.com/en/uae/jobs/pricing-analyst-jobs/",
+    "https://www.bayt.com/en/uae/jobs/operations-analyst-jobs/",
+    "https://www.bayt.com/en/uae/jobs/reporting-analyst-jobs/",
+    "https://www.bayt.com/en/uae/jobs/account-manager-jobs/",
+    "https://www.bayt.com/en/uae/jobs/entry-level-analyst-jobs/",
+    "https://www.bayt.com/en/uae/jobs/graduate-jobs/",
+]
+
+TALENT_SEARCH_QUERIES: List[Tuple[str, str, str]] = [
+    ("https://in.talent.com", "data analyst", "Bengaluru"),
+    ("https://in.talent.com", "business analyst", "Bengaluru"),
+    ("https://in.talent.com", "data analyst", "Kochi"),
+    ("https://in.talent.com", "business analyst", "Mumbai"),
+    ("https://in.talent.com", "data analyst", "Hyderabad"),
+    ("https://ae.talent.com", "data analyst", "Dubai"),
+    ("https://ae.talent.com", "business analyst", "Dubai"),
+    ("https://ae.talent.com", "pricing analyst", "Dubai"),
+    ("https://ae.talent.com", "operations analyst", "Dubai"),
+    ("https://ae.talent.com", "reporting analyst", "Dubai"),
+    ("https://ae.talent.com", "account manager", "Dubai"),
+]
+
+INTERNSHALA_SEARCH_URLS: List[str] = [
+    "https://internshala.com/jobs/data-analytics-jobs/",
+    "https://internshala.com/jobs/business-analytics-jobs/",
+    "https://internshala.com/jobs/operations-jobs/",
+]
+
 
 def strip_html(raw_html: str) -> str:
     if not raw_html:
@@ -90,6 +151,122 @@ def parse_iso_days_ago(iso_str: str, now_utc: datetime) -> Tuple[int, str]:
         return 99, now_utc.strftime("%Y-%m-%d")
 
 
+def parse_relative_days_ago(text: str, now_utc: datetime) -> Tuple[int, str]:
+    t = (text or "").lower().strip()
+    if not t:
+        return 99, now_utc.strftime("%Y-%m-%d")
+    if any(k in t for k in ("today", "just now", "few hours", "hour ago", "hours ago", "minutes ago")):
+        return 0, now_utc.strftime("%Y-%m-%d")
+    if "yesterday" in t:
+        dt = now_utc - timedelta(days=1)
+        return 1, dt.strftime("%Y-%m-%d")
+    m = re.search(r"(\d+)\s*\+?\s*day", t)
+    if m:
+        d = int(m.group(1))
+        dt = now_utc - timedelta(days=d)
+        return d, dt.strftime("%Y-%m-%d")
+    return 99, now_utc.strftime("%Y-%m-%d")
+
+
+def extract_experience_requirement(
+    title: str,
+    description: str,
+    explicit_exp: str = "",
+    seniority: str = "",
+) -> Tuple[bool, str]:
+    """
+    Strictly inspects explicit experience text, seniority, title, and JD body.
+    Returns (is_eligible_0_to_2_years, normalized_experience_label).
+    """
+    t_lower = (title or "").lower()
+    s_lower = (seniority or "").lower()
+    exp_lower = (explicit_exp or "").lower()
+    desc_lower = (description or "").lower()
+
+    # 1. Reject senior/mid-senior LinkedIn or ATS seniority tags
+    if any(tag in s_lower for tag in ("mid-senior", "director", "executive")):
+        return False, seniority.strip()
+
+    # 2. Check explicit experience field first (e.g., Internshala "No experience required", "0-2 years", "3-5 years")
+    if exp_lower:
+        if any(f in exp_lower for f in ("no experience", "fresher", "0 year", "0-1", "0 - 1", "0-2", "0 - 2", "1-2", "1 - 2")):
+            return True, explicit_exp.strip()
+        m_exp = re.search(r"(\d+)\s*(?:-|to|–)?\s*(\d+)?\s*(\+)?\s*(?:years?|yrs?)", exp_lower)
+        if m_exp:
+            lo = int(m_exp.group(1))
+            hi = int(m_exp.group(2)) if m_exp.group(2) else None
+            plus = bool(m_exp.group(3))
+            if lo >= 3 or (hi is not None and hi >= 3) or (plus and lo >= 2):
+                return False, explicit_exp.strip()
+            return True, explicit_exp.strip()
+
+    # 3. Scan JD text for explicit experience year requirements (0..15 yrs range to skip company history like "100 years")
+    combined = f"{title} {description}".lower()
+    # Strip misleading company-age phrases before scanning years
+    cleaned = re.sub(r"\b(?:over|more than|for)\s+\d{2,3}\s+years?\b", " ", combined)
+
+    # Reject explicit minimum-3+ phrases
+    if re.search(r"(?:minimum|min\.?|at\s+least)\s+(?:of\s+)?(?:[3-9]|1[0-9])\s*\+?\s*(?:years?|yrs?)", cleaned):
+        return False, "3+ Years Required"
+
+    exp_matches = re.findall(
+        r"\b(\d{1,2})\s*(?:(?:-|to|–)\s*(\d{1,2})|\+)?\s*(?:years?|yrs?)\b",
+        cleaned,
+    )
+    # Also capture explicit "+" without space like "3+years" or "2+ yrs"
+    plus_matches = re.findall(r"\b(\d{1,2})\+\s*(?:years?|yrs?)\b", cleaned)
+
+    for num_str in plus_matches:
+        val = int(num_str)
+        if 2 <= val <= 18:
+            return False, f"{val}+ Years"
+
+    found_eligible_labels: List[str] = []
+    for lo_str, hi_str in exp_matches:
+        lo = int(lo_str)
+        hi = int(hi_str) if hi_str else None
+        if lo > 18 or (hi is not None and hi > 18):
+            continue  # Likely company age or unrelated figure
+        # Check if this mention is actually about work experience vs generic duration ("within 5 years" etc.)
+        if lo >= 3 and hi is None:
+            # Verify whether it's in an experience/qualification context
+            pat = re.compile(
+                rf"(?:experience|exp|minimum|min|at least|with|requiring|have|background|track record|proven|prefer)[^.\n]{{0,45}}\b{lo}\s*\+?\s*(?:years?|yrs?)"
+                rf"|\b{lo}\s*\+?\s*(?:years?|yrs?)\s*(?:of\s+)?(?:experience|exp|in\s+|working|hands-on)",
+                re.I,
+            )
+            if pat.search(cleaned):
+                return False, f"{lo}+ Years"
+            # Even without nearby keyword, if JD has a standalone bullet like "5 years data analysis" reject
+            if re.search(rf"(?:^|[•\-\n])\s*{lo}\s*\+?\s*(?:years?|yrs?)\b", cleaned):
+                return False, f"{lo}+ Years"
+        elif hi is not None:
+            if lo >= 3 or hi >= 3:
+                return False, f"{lo}-{hi} Years"
+            if lo <= 2 and hi <= 2:
+                found_eligible_labels.append(f"{lo}-{hi} Years")
+        else:
+            if lo in (0, 1, 2):
+                found_eligible_labels.append(f"{lo} Year{'s' if lo != 1 else ''}")
+
+    if found_eligible_labels:
+        # Prefer explicit ranges like "0-2 Years" or "1-2 Years"
+        ranges = [lbl for lbl in found_eligible_labels if "-" in lbl]
+        return True, (ranges[0] if ranges else found_eligible_labels[0])
+
+    if any(k in cleaned for k in ("fresher", "fresh graduate", "new grad", "no prior experience", "no experience required")):
+        return True, "Fresher / 0-1 Year"
+
+    if "entry level" in s_lower or "internship" in s_lower or any(k in t_lower for k in ("junior", "trainee", "intern", "entry", "graduate")):
+        return True, "Entry Level (0-2 Yrs)"
+
+    # If LinkedIn seniority is "Associate" with NO 0-2 yrs confirmed, or no experience stated at all:
+    if "associate" in s_lower:
+        return True, "Associate (Exp. Not Specified)"
+
+    return True, "Not Specified (Check Portal)"
+
+
 def fetch_greenhouse_board(company: str, slug: str, max_age_days: int) -> List[Dict[str, Any]]:
     url = f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true"
     now_utc = datetime.now(timezone.utc)
@@ -102,16 +279,20 @@ def fetch_greenhouse_board(company: str, slug: str, max_age_days: int) -> List[D
             date_str = job.get("first_published") or job.get("updated_at") or ""
             days_ago, posted_date = parse_iso_days_ago(date_str, now_utc)
             if days_ago > max_age_days:
-                # Also check updated_at if first_published wasn't set or was older bump
                 upd_days, upd_date = parse_iso_days_ago(job.get("updated_at", ""), now_utc)
                 if upd_days > max_age_days:
                     continue
                 days_ago, posted_date = upd_days, upd_date
 
+            title = (job.get("title") or "").strip()
             loc_name = (job.get("location") or {}).get("name") or "Remote"
             desc = strip_html(job.get("content", ""))
+            ok, exp_label = extract_experience_requirement(title, desc)
+            if not ok:
+                continue
+
             results.append({
-                "title": (job.get("title") or "").strip(),
+                "title": title,
                 "company": company,
                 "location": loc_name.strip(),
                 "description": desc,
@@ -119,7 +300,7 @@ def fetch_greenhouse_board(company: str, slug: str, max_age_days: int) -> List[D
                 "source": f"{company} Careers (Greenhouse)",
                 "posted_date": posted_date,
                 "days_ago": days_ago,
-                "experience_req": "0-2 Years",
+                "experience_req": exp_label,
             })
     except Exception:
         pass
@@ -146,6 +327,7 @@ def fetch_lever_board(company: str, slug: str, max_age_days: int) -> List[Dict[s
             if days_ago > max_age_days:
                 continue
 
+            title = (job.get("text") or "").strip()
             cats = job.get("categories") or {}
             loc_name = cats.get("location") or ", ".join(cats.get("allLocations") or []) or "India"
             desc_parts = [job.get("descriptionPlain") or ""]
@@ -153,8 +335,12 @@ def fetch_lever_board(company: str, slug: str, max_age_days: int) -> List[Dict[s
                 desc_parts.append(f"{lst.get('text', '')}: {strip_html(lst.get('content', ''))}")
             desc = re.sub(r"\s+", " ", " ".join(desc_parts)).strip()
 
+            ok, exp_label = extract_experience_requirement(title, desc)
+            if not ok:
+                continue
+
             results.append({
-                "title": (job.get("text") or "").strip(),
+                "title": title,
                 "company": company,
                 "location": loc_name.strip(),
                 "description": desc,
@@ -162,7 +348,7 @@ def fetch_lever_board(company: str, slug: str, max_age_days: int) -> List[Dict[s
                 "source": f"{company} Careers (Lever)",
                 "posted_date": dt.strftime("%Y-%m-%d"),
                 "days_ago": days_ago,
-                "experience_req": "0-2 Years",
+                "experience_req": exp_label,
             })
     except Exception:
         pass
@@ -182,12 +368,17 @@ def fetch_ashby_board(company: str, slug: str, max_age_days: int) -> List[Dict[s
             if days_ago > max_age_days:
                 continue
 
+            title = (job.get("title") or "").strip()
             loc_name = job.get("location") or "Remote"
             if job.get("isRemote") and "remote" not in loc_name.lower():
                 loc_name = f"Remote ({loc_name})"
             desc = strip_html(job.get("descriptionHtml") or job.get("descriptionPlain") or "")
+            ok, exp_label = extract_experience_requirement(title, desc)
+            if not ok:
+                continue
+
             results.append({
-                "title": (job.get("title") or "").strip(),
+                "title": title,
                 "company": company,
                 "location": loc_name.strip(),
                 "description": desc,
@@ -195,10 +386,307 @@ def fetch_ashby_board(company: str, slug: str, max_age_days: int) -> List[Dict[s
                 "source": f"{company} Careers (Ashby)",
                 "posted_date": posted_date,
                 "days_ago": days_ago,
-                "experience_req": "0-2 Years",
+                "experience_req": exp_label,
             })
     except Exception:
         pass
+    return results
+
+
+def fetch_amazon_jobs(max_age_days: int) -> List[Dict[str, Any]]:
+    """Fetches real India & UAE analyst openings from Amazon's official search.json API."""
+    now_utc = datetime.now(timezone.utc)
+    results: List[Dict[str, Any]] = []
+    for query in ("Analyst", "Business Analyst", "Data Analyst"):
+        try:
+            resp = requests.get(
+                "https://www.amazon.jobs/en/search.json",
+                params={
+                    "base_query": query,
+                    "country[]": ["IND", "ARE"],
+                    "result_limit": 20,
+                    "sort": "recent",
+                },
+                timeout=REQUEST_TIMEOUT,
+                headers={"User-Agent": USER_AGENT},
+            )
+            if resp.status_code != 200:
+                continue
+            for job in resp.json().get("jobs", []):
+                posted_raw = (job.get("posted_date") or "").strip()
+                posted_clean = re.sub(r"\s+", " ", posted_raw)
+                try:
+                    dt = datetime.strptime(posted_clean, "%B %d, %Y").replace(tzinfo=timezone.utc)
+                    days_ago = max(0, (now_utc - dt).days)
+                    posted_date = dt.strftime("%Y-%m-%d")
+                except Exception:
+                    continue
+                if days_ago > max_age_days:
+                    continue
+
+                title = (job.get("title") or "").strip()
+                desc = " ".join([
+                    strip_html(job.get("description") or ""),
+                    strip_html(job.get("basic_qualifications") or ""),
+                    strip_html(job.get("preferred_qualifications") or ""),
+                ]).strip()
+                ok, exp_label = extract_experience_requirement(title, desc)
+                if not ok:
+                    continue
+
+                loc = (job.get("normalized_location") or job.get("location") or "").strip()
+                job_path = job.get("job_path") or ""
+                results.append({
+                    "title": title,
+                    "company": "Amazon",
+                    "location": loc,
+                    "description": desc,
+                    "url": f"https://www.amazon.jobs{job_path}" if job_path.startswith("/") else job_path,
+                    "source": "Amazon Careers",
+                    "posted_date": posted_date,
+                    "days_ago": days_ago,
+                    "experience_req": exp_label,
+                })
+        except Exception:
+            continue
+    return results
+
+
+def fetch_workday_board(company: str, api_url: str, base_portal_url: str, max_age_days: int) -> List[Dict[str, Any]]:
+    now_utc = datetime.now(timezone.utc)
+    results: List[Dict[str, Any]] = []
+    base_host = api_url.split("/wday/")[0]
+    cxs_prefix = api_url.rsplit("/jobs", 1)[0]
+
+    for search_text in ("Data Analyst", "Business Analyst", "Pricing Analyst"):
+        try:
+            resp = requests.post(
+                api_url,
+                json={"limit": 10, "offset": 0, "searchText": search_text},
+                timeout=REQUEST_TIMEOUT,
+                headers={"Content-Type": "application/json", "User-Agent": USER_AGENT},
+            )
+            if resp.status_code != 200:
+                continue
+            for post in resp.json().get("jobPostings", []):
+                posted_on = post.get("postedOn") or ""
+                days_ago, posted_date = parse_relative_days_ago(posted_on, now_utc)
+                if days_ago > max_age_days:
+                    continue
+                ext_path = post.get("externalPath") or ""
+                loc_text = (post.get("locationsText") or "").strip()
+                title = (post.get("title") or "").strip()
+
+                # Fetch Workday detail JSON for real JD & experience
+                desc = ""
+                if ext_path:
+                    try:
+                        d_resp = requests.get(
+                            f"{cxs_prefix}{ext_path}",
+                            timeout=REQUEST_TIMEOUT,
+                            headers={"User-Agent": USER_AGENT},
+                        )
+                        if d_resp.status_code == 200:
+                            info = d_resp.json().get("jobPostingInfo") or {}
+                            desc = strip_html(info.get("jobDescription") or "")
+                            if not loc_text:
+                                loc_text = info.get("location") or ""
+                    except Exception:
+                        pass
+
+                if not desc:
+                    continue
+                ok, exp_label = extract_experience_requirement(title, desc)
+                if not ok:
+                    continue
+
+                results.append({
+                    "title": title,
+                    "company": company,
+                    "location": loc_text or "India",
+                    "description": desc,
+                    "url": f"{base_portal_url}{ext_path}",
+                    "source": f"{company} Careers (Workday)",
+                    "posted_date": posted_date,
+                    "days_ago": days_ago,
+                    "experience_req": exp_label,
+                })
+        except Exception:
+            continue
+    return results
+
+
+def fetch_bayt_uae_jobs(max_age_days: int) -> List[Dict[str, Any]]:
+    """Fetches real UAE/Dubai job postings from Bayt.com using Schema.org JobPosting JSON-LD."""
+    now_utc = datetime.now(timezone.utc)
+    seen_urls = set()
+    detail_urls: List[str] = []
+
+    for search_url in BAYT_SEARCH_URLS:
+        try:
+            resp = requests.get(search_url, timeout=REQUEST_TIMEOUT, headers={"User-Agent": USER_AGENT})
+            if resp.status_code != 200:
+                continue
+            cards = re.findall(r'<li[^>]*data-job-id="(\d+)"[^>]*>(.*?)</li>', resp.text, re.S)
+            for _, card in cards[:12]:
+                dt_m = re.search(r'(\d+\s*(?:day|days|hour|hours)|today|yesterday)', card, re.I)
+                if dt_m:
+                    d_ago, _ = parse_relative_days_ago(dt_m.group(1), now_utc)
+                    if d_ago > max_age_days:
+                        continue
+                href_m = re.search(r'href="(/en/uae/jobs/[^"]+)"', card)
+                if not href_m:
+                    continue
+                full_url = f"https://www.bayt.com{href_m.group(1)}"
+                if full_url not in seen_urls:
+                    seen_urls.add(full_url)
+                    detail_urls.append(full_url)
+        except Exception:
+            continue
+
+    def _parse_bayt_detail(url: str) -> Optional[Dict[str, Any]]:
+        try:
+            r = requests.get(url, timeout=REQUEST_TIMEOUT, headers={"User-Agent": USER_AGENT})
+            if r.status_code != 200:
+                return None
+            ld_m = re.search(r'<script type="application/ld\+json">(.*?)</script>', r.text, re.S)
+            if not ld_m:
+                return None
+            data = json.loads(ld_m.group(1))
+            if isinstance(data, list):
+                data = next((x for x in data if x.get("@type") == "JobPosting"), None)
+            if not data or data.get("@type") != "JobPosting":
+                return None
+
+            days_ago, posted_date = parse_iso_days_ago(data.get("datePosted", ""), now_utc)
+            if days_ago > max_age_days:
+                return None
+
+            title = html.unescape((data.get("title") or "").strip())
+            org = data.get("hiringOrganization") or {}
+            company = html.unescape((org.get("name") or "UAE Employer").strip())
+
+            job_loc = data.get("jobLocation") or {}
+            if isinstance(job_loc, list) and job_loc:
+                job_loc = job_loc[0]
+            addr = (job_loc.get("address") or {}) if isinstance(job_loc, dict) else {}
+            locality = addr.get("addressLocality") or "Dubai"
+            loc_str = f"{locality}, United Arab Emirates"
+
+            exp_raw = ""
+            exp_req = data.get("experienceRequirements")
+            if isinstance(exp_req, dict):
+                months = exp_req.get("monthsOfExperience")
+                if months:
+                    yrs = round(float(months) / 12.0, 1)
+                    exp_raw = f"{int(yrs) if yrs.is_integer() else yrs} Years"
+            elif isinstance(exp_req, str):
+                exp_raw = exp_req
+
+            desc = strip_html(data.get("description") or "")
+            if not desc:
+                return None
+
+            ok, exp_label = extract_experience_requirement(title, desc, explicit_exp=exp_raw)
+            if not ok:
+                return None
+
+            return {
+                "title": title,
+                "company": company,
+                "location": loc_str,
+                "description": desc,
+                "url": url,
+                "source": "Bayt.com (UAE)",
+                "posted_date": posted_date,
+                "days_ago": days_ago,
+                "experience_req": exp_label,
+            }
+        except Exception:
+            return None
+
+    results: List[Dict[str, Any]] = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+        for item in ex.map(_parse_bayt_detail, detail_urls[:40]):
+            if item:
+                results.append(item)
+    return results
+
+
+def fetch_internshala_jobs(max_age_days: int) -> List[Dict[str, Any]]:
+    """Fetches real India 0-2 YOE / Fresher job postings from Internshala."""
+    now_utc = datetime.now(timezone.utc)
+    seen_links = set()
+    detail_urls: List[str] = []
+
+    for url in INTERNSHALA_SEARCH_URLS:
+        try:
+            resp = requests.get(url, timeout=REQUEST_TIMEOUT, headers={"User-Agent": USER_AGENT})
+            if resp.status_code != 200:
+                continue
+            for rel in re.findall(r'href="(/job/detail/[^"]+)"', resp.text):
+                full_url = f"https://internshala.com{rel}"
+                if full_url not in seen_links:
+                    seen_links.add(full_url)
+                    detail_urls.append(full_url)
+        except Exception:
+            continue
+
+    def _parse_internshala_detail(url: str) -> Optional[Dict[str, Any]]:
+        try:
+            r = requests.get(url, timeout=REQUEST_TIMEOUT, headers={"User-Agent": USER_AGENT})
+            if r.status_code != 200:
+                return None
+            title_m = re.search(r'<h1[^>]*class="[^"]*heading[^"]*"[^>]*>(.*?)</h1>', r.text, re.S)
+            comp_m = re.search(
+                r'<div[^>]*class="[^"]*company_name[^"]*"[^>]*>(.*?)</div>|<a[^>]*class="[^"]*link_display_like_text[^"]*"[^>]*>(.*?)</a>',
+                r.text,
+                re.S,
+            )
+            loc_m = re.search(r'id="location_names"[^>]*>(.*?)</span>', r.text, re.S)
+            exp_m = re.search(r'job-experience-item.*?class="item_body[^"]*"[^>]*>(.*?)</div>', r.text, re.S)
+            about_m = re.search(r'class="text-container"[^>]*>(.*?)</div>', r.text, re.S)
+            posted_m = re.search(
+                r'(Posted\s+(?:just now|today|\d+\s+(?:day|days|week|hour|hours)\s+ago)|Few\s+hours\s+ago)',
+                r.text,
+                re.I,
+            )
+
+            title = strip_html(title_m.group(1)) if title_m else ""
+            company = strip_html(comp_m.group(1) or comp_m.group(2)) if comp_m else ""
+            loc = strip_html(loc_m.group(1)) if loc_m else "India"
+            if "work from home" in loc.lower():
+                loc = "Remote (India)"
+            exp_raw = strip_html(exp_m.group(1)) if exp_m else ""
+            desc = strip_html(about_m.group(1)) if about_m else ""
+            days_ago, posted_date = parse_relative_days_ago(posted_m.group(0) if posted_m else "today", now_utc)
+
+            if not title or not company or not desc or days_ago > max_age_days:
+                return None
+
+            ok, exp_label = extract_experience_requirement(title, desc, explicit_exp=exp_raw)
+            if not ok:
+                return None
+
+            return {
+                "title": title,
+                "company": company,
+                "location": loc,
+                "description": desc,
+                "url": url,
+                "source": "Internshala",
+                "posted_date": posted_date,
+                "days_ago": days_ago,
+                "experience_req": exp_label,
+            }
+        except Exception:
+            return None
+
+    results: List[Dict[str, Any]] = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+        for item in ex.map(_parse_internshala_detail, detail_urls[:24]):
+            if item:
+                results.append(item)
     return results
 
 
@@ -219,11 +707,16 @@ def fetch_himalayas_jobs(max_age_days: int) -> List[Dict[str, Any]]:
             if days_ago > max_age_days:
                 continue
 
+            title = (job.get("title") or "").strip()
             locs = job.get("locationRestrictions") or []
             loc_str = f"Remote ({', '.join(locs)})" if locs else "Remote (Worldwide)"
             desc = strip_html(job.get("description") or job.get("excerpt") or "")
+            ok, exp_label = extract_experience_requirement(title, desc)
+            if not ok:
+                continue
+
             results.append({
-                "title": (job.get("title") or "").strip(),
+                "title": title,
                 "company": (job.get("companyName") or "Remote Company").strip(),
                 "location": loc_str,
                 "description": desc,
@@ -231,7 +724,7 @@ def fetch_himalayas_jobs(max_age_days: int) -> List[Dict[str, Any]]:
                 "source": "Himalayas (Direct ATS)",
                 "posted_date": dt.strftime("%Y-%m-%d"),
                 "days_ago": days_ago,
-                "experience_req": "0-2 Years",
+                "experience_req": exp_label,
             })
     except Exception:
         pass
@@ -251,17 +744,23 @@ def fetch_remotive_jobs(max_age_days: int) -> List[Dict[str, Any]]:
                 days_ago, posted_date = parse_iso_days_ago(job.get("publication_date", ""), now_utc)
                 if days_ago > max_age_days:
                     continue
+                title = (job.get("title") or "").strip()
+                desc = strip_html(job.get("description") or "")
+                ok, exp_label = extract_experience_requirement(title, desc)
+                if not ok:
+                    continue
+
                 req_loc = (job.get("candidate_required_location") or "Worldwide").strip()
                 results.append({
-                    "title": (job.get("title") or "").strip(),
+                    "title": title,
                     "company": (job.get("company_name") or "Remote Company").strip(),
                     "location": f"Remote ({req_loc})",
-                    "description": strip_html(job.get("description") or ""),
+                    "description": desc,
                     "url": job.get("url") or "",
                     "source": "Remotive",
                     "posted_date": posted_date,
                     "days_ago": days_ago,
-                    "experience_req": "0-2 Years",
+                    "experience_req": exp_label,
                 })
         except Exception:
             pass
@@ -299,77 +798,160 @@ def fetch_adzuna_jobs(max_age_days: int) -> List[Dict[str, Any]]:
                 continue
             for job in resp.json().get("results", []):
                 days_ago, posted_date = parse_iso_days_ago(job.get("created", ""), now_utc)
+                title = (job.get("title") or "").strip()
+                desc = strip_html(job.get("description") or "")
+                ok, exp_label = extract_experience_requirement(title, desc)
+                if not ok:
+                    continue
                 loc = (job.get("location") or {}).get("display_name") or ("UAE" if country == "ae" else "India")
                 results.append({
-                    "title": (job.get("title") or "").strip(),
+                    "title": title,
                     "company": ((job.get("company") or {}).get("display_name") or "Hiring Company").strip(),
                     "location": loc,
-                    "description": strip_html(job.get("description") or ""),
+                    "description": desc,
                     "url": job.get("redirect_url") or "",
                     "source": f"Adzuna ({country.upper()})",
                     "posted_date": posted_date,
                     "days_ago": min(days_ago, max_age_days),
-                    "experience_req": "0-2 Years",
+                    "experience_req": exp_label,
                 })
         except Exception:
             pass
     return results
 
 
-LINKEDIN_SEARCH_QUERIES: List[Tuple[str, str]] = [
-    ("Data Analyst", "Bengaluru, Karnataka, India"),
-    ("Business Analyst", "Bengaluru, Karnataka, India"),
-    ("Pricing Analyst", "Bengaluru, Karnataka, India"),
-    ("Data Analyst", "Kerala, India"),
-    ("Business Analyst", "Kerala, India"),
-    ("Data Analyst", "Mumbai, Maharashtra, India"),
-    ("Business Analyst", "Hyderabad, Telangana, India"),
-    ("Operations Analyst", "Chennai, Tamil Nadu, India"),
-    # Dedicated UAE & Dubai queries to keep the 12-tile UAE/Dubai Hub fresh daily
-    ("Data Analyst", "Dubai, United Arab Emirates"),
-    ("Business Analyst", "Dubai, United Arab Emirates"),
-    ("Pricing Analyst", "Dubai, United Arab Emirates"),
-    ("Operations Analyst", "Dubai, United Arab Emirates"),
-    ("Reporting Analyst", "Dubai, United Arab Emirates"),
-    ("BI Analyst", "Dubai, United Arab Emirates"),
-    ("Revenue Analyst", "Dubai, United Arab Emirates"),
-    ("Account Manager", "Dubai, United Arab Emirates"),
-    ("Data Analyst", "Abu Dhabi, United Arab Emirates"),
-    ("Business Analyst", "United Arab Emirates"),
-    ("Data Analyst", "Saudi Arabia"),
-]
+def fetch_talent_jobs(max_age_days: int) -> List[Dict[str, Any]]:
+    """Fetches real India & UAE/Dubai openings aggregated on Talent.com (In/AE)."""
+    now_utc = datetime.now(timezone.utc)
+    seen_urls = set()
+    candidates: List[Tuple[str, str]] = []
+
+    for base_url, query, loc in TALENT_SEARCH_QUERIES:
+        try:
+            resp = requests.get(
+                f"{base_url}/jobs",
+                params={"k": query, "l": loc, "date": str(max_age_days)},
+                timeout=REQUEST_TIMEOUT,
+                headers={"User-Agent": USER_AGENT, "Accept-Language": "en-US,en;q=0.9"},
+            )
+            if resp.status_code != 200:
+                continue
+            for rel in re.findall(r'href="(/view\?id=[^"]+)"', resp.text)[:8]:
+                full_url = f"{base_url}{rel}"
+                if full_url not in seen_urls:
+                    seen_urls.add(full_url)
+                    candidates.append((full_url, loc))
+        except Exception:
+            continue
+
+    def _parse_talent_view(item: Tuple[str, str]) -> Optional[Dict[str, Any]]:
+        url, fallback_loc = item
+        try:
+            r = requests.get(
+                url,
+                timeout=REQUEST_TIMEOUT,
+                headers={"User-Agent": USER_AGENT, "Accept-Language": "en-US,en;q=0.9"},
+            )
+            if r.status_code != 200:
+                return None
+            raw = (
+                r.text.replace('\\"', '"')
+                .replace("\\u003c", "<")
+                .replace("\\u003e", ">")
+                .replace("\\u0026", "&")
+            )
+            h1_m = re.search(r"<h1[^>]*>(.*?)</h1>", raw, re.S)
+            if not h1_m:
+                return None
+            title = strip_html(h1_m.group(1))
+
+            idx_h1 = raw.find("<h1")
+            header_slice = strip_html(raw[idx_h1 : idx_h1 + 900])
+            # Header format: "<Title> <Company> • <Location> ..."
+            company = "Hiring Company"
+            loc_str = fallback_loc
+            comp_m = re.search(r"company_name=([^\"&]+)", raw)
+            if comp_m:
+                company = requests.utils.unquote(comp_m.group(1)).strip()
+            bullet_m = re.search(r"•\s*([A-Za-z0-9 ,.\-()]+?)(?:\s+\d+\s+(?:hour|day|منذ)|\s*$)", header_slice)
+            if bullet_m:
+                loc_str = bullet_m.group(1).strip()
+
+            dp_m = re.search(r'"datePosted"\s*:\s*"(\d{4}-\d{2}-\d{2})"', raw)
+            if dp_m:
+                days_ago, posted_date = parse_iso_days_ago(f"{dp_m.group(1)}T00:00:00+00:00", now_utc)
+            else:
+                days_ago, posted_date = 1, now_utc.strftime("%Y-%m-%d")
+            if days_ago > max_age_days:
+                return None
+
+            # Extract the longest HTML job description chunk from RSC payload or body
+            desc_chunks = re.findall(r'"((?:<(?:p|div|ul|h[1-6])[^>]*>.*?</(?:p|div|ul|h[1-6])>){2,})"', raw, re.S)
+            desc = strip_html(max(desc_chunks, key=len)) if desc_chunks else ""
+            if not desc or len(desc) < 80:
+                return None
+
+            ok, exp_label = extract_experience_requirement(title, desc)
+            if not ok:
+                return None
+
+            region = "UAE" if "ae.talent.com" in url else "India"
+            return {
+                "title": title,
+                "company": company,
+                "location": loc_str,
+                "description": desc,
+                "url": url,
+                "source": f"Talent.com ({region})",
+                "posted_date": posted_date,
+                "days_ago": days_ago,
+                "experience_req": exp_label,
+            }
+        except Exception:
+            return None
+
+    results: List[Dict[str, Any]] = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+        for res in ex.map(_parse_talent_view, candidates[:90]):
+            if res:
+                results.append(res)
+    return results
 
 
-def _fetch_linkedin_job_description(job_id: str) -> str:
+def _fetch_linkedin_job_detail(job_id: str) -> Tuple[str, str]:
+    """Returns (description_text, seniority_level) or ('', '') if unavailable/rate-limited."""
     if not job_id:
-        return ""
-    try:
-        resp = requests.get(
-            f"https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/{job_id}",
-            timeout=REQUEST_TIMEOUT,
-            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"},
-        )
-        if resp.status_code != 200:
-            return ""
-        match = re.search(
-            r'class="show-more-less-html__markup[^"]*">(.*?)</div>',
-            resp.text,
-            re.S,
-        )
-        return strip_html(match.group(1)) if match else ""
-    except Exception:
-        return ""
+        return "", ""
+    for attempt in range(2):
+        try:
+            time.sleep(0.25 if attempt == 0 else 1.2)
+            resp = requests.get(
+                f"https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/{job_id}",
+                timeout=REQUEST_TIMEOUT,
+                headers={"User-Agent": USER_AGENT},
+            )
+            if resp.status_code == 429:
+                continue
+            if resp.status_code != 200:
+                return "", ""
+            sen_m = re.search(r"Seniority level.*?<span[^>]*>(.*?)</span>", resp.text, re.S)
+            seniority = strip_html(sen_m.group(1)) if sen_m else ""
+            desc_m = re.search(r'class="show-more-less-html__markup[^"]*">(.*?)</div>', resp.text, re.S)
+            desc = strip_html(desc_m.group(1)) if desc_m else ""
+            return desc, seniority
+        except Exception:
+            return "", ""
+    return "", ""
 
 
 def fetch_linkedin_guest_jobs(max_age_days: int = 7) -> List[Dict[str, Any]]:
     """
     Fetches recent (<=7d) entry-level & associate openings from LinkedIn's
-    public guest jobs endpoint across Bengaluru, Kerala, Metro hubs, and GCC.
+    public guest jobs endpoint, verifying real JD & seniority (never guessing 0-2 YOE).
     """
     now_utc = datetime.now(timezone.utc)
     seen_jids = set()
     candidates: List[Dict[str, Any]] = []
-    browser_ua = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
 
     for keywords, location in LINKEDIN_SEARCH_QUERIES:
         try:
@@ -378,19 +960,19 @@ def fetch_linkedin_guest_jobs(max_age_days: int = 7) -> List[Dict[str, Any]]:
                 params={
                     "keywords": keywords,
                     "location": location,
-                    "f_TPR": "r604800",  # Last 7 days
-                    "f_E": "1,2",        # Internship / Entry level
+                    "f_TPR": "r604800",
+                    "f_E": "1,2",
                     "start": "0",
                 },
                 timeout=REQUEST_TIMEOUT,
-                headers={"User-Agent": browser_ua},
+                headers={"User-Agent": USER_AGENT},
             )
             if resp.status_code != 200:
                 continue
 
             per_query_count = 0
             for card in resp.text.split("<li>")[1:]:
-                if per_query_count >= 12:
+                if per_query_count >= 10:
                     break
                 jid_m = re.search(r'data-entity-urn="urn:li:jobPosting:(\d+)"', card)
                 jid = jid_m.group(1) if jid_m else ""
@@ -426,49 +1008,62 @@ def fetch_linkedin_guest_jobs(max_age_days: int = 7) -> List[Dict[str, Any]]:
                     "source": "LinkedIn Jobs",
                     "posted_date": posted_date,
                     "days_ago": days_ago,
-                    "experience_req": "0-2 Years",
                 })
         except Exception:
             continue
 
-    # Fetch full job descriptions concurrently across balanced per-query cards
-    to_enrich = candidates[:180]
-    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as executor:
-        descs = list(executor.map(lambda c: _fetch_linkedin_job_description(c["jid"]), to_enrich))
+    # Use lower concurrency (max_workers=2) to avoid LinkedIn 429 rate-limits on detail pages
+    to_enrich = candidates[:140]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as executor:
+        details = list(executor.map(lambda c: _fetch_linkedin_job_detail(c["jid"]), to_enrich))
 
     results: List[Dict[str, Any]] = []
-    for item, desc in zip(to_enrich, descs):
+    for item, (desc, seniority) in zip(to_enrich, details):
+        # Strictly require fetched JD so we NEVER fabricate 0-2 YOE for an unverified 3-5 yr job
+        if not desc:
+            continue
+        ok, exp_label = extract_experience_requirement(item["title"], desc, seniority=seniority)
+        if not ok:
+            continue
+
         results.append({
             "title": item["title"],
             "company": item["company"],
             "location": item["location"],
-            "description": desc or f"{item['title']} opening at {item['company']} in {item['location']}. Seeking analytical candidate with SQL, Excel, Power BI, and reporting skills.",
+            "description": desc,
             "url": item["url"],
             "source": item["source"],
             "posted_date": item["posted_date"],
             "days_ago": item["days_ago"],
-            "experience_req": item["experience_req"],
+            "experience_req": exp_label,
         })
     return results
 
 
 def fetch_all_live_jobs(max_age_days: int = 7) -> List[Dict[str, Any]]:
     """
-    Concurrently fetches live job postings from official public ATS boards
-    (Greenhouse, Lever, Ashby), LinkedIn public job postings, remote feeds
-    (Himalayas, Remotive), and Adzuna (if credentials are configured).
+    Concurrently fetches live job postings from multiple platforms:
+    - Direct company ATS APIs: Greenhouse, Lever, Ashby, Workday, Amazon Careers
+    - Regional portals: LinkedIn Jobs, Bayt.com (UAE), Internshala (India)
+    - Remote & aggregator feeds: Himalayas, Remotive, Adzuna (if keys configured)
     """
     tasks = []
     all_jobs: List[Dict[str, Any]] = []
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=16) as executor:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=14) as executor:
         for company, slug in GREENHOUSE_BOARDS:
             tasks.append(executor.submit(fetch_greenhouse_board, company, slug, max_age_days))
         for company, slug in LEVER_BOARDS:
             tasks.append(executor.submit(fetch_lever_board, company, slug, max_age_days))
         for company, slug in ASHBY_BOARDS:
             tasks.append(executor.submit(fetch_ashby_board, company, slug, max_age_days))
+        for company, api_url, base_url in WORKDAY_BOARDS:
+            tasks.append(executor.submit(fetch_workday_board, company, api_url, base_url, max_age_days))
 
+        tasks.append(executor.submit(fetch_amazon_jobs, max_age_days))
+        tasks.append(executor.submit(fetch_bayt_uae_jobs, max_age_days))
+        tasks.append(executor.submit(fetch_talent_jobs, max_age_days))
+        tasks.append(executor.submit(fetch_internshala_jobs, max_age_days))
         tasks.append(executor.submit(fetch_linkedin_guest_jobs, max_age_days))
         tasks.append(executor.submit(fetch_himalayas_jobs, max_age_days))
         tasks.append(executor.submit(fetch_remotive_jobs, max_age_days))
