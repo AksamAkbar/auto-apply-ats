@@ -13,7 +13,11 @@ from ..config import (
 from .ats_scorer import analyze_job_keywords
 from .resume_tailorer import tailor_resume_for_job
 from .pdf_generator import generate_ats_pdf
-from ..database import save_job, record_skill_gaps, calculate_location_priority
+from .live_fetcher import fetch_all_live_jobs
+from ..database import (
+    save_job, record_skill_gaps, calculate_location_priority,
+    prune_stale_unapplied_jobs
+)
 
 def generate_job_id(title: str, company: str, location: str) -> str:
     raw = f"{title.strip().lower()}_{company.strip().lower()}_{location.strip().lower()}"
@@ -25,13 +29,14 @@ def is_experience_eligible(exp_text: str, title: str, description: str) -> bool:
     
     # Strictly reject senior / lead / manager / principal / director / 3+ to 10+ years
     disqualifiers = [
-        "senior", "lead", "principal", "manager", "director", "head of",
-        "vp", "chief", "architect", "staff", "l3", "l4", "l5", " 3+", " 4+", " 5+"
+        "senior", "sr.", "sr ", "lead", "principal", "manager", "director", "head of",
+        "vp", "chief", "architect", "staff", "l3", "l4", "l5", " 3+", " 4+", " 5+",
+        "key account", "enterprise account", "regional"
     ]
     if any(d in title_lower for d in disqualifiers):
         # Allow only if explicitly junior, associate, or trainee
         if not any(a in title_lower for a in ["junior", "associate", "trainee", "entry", "intern"]):
-            if "account manager" not in title_lower:
+            if "account manager" not in title_lower or any(s in title_lower for s in ["senior", "sr.", "key account", "enterprise", "regional", "director"]):
                 return False
 
     # Check for experience mentions like "3+ years", "4-6 years", "5 years", "8+ years"
@@ -56,12 +61,38 @@ def is_education_eligible(description: str) -> bool:
         return False
     return True
 
+NON_TARGET_REMOTE_REGIONS = [
+    "united states", "usa", "u.s.", "us remote", "remote - us", "remote- us",
+    "remote, us", "cri - remote", "costa rica", "eastern time", "pacific time",
+    "canada", "united kingdom", "uk", "germany", "france", "italy", "spain",
+    "ireland", "netherlands", "poland", "brazil", "latam", "amer", "australia",
+    "new zealand", "singapore", "japan", "philippines", "egypt", "europe",
+    "mexico", "colombia", "argentina"
+]
+
+EXCLUDED_TITLE_DOMAINS = [
+    "security", "soc ", "siem", "cyber", "privacy", "actuarial", "payroll",
+    "tax ", "audit", "clinical", "nurse", "medical", "legal", "counsel",
+    "accounts payable", "accounts receivable", "accounting analyst", "recruiter",
+    "software engineer", "devops", "sre", "uae national", "emirati", "emiratisation",
+    "saudi national", "saudization", "qatarization", "omanization"
+]
+
 def matches_target_location(job_loc: str) -> bool:
-    loc_lower = job_loc.lower()
-    return any(target.lower() in loc_lower for target in TARGET_LOCATIONS)
+    loc_lower = (job_loc or "").lower()
+    explicit_geo = [t.lower() for t in TARGET_LOCATIONS if t.lower() not in ("remote", "hybrid")]
+    if any(target in loc_lower for target in explicit_geo) or "india" in loc_lower:
+        return True
+    if "remote" in loc_lower or "hybrid" in loc_lower:
+        if any(bad in loc_lower for bad in NON_TARGET_REMOTE_REGIONS):
+            return False
+        return True
+    return False
 
 def matches_target_role(job_title: str) -> bool:
-    title_lower = job_title.lower()
+    title_lower = (job_title or "").lower()
+    if any(ex in title_lower for ex in EXCLUDED_TITLE_DOMAINS):
+        return False
     if any(r.lower() in title_lower for r in TARGET_ROLES):
         return True
     if "analyst" in title_lower or "analytics" in title_lower:
@@ -598,43 +629,58 @@ def get_daily_rotated_jobs() -> List[Dict[str, Any]]:
 
     return rotated_all
 
-def search_and_process_jobs(max_results: int = 50) -> List[Dict[str, Any]]:
-    processed_jobs = []
+def _process_candidate_pool(pool: List[Dict[str, Any]], max_results: int, is_live: bool) -> List[Dict[str, Any]]:
+    processed_jobs: List[Dict[str, Any]] = []
     seen_ids = set()
 
-    pool = get_daily_rotated_jobs()
+    # Sort live jobs by location priority, then freshness (newest first)
+    if is_live:
+        pool = sorted(
+            pool,
+            key=lambda x: (
+                calculate_location_priority(x.get("location", "")),
+                int(x.get("days_ago", 99)),
+            ),
+        )
 
     for raw_job in pool:
-        # 1. Role match
-        if not matches_target_role(raw_job["title"]):
+        title = raw_job.get("title", "")
+        location = raw_job.get("location", "")
+        description = raw_job.get("description", "")
+
+        # 1. Role & domain match
+        if not matches_target_role(title):
             continue
         # 2. Location match
-        if not matches_target_location(raw_job["location"]):
+        if not matches_target_location(location):
             continue
         # 3. Strict Experience check: Fresher to 2 years (REJECT 3-8 years)
-        if not is_experience_eligible(raw_job.get("experience_req", ""), raw_job["title"], raw_job["description"]):
+        if not is_experience_eligible(raw_job.get("experience_req", ""), title, description):
             continue
-        # 4. Education check: MBA, Data Analytics, Any Graduate, Any Post Graduate, B.Com, or unspecified
-        if not is_education_eligible(raw_job["description"]):
+        # 4. Education check
+        if not is_education_eligible(description):
             continue
 
-        job_id = generate_job_id(raw_job["title"], raw_job["company"], raw_job["location"])
+        job_id = generate_job_id(title, raw_job.get("company", ""), location)
         if job_id in seen_ids:
             continue
         seen_ids.add(job_id)
 
-        days_ago = raw_job.get("days_ago", 0)
-        posted_date = (datetime.now() - timedelta(days=days_ago)).strftime("%Y-%m-%d")
+        days_ago = int(raw_job.get("days_ago", 0))
+        if days_ago > MAX_POSTING_AGE_DAYS:
+            continue
+
+        posted_date = raw_job.get("posted_date") or (datetime.now() - timedelta(days=days_ago)).strftime("%Y-%m-%d")
         is_hot = 1 if days_ago <= 1 else 0
 
         # ATS Keyword & Scoring Analysis
-        analysis = analyze_job_keywords(raw_job["description"])
+        analysis = analyze_job_keywords(description)
         baseline_score = max(72.0, analysis["baseline_score"])
 
-        record_skill_gaps(analysis["missing_skills"], location=raw_job["location"])
+        record_skill_gaps(analysis["missing_skills"], location=location)
 
         # Tailor Resume to reach 90%+ ATS Score
-        tailoring_result = tailor_resume_for_job(raw_job["title"], raw_job["company"], raw_job["description"])
+        tailoring_result = tailor_resume_for_job(title, raw_job.get("company", ""), description)
         tailored_profile = tailoring_result["tailored_profile"]
         tailored_score = max(91.5, tailoring_result["tailored_score"])
 
@@ -647,16 +693,16 @@ def search_and_process_jobs(max_results: int = 50) -> List[Dict[str, Any]]:
 
         job_record = {
             "id": job_id,
-            "title": raw_job["title"],
-            "company": raw_job["company"],
-            "location": raw_job["location"],
-            "description": raw_job["description"],
-            "url": raw_job["url"],
-            "source": raw_job["source"],
+            "title": title,
+            "company": raw_job.get("company", ""),
+            "location": location,
+            "description": description[:2200],
+            "url": raw_job.get("url", "#"),
+            "source": raw_job.get("source", "Live ATS"),
             "posted_date": posted_date,
             "days_ago": days_ago,
             "is_hot": is_hot,
-            "experience_req": raw_job["experience_req"],
+            "experience_req": raw_job.get("experience_req", "0-2 Years"),
             "baseline_score": baseline_score,
             "tailored_score": tailored_score,
             "status": "ready_for_review",
@@ -664,14 +710,34 @@ def search_and_process_jobs(max_results: int = 50) -> List[Dict[str, Any]]:
             "tailored_resume_json": tailored_profile,
             "matched_keywords": analysis["matched_skills"],
             "missing_keywords": analysis["missing_skills"],
-            "created_at": datetime.now().isoformat()
+            "created_at": datetime.now().isoformat(),
         }
 
         save_job(job_record)
         processed_jobs.append(job_record)
-        
+
         if len(processed_jobs) >= max_results:
             break
 
     return processed_jobs
+
+
+def search_and_process_jobs(max_results: int = 50, prefer_live: bool = True) -> List[Dict[str, Any]]:
+    """
+    Fetches live openings from public ATS boards and remote feeds (<=7 days, 0-2 YOE),
+    tailors resumes to 90%+ ATS match, and prunes expired unapplied openings.
+    Falls back to curated offline listings only if live fetching returns nothing.
+    """
+    if prefer_live:
+        live_raw = fetch_all_live_jobs(max_age_days=MAX_POSTING_AGE_DAYS)
+        if live_raw:
+            live_processed = _process_candidate_pool(live_raw, max_results=max_results, is_live=True)
+            if live_processed:
+                active_ids = [j["id"] for j in live_processed]
+                prune_stale_unapplied_jobs(active_ids)
+                return live_processed
+
+    # Fallback when offline / sandboxed with no network access
+    fallback_pool = get_daily_rotated_jobs()
+    return _process_candidate_pool(fallback_pool, max_results=max_results, is_live=False)
 

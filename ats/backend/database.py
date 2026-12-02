@@ -282,3 +282,28 @@ def get_skill_gaps(limit: int = 25) -> List[Dict[str, Any]]:
         d["gcc_countries_list"] = [c.strip() for c in (d.get("gcc_countries") or "").split(",") if c.strip()]
         results.append(d)
     return results
+
+
+def prune_stale_unapplied_jobs(active_ids: List[str]) -> int:
+    """
+    Removes unapplied jobs (discovered / ready_for_review) that are no longer
+    present in the latest live fetch so the Apply Hub always stays fresh.
+    Applied, interview, offer, and rejected records are always preserved.
+    """
+    if not active_ids:
+        return 0
+    conn = get_connection()
+    cursor = conn.cursor()
+    placeholders = ",".join("?" for _ in active_ids)
+    cursor.execute(
+        f"""
+        DELETE FROM jobs
+        WHERE status IN ('discovered', 'ready_for_review')
+          AND id NOT IN ({placeholders})
+        """,
+        tuple(active_ids),
+    )
+    deleted = cursor.rowcount
+    conn.commit()
+    conn.close()
+    return deleted

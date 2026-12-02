@@ -1,25 +1,21 @@
 {
   "skill_gaps": [
     {
-      "skill_name": "Snowflake",
-      "frequency": 3,
-      "category": "Cloud Data Warehousing",
-      "demand": "Very High",
-      "gcc_countries": [
-        "Dubai (UAE)",
-        "Saudi Arabia (Riyadh)"
-      ],
-      "is_gcc_priority": true,
+      "skill_name": "Statistics",
+      "frequency": 4,
+      "category": "Analytical & Business Tools",
+      "demand": "Moderate",
+      "gcc_countries": [],
+      "is_gcc_priority": false,
       "is_completed": false,
-      "why_it_matters": "Builds directly on your SQL Server & Star Schema expertise. Top enterprise requirement for cloud analytics in Bengaluru, Mumbai, and GCC.",
-      "estimated_hours": "15-20 Hours",
-      "recommended_project": "Replicate your Medallion SQL Data Warehouse into a free Snowflake 30-day trial instance using SnowSQL.",
+      "why_it_matters": "Requested in current job market postings to complement core SQL/Excel stack.",
+      "estimated_hours": "10 Hours",
+      "recommended_project": "Implement a focused mini-case study demonstrating application in pricing or reporting.",
       "learning_resources": [
-        "Snowflake Hands-on Essentials Badge (Free)",
-        "Coursera Snowflake for Data Engineers"
+        "Online documentation & official quickstart guides"
       ],
-      "gemini_prompt": "Act as a senior data analytics coach. Teach me Snowflake specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
-      "youtube_query": "Snowflake for Data Analyst full course tutorial freeCodeCamp"
+      "gemini_prompt": "Act as a senior data analytics coach. Teach me Statistics specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
+      "youtube_query": "Statistics tutorial for data analyst full course"
     },
     {
       "skill_name": "Dbt",
@@ -120,7 +116,7 @@
     },
     {
       "skill_name": "Azure",
-      "frequency": 3,
+      "frequency": 2,
       "category": "Cloud Infrastructure",
       "demand": "Very High in India & Middle East",
       "gcc_countries": [
@@ -139,8 +135,63 @@
       "youtube_query": "Azure Data Fundamentals DP-900 full course"
     },
     {
+      "skill_name": "Gcp",
+      "frequency": 1,
+      "category": "Analytical & Business Tools",
+      "demand": "Moderate",
+      "gcc_countries": [],
+      "is_gcc_priority": false,
+      "is_completed": false,
+      "why_it_matters": "Requested in current job market postings to complement core SQL/Excel stack.",
+      "estimated_hours": "10 Hours",
+      "recommended_project": "Implement a focused mini-case study demonstrating application in pricing or reporting.",
+      "learning_resources": [
+        "Online documentation & official quickstart guides"
+      ],
+      "gemini_prompt": "Act as a senior data analytics coach. Teach me Gcp specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
+      "youtube_query": "Gcp tutorial for data analyst full course"
+    },
+    {
+      "skill_name": "Looker",
+      "frequency": 1,
+      "category": "Analytical & Business Tools",
+      "demand": "Moderate",
+      "gcc_countries": [],
+      "is_gcc_priority": false,
+      "is_completed": false,
+      "why_it_matters": "Requested in current job market postings to complement core SQL/Excel stack.",
+      "estimated_hours": "10 Hours",
+      "recommended_project": "Implement a focused mini-case study demonstrating application in pricing or reporting.",
+      "learning_resources": [
+        "Online documentation & official quickstart guides"
+      ],
+      "gemini_prompt": "Act as a senior data analytics coach. Teach me Looker specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
+      "youtube_query": "Looker tutorial for data analyst full course"
+    },
+    {
+      "skill_name": "Snowflake",
+      "frequency": 1,
+      "category": "Cloud Data Warehousing",
+      "demand": "Very High",
+      "gcc_countries": [
+        "Dubai (UAE)",
+        "Saudi Arabia (Riyadh)"
+      ],
+      "is_gcc_priority": true,
+      "is_completed": false,
+      "why_it_matters": "Builds directly on your SQL Server & Star Schema expertise. Top enterprise requirement for cloud analytics in Bengaluru, Mumbai, and GCC.",
+      "estimated_hours": "15-20 Hours",
+      "recommended_project": "Replicate your Medallion SQL Data Warehouse into a free Snowflake 30-day trial instance using SnowSQL.",
+      "learning_resources": [
+        "Snowflake Hands-on Essentials Badge (Free)",
+        "Coursera Snowflake for Data Engineers"
+      ],
+      "gemini_prompt": "Act as a senior data analytics coach. Teach me Snowflake specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
+      "youtube_query": "Snowflake for Data Analyst full course tutorial freeCodeCamp"
+    },
+    {
       "skill_name": "Aws",
-      "frequency": 3,
+      "frequency": 1,
       "category": "Cloud Infrastructure",
       "demand": "High",
       "gcc_countries": [
@@ -157,7 +208,24 @@
       ],
       "gemini_prompt": "Act as a senior data analytics coach. Teach me Aws specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
       "youtube_query": "AWS Athena and S3 for Data Analysis tutorial"
+    },
+    {
+      "skill_name": "Sap",
+      "frequency": 1,
+      "category": "Analytical & Business Tools",
+      "demand": "Moderate",
+      "gcc_countries": [],
+      "is_gcc_priority": false,
+      "is_completed": false,
+      "why_it_matters": "Requested in current job market postings to complement core SQL/Excel stack.",
+      "estimated_hours": "10 Hours",
+      "recommended_project": "Implement a focused mini-case study demonstrating application in pricing or reporting.",
+      "learning_resources": [
+        "Online documentation & official quickstart guides"
+      ],
+      "gemini_prompt": "Act as a senior data analytics coach. Teach me Sap specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
+      "youtube_query": "Sap tutorial for data analyst full course"
     }
   ],
-  "total": 8
+  "total": 12
 }
