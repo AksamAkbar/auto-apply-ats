@@ -6,491 +6,536 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <title>AutoApply ATS | Automated Job Search & 90%+ Resume Tailoring</title>
-  <link rel="stylesheet" href="static/css/style.css?v=3.5">
-  <!-- PDF.js CDN for In-Browser Resume Parsing (Works 100% on GitHub Pages & Local) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script>
-    if (window.pdfjsLib) {
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-    }
+  <title>AutoApply ATS | Job Search, 90%+ Tailoring & Copilot</title>
+
+  <!-- Modular Stylesheets -->
+  <link rel="stylesheet" href="static/css/tokens.css?v=4.0">
+  <link rel="stylesheet" href="static/css/layout.css?v=4.0">
+  <link rel="stylesheet" href="static/css/components.css?v=4.0">
+  <link rel="stylesheet" href="static/css/modals.css?v=4.0">
+
+  <!-- PDF.js CDN for In-Browser Resume Parsing -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script defer>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.pdfjsLib) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+          'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      }
+    });
   </script>
 </head>
 <body>
+  <div class="app-shell">
+    <!-- MOBILE SIDEBAR BACKDROP -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 
-  <!-- TOP NAVBAR -->
-  <header class="navbar">
-    <div class="nav-container">
-      <div class="brand-section">
-        <div class="brand-badge">ATS 90+</div>
-        <div>
-          <div class="brand-title">AutoApply Intelligence Platform</div>
-          <div class="brand-candidate" id="candidate-display">Candidate: <strong>Aksam Akbar</strong> (Business &amp; Data Analyst)</div>
-        </div>
-      </div>
-
-      <!-- DAILY 9 AM CYCLE INDICATOR -->
-      <div class="daily-cycle-badge" id="daily-cycle-banner" title="Job openings dynamically rotate every morning at 9:00 AM IST via GitHub Actions">
-        <span class="cycle-pulse"></span>
-        <div class="cycle-info">
-          <div class="cycle-header">
-            <span class="cycle-title">📅 Daily 9:00 AM Cycle:</span>
-            <span class="cycle-date" id="cycle-date-text">Today</span>
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar" id="app-sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <div class="brand-lockup">
+          <div class="brand-mark">ATS 90+</div>
+          <div>
+            <div class="brand-name">AutoApply</div>
+            <div class="brand-sub">
+              <span class="mode-dot"></span>
+              <span id="runtime-mode-label">Intelligence Hub</span>
+            </div>
           </div>
-          <div class="cycle-sub">Auto-Refreshed &amp; Rotated Daily</div>
         </div>
+        <button type="button" class="sidebar-close-btn" id="sidebar-close-btn" aria-label="Close sidebar">&times;</button>
       </div>
 
-      <!-- RESUME UPLOAD & PROFILE SWITCH -->
-      <div class="nav-actions">
-        <button class="btn btn-upload-nav" id="upload-resume-nav-btn" onclick="openResumeUploadModal()" title="Upload your updated CV or test with a friend's resume">
-          <span class="upload-icon">📤</span>
-          <span class="upload-text">Upload Resume</span>
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Workspace</div>
+
+        <button type="button" class="nav-item active" data-view="review">
+          <span class="nav-item-left">
+            <span class="nav-icon">🎯</span>
+            <span>Apply Hub</span>
+          </span>
+          <span class="nav-pill" id="nav-count-review">0</span>
         </button>
-        <button class="btn btn-reset-nav" id="reset-profile-nav-btn" onclick="resetToDefaultProfile()" title="Reset to Aksam Akbar's default profile" style="display: none;">
-          ↺ Reset Profile
+
+        <button type="button" class="nav-item" data-view="tracker">
+          <span class="nav-item-left">
+            <span class="nav-icon">📋</span>
+            <span>Application Tracker</span>
+          </span>
+          <span class="nav-pill" id="nav-count-tracker">0</span>
         </button>
-      </div>
 
-      <!-- DAILY QUOTA METER -->
-      <div class="quota-meter-wrapper">
-        <div>
-          <div class="quota-label">Daily Limit (Max 15)</div>
-          <div class="quota-count" id="quota-text">0 / 15 Applied Today</div>
-        </div>
-        <div class="quota-progress">
-          <div class="quota-bar" id="quota-bar" style="width: 0%;"></div>
-        </div>
-      </div>
-    </div>
-  </header>
+        <button type="button" class="nav-item" data-view="skill-gaps">
+          <span class="nav-item-left">
+            <span class="nav-icon">💡</span>
+            <span>Skill Gaps &amp; Roadmap</span>
+          </span>
+          <span class="nav-pill" id="nav-count-skills">0</span>
+        </button>
 
-  <!-- MAIN WRAPPER -->
-  <main class="main-wrapper">
+        <button type="button" class="nav-item" data-view="profile">
+          <span class="nav-item-left">
+            <span class="nav-icon">👤</span>
+            <span>Profile &amp; Resume</span>
+          </span>
+        </button>
 
-    <!-- METRICS CARDS -->
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-title">Ready for Review</div>
-        <div class="stat-value" id="stat-ready">0</div>
-        <div class="stat-sub">Tailored to 90%+ ATS Score</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-title">Total Applied</div>
-        <div class="stat-value" id="stat-applied">0</div>
-        <div class="stat-sub">Tracked in Application DB</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-title">Interviews / Shortlists</div>
-        <div class="stat-value" id="stat-interviews">0</div>
-        <div class="stat-sub">Ready for Recruitment Prep</div>
-      </div>
-    </div>
+        <div class="nav-section-label">Daily Digest</div>
 
-    <!-- NAVIGATION TABS -->
-    <nav class="tabs-header">
-      <button class="tab-btn active" data-tab="review">
-        <span class="tab-label-full">🎯 Review & Apply Hub <span class="tab-badge">Queue</span></span>
-        <span class="tab-label-short">🎯 Apply Hub</span>
-      </button>
-      <button class="tab-btn" data-tab="tracker">
-        <span class="tab-label-full">📋 Application Tracker & Resume Archive</span>
-        <span class="tab-label-short">📋 Tracker</span>
-      </button>
-      <button class="tab-btn" data-tab="skill-gaps">
-        <span class="tab-label-full">💡 Skill Gaps & Learning Roadmap</span>
-        <span class="tab-label-short">💡 Skill Gaps</span>
-      </button>
-    </nav>
+        <a class="nav-item" id="preview-digest-btn" href="/api/digests/preview" target="_blank" rel="noopener noreferrer">
+          <span class="nav-item-left">
+            <span class="nav-icon">📄</span>
+            <span>Preview 9 AM Digest</span>
+          </span>
+          <span class="nav-pill">15</span>
+        </a>
 
-    <!-- TAB 1: REVIEW & APPLY HUB -->
-    <section class="tab-content" id="tab-review" style="display: block;">
-      <!-- TOOLBAR & FILTERS -->
-      <div class="toolbar-card">
-        <div class="filters-group">
-          <label style="font-size: 13px; font-weight: 600; color: #475569;">Filter Roles:</label>
-          <select class="filter-select" id="role-filter">
-            <option value="all">All Relevant Roles</option>
-            <option value="business analyst">Business Analyst</option>
-            <option value="data analyst">Data Analyst</option>
-            <option value="pricing">Pricing Analyst</option>
-            <option value="operations">Operations / Reporting</option>
-            <option value="excel">Excel Based Roles</option>
-            <option value="account manager">Account Manager</option>
-          </select>
+        <button type="button" class="nav-item" id="send-digest-btn">
+          <span class="nav-item-left">
+            <span class="nav-icon">📧</span>
+            <span>Send Daily Digest</span>
+          </span>
+        </button>
+      </nav>
 
-          <label style="font-size: 13px; font-weight: 600; color: #475569; margin-left: 8px;">Locations:</label>
-          <select class="filter-select" id="location-filter">
-            <option value="all">All Locations (India & GCC)</option>
-            <option value="bengaluru">Bengaluru / Bangalore</option>
-            <option value="kerala">Kochi / Kerala</option>
-            <option value="mumbai">Mumbai</option>
-            <option value="hyderabad">Hyderabad</option>
-            <option value="gcc">GCC (Dubai, UAE, Saudi, Qatar)</option>
-            <option value="remote">Remote / Hybrid</option>
-          </select>
-
-          <label style="font-size: 13px; font-weight: 600; color: #475569; margin-left: 8px;">Freshness:</label>
-          <select class="filter-select" id="freshness-filter">
-            <option value="all">All Postings (&le; 7 Days)</option>
-            <option value="hot">🔥 Posted Last 24 Hours Only</option>
-          </select>
+      <!-- SIDEBAR STATUS WIDGETS -->
+      <div class="sidebar-footer">
+        <div class="sidebar-widget">
+          <div class="quota-header">
+            <span class="quota-title">Daily Application Cap</span>
+            <span class="quota-value" id="quota-text">0 / 15</span>
+          </div>
+          <div class="quota-track">
+            <div class="quota-fill" id="quota-bar"></div>
+          </div>
         </div>
 
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <a class="btn btn-outline" id="preview-digest-btn" href="/api/digests/preview" target="_blank" title="Preview the 15-job daily email digest in your browser">
-            📄 Preview 9 AM Digest
-          </a>
-          <button class="btn btn-outline" id="send-digest-btn" onclick="sendDailyDigestEmail()" title="Send email digest to aksamakbar@gmail.com">
-            📧 Send Daily 15 Digest
+        <div class="sidebar-widget cycle-widget" title="Job openings dynamically rotate every morning at 9:00 AM IST">
+          <span class="cycle-pulse"></span>
+          <div>
+            <div class="cycle-meta-title">9:00 AM Cycle: <span id="cycle-date-text">Today</span></div>
+            <div class="cycle-meta-sub">Auto-refreshed &amp; rotated daily</div>
+          </div>
+        </div>
+
+        <div class="sidebar-widget candidate-widget">
+          <div class="candidate-info">
+            <div class="candidate-name" id="sidebar-candidate-name">Aksam Akbar</div>
+            <div class="candidate-role" id="sidebar-candidate-role">Business &amp; Data Analyst</div>
+          </div>
+          <div style="display: flex; gap: 4px;">
+            <button type="button" class="sidebar-mini-btn" id="sidebar-upload-btn" title="Upload or switch CV">Switch</button>
+            <button type="button" class="sidebar-mini-btn" id="reset-profile-nav-btn" title="Reset to Aksam Akbar" style="display: none;">↺</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation">☰</button>
+          <div>
+            <h1 class="page-title" id="page-title">Review &amp; Apply Hub</h1>
+            <p class="page-subtitle" id="page-subtitle">Curated 0–2 YOE openings tailored to 90%+ ATS alignment</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="search-box">
+            <span class="search-box-icon">🔍</span>
+            <input type="search" class="search-input" id="global-search-input" placeholder="Search title, company, skill...">
+          </div>
+          <button type="button" class="btn btn-outline" id="upload-resume-nav-btn">
+            📤 Upload CV
           </button>
-          <button class="btn btn-primary" id="scan-jobs-btn">
-            🔍 Scan & Auto-Tailor Openings (&le;7d, 0-2 Yrs)
+          <button type="button" class="btn btn-primary" id="scan-jobs-btn">
+            ⚡ Scan Openings
           </button>
         </div>
-      </div>
+      </header>
 
-      <!-- JOBS GRID -->
-      <div class="job-grid" id="jobs-grid">
-        <!-- Rendered dynamically -->
-      </div>
-    </section>
-
-    <!-- TAB 2: APPLICATION TRACKER -->
-    <section class="tab-content" id="tab-tracker" style="display: none;">
-      <div style="background: white; border-radius: 12px; padding: 20px; border: 1px solid #e2e8f0; margin-bottom: 20px;">
-        <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 4px;">Archived Application Tracking</h3>
-        <p style="font-size: 13px; color: #64748b;">
-          Every applied job automatically saves the exact tailored PDF resume used for that application. Refer back to these specific resumes when preparing for recruiter calls and interviews.
-        </p>
-      </div>
-      <div class="job-grid" id="tracker-grid">
-        <!-- Rendered dynamically -->
-      </div>
-    </section>
-
-    <!-- TAB 3: SKILL GAPS & FUTURE LEARNING ROADMAP -->
-    <section class="tab-content" id="tab-skill-gaps" style="display: none;">
-      <div class="skill-gap-header-card">
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px; margin-bottom: 16px;">
-          <div>
-            <h3 style="font-size: 18px; font-weight: 800; color: #0f172a; margin-bottom: 6px;">
-              📈 Market Skill Gap Intelligence & Learning Roadmap
-            </h3>
-            <p style="font-size: 13px; color: #475569; max-width: 820px; line-height: 1.5;">
-              Continuously aggregated from all job scans across <strong>India &amp; GCC hiring markets</strong>. Skills remain tracked here across daily cycles until you check them off as completed.
-            </p>
-          </div>
-          <div class="skill-progress-box">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-              <span style="font-size: 12px; font-weight: 700; color: #334155;">Mastery Progress</span>
-              <span id="skill-progress-text" style="font-size: 12px; font-weight: 800; color: #2563eb;">0 of 0 Completed (0%)</span>
-            </div>
-            <div class="skill-progress-bar-bg">
-              <div id="skill-progress-fill" class="skill-progress-bar-fill" style="width: 0%;"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- FILTERS -->
-        <div class="skill-filter-bar">
-          <div class="skill-filter-buttons">
-            <button class="skill-filter-btn active" data-filter="all" onclick="filterSkillGaps('all')">
-              All Skills (<span id="count-all-skills">0</span>)
-            </button>
-            <button class="skill-filter-btn" data-filter="pending" onclick="filterSkillGaps('pending')">
-              ⏳ To Learn (<span id="count-pending-skills">0</span>)
-            </button>
-            <button class="skill-filter-btn" data-filter="completed" onclick="filterSkillGaps('completed')">
-              ✅ Mastered (<span id="count-completed-skills">0</span>)
-            </button>
-            <button class="skill-filter-btn" data-filter="gcc" onclick="filterSkillGaps('gcc')">
-              🌍 GCC Priority (<span id="count-gcc-skills">0</span>)
-            </button>
-          </div>
-          <div class="skill-legend-hint">
-            <span>🤖 1-Click Auto-Filled ChatGPT Prompts</span>
-            <span>•</span>
-            <span>▶️ Curated YouTube Courses</span>
-            <span>•</span>
-            <span>🌍 GCC Country Demand Tracking</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="skill-grid" id="skill-gaps-grid">
-        <!-- Rendered dynamically -->
-      </div>
-    </section>
-
-  </main>
-
-  <!-- SIDE-BY-SIDE REVIEW MODAL -->
-  <div class="modal-overlay" id="review-modal">
-    <div class="modal-container">
-      <div class="modal-header">
-        <div style="flex: 1; min-width: 0;">
-          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px;">
-            <h2 id="modal-job-title" style="font-size: 16px; font-weight: 800; color: #0f172a; margin: 0;">Job Details</h2>
-            <span id="modal-ats-score-pill" class="modal-meta-pill" style="background: #dcfce7; color: #166534; font-weight: 800; padding: 2px 8px; border-radius: 4px; font-size: 12px; border: 1px solid #86efac;">
-              🎯 ATS Match: 95%
-            </span>
-          </div>
-          <!-- MODAL METADATA ROW: Platform, Post Date, Experience, Location -->
-          <div class="modal-meta-row" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 11.5px; color: #475569; margin-top: 4px;">
-            <span class="meta-item">🌐 <strong>Platform:</strong> <span id="modal-platform-val">LinkedIn</span></span>
-            <span class="meta-item">📅 <strong>Posted:</strong> <span id="modal-date-val">Today</span></span>
-            <span class="meta-item">💼 <strong>Exp:</strong> <span id="modal-exp-val">0-2 Yrs</span></span>
-            <span class="meta-item">📍 <strong>Location:</strong> <span id="modal-location-val">Bengaluru</span></span>
-          </div>
-        </div>
-        <button class="modal-close-btn" onclick="closeReviewModal()">&times;</button>
-      </div>
-
-      <div class="modal-body">
-        <!-- LEFT PANE: APPLICATION FORM ASSISTANT -->
-        <div class="pane pane-left">
-          
-          <div style="font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 14px; display: flex; align-items: center; gap: 6px;">
-            <span>⚡</span> Application Form Assistant &amp; Fast-Fill
-          </div>
-
-          <!-- RESUME PATH CLIPBOARD -->
-          <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 12px; margin-bottom: 16px;">
-            <div style="font-size: 11px; font-weight: 700; color: #1e40af; text-transform: uppercase; margin-bottom: 4px;">
-              📄 Master Resume File (For Portal Upload)
-            </div>
-            <div style="display: flex; gap: 8px; align-items: center;">
-              <input type="text" id="copilot-resume-path" readonly style="flex: 1; font-size: 11px; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 4px; background: white; color: #334155; font-family: monospace;">
-              <button class="btn btn-primary" style="padding: 6px 12px; font-size: 11px; white-space: nowrap;" onclick="copyResumePath()">
-                📋 Copy Path (Ctrl+V)
-              </button>
-            </div>
-            <p style="font-size: 11px; color: #64748b; margin-top: 4px;">
-              💡 <em>When the job portal asks to upload your resume, click Browse, then press <strong>Ctrl+V</strong> in the file name box and hit Enter!</em>
-            </p>
-          </div>
-
-          <!-- CANDIDATE INFO 1-CLICK CLIPBOARD -->
-          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 16px;">
-            <div style="font-size: 11px; font-weight: 700; color: #475569; text-transform: uppercase; margin-bottom: 8px;">
-              👤 Quick Copy Profile Details
-            </div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-              <button class="btn btn-outline" style="font-size: 11px; padding: 5px 8px; justify-content: space-between;" onclick="copyField('Aksam Akbar', 'Name')">
-                <span>Full Name</span> <strong>Aksam Akbar 📋</strong>
-              </button>
-              <button class="btn btn-outline" style="font-size: 11px; padding: 5px 8px; justify-content: space-between;" onclick="copyField('aksamakbar@gmail.com', 'Email')">
-                <span>Email</span> <strong>aksamakbar@... 📋</strong>
-              </button>
-              <button class="btn btn-outline" style="font-size: 11px; padding: 5px 8px; justify-content: space-between;" onclick="copyField('+91 9539060872', 'Phone')">
-                <span>Phone</span> <strong>+91 9539060872 📋</strong>
-              </button>
-              <button class="btn btn-outline" style="font-size: 11px; padding: 5px 8px; justify-content: space-between;" onclick="copyField('https://linkedin.com/in/aksamakbar', 'LinkedIn')">
-                <span>LinkedIn</span> <strong>LinkedIn URL 📋</strong>
-              </button>
-              <button class="btn btn-outline" style="font-size: 11px; padding: 5px 8px; justify-content: space-between;" onclick="copyField('https://github.com/aksamakbar', 'GitHub')">
-                <span>GitHub</span> <strong>GitHub URL 📋</strong>
-              </button>
-              <button class="btn btn-outline" style="font-size: 11px; padding: 5px 8px; justify-content: space-between; border-color: #93c5fd; background: #eff6ff;" onclick="copyJobLocation()">
-                <span style="color: #1e40af; font-weight: 600;">Job Location</span> <strong id="quick-copy-job-loc" style="color: #1e40af;">Bengaluru 📋</strong>
-              </button>
-            </div>
-          </div>
-
-          <!-- STANDARD SCREENING QUESTIONS -->
-          <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 16px;">
-            <div style="font-size: 11px; font-weight: 700; color: #475569; text-transform: uppercase; margin-bottom: 8px;">
-              💬 Standard Screening Questions
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 6px;">
-              <div style="display: flex; justify-content: space-between; align-items: center; background: white; padding: 6px 10px; border-radius: 4px; border: 1px solid #e2e8f0; font-size: 12px;">
-                <span><strong>Notice Period:</strong> 30 Days (Negotiable for early release)</span>
-                <button class="btn btn-outline" style="padding: 2px 8px; font-size: 10px;" onclick="copyField('30 Days (negotiable for earlier release/buyout)', 'Notice Period')">Copy</button>
+      <main class="workspace-content">
+        <!-- VIEW 1: APPLY HUB -->
+        <section class="view-panel active" id="view-review">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div>
+                <div class="kpi-label">Ready in Queue</div>
+                <div class="kpi-value" id="stat-ready">0</div>
+                <div class="kpi-sub">Tailored to 90%+ ATS match</div>
               </div>
-              <div style="display: flex; justify-content: space-between; align-items: center; background: white; padding: 6px 10px; border-radius: 4px; border: 1px solid #e2e8f0; font-size: 12px;">
-                <span><strong>Expected CTC:</strong> 6,00,000 INR (6 LPA)</span>
-                <button class="btn btn-outline" style="padding: 2px 8px; font-size: 10px;" onclick="copyField('6,00,000 INR (6 LPA)', 'Expected CTC')">Copy</button>
+              <div class="kpi-icon blue">🎯</div>
+            </div>
+            <div class="kpi-card">
+              <div>
+                <div class="kpi-label">Applied Today</div>
+                <div class="kpi-value" id="stat-today">0 / 15</div>
+                <div class="kpi-sub">Portal credibility cap</div>
+              </div>
+              <div class="kpi-icon amber">⚡</div>
+            </div>
+            <div class="kpi-card">
+              <div>
+                <div class="kpi-label">Total Applied</div>
+                <div class="kpi-value" id="stat-applied">0</div>
+                <div class="kpi-sub">Tracked with CV archive</div>
+              </div>
+              <div class="kpi-icon green">📋</div>
+            </div>
+            <div class="kpi-card">
+              <div>
+                <div class="kpi-label">Interviews</div>
+                <div class="kpi-value" id="stat-interviews">0</div>
+                <div class="kpi-sub">Shortlists &amp; active prep</div>
+              </div>
+              <div class="kpi-icon indigo">🏆</div>
+            </div>
+          </div>
+
+          <div class="toolbar-card">
+            <div class="filters-row">
+              <div class="filter-field">
+                <label class="filter-label" for="role-filter">Role</label>
+                <select class="filter-select" id="role-filter">
+                  <option value="all">All Relevant Roles</option>
+                  <option value="business analyst">Business Analyst</option>
+                  <option value="data analyst">Data Analyst</option>
+                  <option value="pricing">Pricing Analyst</option>
+                  <option value="operations">Operations / Reporting</option>
+                  <option value="excel">Excel Based Roles</option>
+                  <option value="account manager">Account Manager</option>
+                </select>
+              </div>
+
+              <div class="filter-field">
+                <label class="filter-label" for="location-filter">Location</label>
+                <select class="filter-select" id="location-filter">
+                  <option value="all">All (India &amp; GCC)</option>
+                  <option value="bengaluru">Bengaluru / Bangalore</option>
+                  <option value="kerala">Kochi / Kerala</option>
+                  <option value="mumbai">Mumbai</option>
+                  <option value="hyderabad">Hyderabad</option>
+                  <option value="gcc">GCC (Dubai, UAE, Saudi, Qatar)</option>
+                  <option value="remote">Remote / Hybrid</option>
+                </select>
+              </div>
+
+              <div class="filter-field">
+                <label class="filter-label" for="freshness-filter">Freshness</label>
+                <select class="filter-select" id="freshness-filter">
+                  <option value="all">All (&le; 7 Days)</option>
+                  <option value="hot">🔥 Last 24 Hours</option>
+                </select>
+              </div>
+
+              <div class="filter-field">
+                <label class="filter-label" for="sort-filter">Sort</label>
+                <select class="filter-select" id="sort-filter">
+                  <option value="priority">Priority Hub + ATS Score</option>
+                  <option value="score">Highest ATS Score</option>
+                  <option value="newest">Newest Posted First</option>
+                </select>
               </div>
             </div>
-          </div>
 
-          <!-- SUMMARIZED TAILOR-MADE JOB RESPONSIBILITIES -->
-          <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 12px; margin-bottom: 16px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-              <div style="font-size: 11px; font-weight: 700; color: #166534; text-transform: uppercase;">
-                💼 Summarized Past Responsibilities (Tailor-Made for this JD)
-              </div>
-              <span style="font-size: 10px; color: #15803d; font-weight: 700; background: #dcfce7; padding: 1px 6px; border-radius: 3px;">Concise &amp; JD-Aligned</span>
-            </div>
-            <p style="font-size: 11px; color: #166534; margin-bottom: 8px;">
-              CV-grounded narrative summary paragraphs, emphasizing relevant competencies matching this opening. Paste directly into portal work history fields:
-            </p>
-
-            <!-- RESPONSIBILITY 1: JUNIOR PRICING ANALYST -->
-            <div style="background: white; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px; margin-bottom: 10px;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                <strong style="font-size: 11.5px; color: #0f172a;">📌 Junior Pricing Analyst Responsibilities</strong>
-                <button class="btn btn-outline" style="font-size: 10.5px; padding: 3px 8px; font-weight: 700; color: #166534;" onclick="copyTailoredResponsibilities('pricing')">
-                  📋 Copy Summary
-                </button>
-              </div>
-              <textarea id="tailored-resp-pricing" readonly style="width: 100%; height: 105px; font-size: 11px; padding: 7px 9px; border: 1px solid #e2e8f0; border-radius: 4px; background: #f8fafc; font-family: inherit; resize: vertical; line-height: 1.45; color: #334155;"></textarea>
-            </div>
-
-            <!-- RESPONSIBILITY 2: ASSOCIATE PROJECT MANAGER -->
-            <div style="background: white; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 10px;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                <strong style="font-size: 11.5px; color: #0f172a;">📌 Associate Project Manager Responsibilities</strong>
-                <button class="btn btn-outline" style="font-size: 10.5px; padding: 3px 8px; font-weight: 700; color: #166534;" onclick="copyTailoredResponsibilities('pm')">
-                  📋 Copy Summary
-                </button>
-              </div>
-              <textarea id="tailored-resp-pm" readonly style="width: 100%; height: 105px; font-size: 11px; padding: 7px 9px; border: 1px solid #e2e8f0; border-radius: 4px; background: #f8fafc; font-family: inherit; resize: vertical; line-height: 1.45; color: #334155;"></textarea>
-            </div>
-          </div>
-
-          <!-- ASK COPILOT CUSTOM QUESTION -->
-          <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 12px; margin-bottom: 16px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-              <div style="font-size: 11px; font-weight: 700; color: #92400e; text-transform: uppercase;">
-                🤖 AI Portal Question Solver
-              </div>
-              <span style="font-size: 10.5px; color: #b45309; font-weight: 600;">Tailored to Aksam's Profile &amp; Role</span>
-            </div>
-            <p style="font-size: 11.5px; color: #78350f; margin-bottom: 8px;">
-              Paste any screening/interview question asked by the employer portal to generate a tailored answer:
-            </p>
-
-            <div style="display: flex; gap: 6px; margin-bottom: 8px;">
-              <input type="text" id="copilot-custom-question" placeholder="e.g. Describe your experience with SQL and Power BI dashboards..." style="flex: 1; font-size: 12px; padding: 7px 10px; border: 1px solid #d97706; border-radius: 4px; outline: none;">
-              <button class="btn btn-primary" style="background: #d97706; border-color: #d97706; padding: 6px 12px; font-size: 11px; white-space: nowrap;" onclick="askCopilotQuestion()">
-                ⚡ Solve
-              </button>
-              <button class="btn btn-outline" style="background: #f0fdf4; border-color: #86efac; color: #166534; padding: 6px 10px; font-size: 11px; white-space: nowrap; font-weight: 700;" onclick="solveQuestionInChatGPT()" title="Open ChatGPT with this exact question + candidate profile pre-filled">
-                🤖 In ChatGPT
+            <div class="toolbar-meta">
+              <span class="result-count-pill" id="review-result-count">0 openings</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="clear-filters-btn" style="display: none;">
+                Reset Filters
               </button>
             </div>
-
-            <textarea id="copilot-answer-output" readonly placeholder="Tailored answer will appear here..." style="width: 100%; height: 85px; font-size: 11.5px; padding: 8px 10px; border: 1px solid #fde68a; border-radius: 4px; background: white; resize: vertical; display: none; margin-bottom: 6px; line-height: 1.4; color: #1e293b;"></textarea>
-            <button id="copilot-copy-answer-btn" class="btn btn-outline" style="display: none; font-size: 11px; padding: 4px 10px; font-weight: 700; color: #166534;" onclick="copyCopilotAnswer()">
-              📋 Copy Generated Answer
-            </button>
           </div>
 
-          <!-- TAILORED COVER LETTER / EMAIL -->
-          <div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-              <h4 style="font-size: 12px; font-weight: 700; color: #0f172a;">Tailored Cover Letter / Cold Email:</h4>
-              <button class="btn btn-outline" style="font-size: 11px; padding: 4px 8px;" onclick="copyCoverLetter()">📋 Copy Letter</button>
-            </div>
-            <textarea id="modal-cover-letter" style="width: 100%; height: 120px; font-size: 11.5px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit; resize: vertical; margin-bottom: 8px;"></textarea>
-          </div>
+          <div class="job-grid" id="jobs-grid"></div>
+        </section>
 
-        </div>
-
-        <!-- RIGHT PANE: ATS KEYWORD GAP ANALYZER & JOB DESCRIPTION -->
-        <div class="pane pane-right">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+        <!-- VIEW 2: APPLICATION TRACKER -->
+        <section class="view-panel" id="view-tracker">
+          <div class="section-banner">
             <div>
-              <h3 style="font-size: 14.5px; font-weight: 800; color: #0f172a; margin: 0; display: flex; align-items: center; gap: 6px;">
-                <span>🎯</span> ATS Keyword Gap &amp; Match Booster
-              </h3>
-              <p style="font-size: 11px; color: #64748b; margin: 2px 0 0 0;">
-                Profile alignment analysis to maximize your recruiter search rank.
+              <h2 class="surface-title">Archived Application Tracker</h2>
+              <p class="surface-sub" style="margin-bottom: 0;">
+                Track pipeline progress and download the tailored PDF resume submitted for each role.
               </p>
             </div>
-            <div style="display: flex; gap: 8px;">
-              <a id="modal-download-cv" href="resumes/Aksam_Akbar_Resume.pdf" target="_blank" class="btn btn-primary" style="font-size: 11.5px; padding: 6px 12px; background: #2563eb;">
-                📥 Download Master CV
-              </a>
+            <div class="pipeline-pills" id="tracker-stage-pills">
+              <button type="button" class="pill-filter active" data-stage="all">All Tracked</button>
+              <button type="button" class="pill-filter" data-stage="applied">Applied</button>
+              <button type="button" class="pill-filter" data-stage="interview">Interview</button>
+              <button type="button" class="pill-filter" data-stage="offer">Offer</button>
+              <button type="button" class="pill-filter" data-stage="rejected">Archived</button>
             </div>
           </div>
 
-          <!-- SCORE BREAKDOWN CARDS -->
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;">
-            <div style="background: #f0fdf4; border: 1px solid #86efac; border-radius: 8px; padding: 10px; text-align: center;">
-              <div style="font-size: 10.5px; font-weight: 700; color: #166534; text-transform: uppercase;">
-                Profile ATS Match
+          <div class="job-grid" id="tracker-grid"></div>
+        </section>
+
+        <!-- VIEW 3: SKILL GAPS & LEARNING ROADMAP -->
+        <section class="view-panel" id="view-skill-gaps">
+          <div class="skill-header-card">
+            <div class="skill-header-top">
+              <div>
+                <h2 class="surface-title">Market Skill Gap Intelligence &amp; Learning Roadmap</h2>
+                <p class="surface-sub" style="margin-bottom: 0; max-width: 760px;">
+                  Continuously aggregated from India &amp; GCC hiring requirements. Skills stay tracked across daily cycles until marked mastered.
+                </p>
               </div>
-              <div id="right-pane-ats-score" style="font-size: 24px; font-weight: 900; color: #15803d; margin: 2px 0;">
-                92%
-              </div>
-              <div id="right-pane-match-label" style="font-size: 10.5px; color: #166534; font-weight: 600;">
-                ✓ Strong Alignment
+              <div class="skill-progress-card">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+                  <span style="font-size: 12px; font-weight: 700; color: var(--text-secondary);">Mastery Progress</span>
+                  <span id="skill-progress-text" style="font-size: 12px; font-weight: 800; color: var(--primary);">0 of 0 Mastered (0%)</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill" id="skill-progress-fill" style="width: 0%;"></div>
+                </div>
               </div>
             </div>
-            <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 10px; text-align: center;">
-              <div style="font-size: 10.5px; font-weight: 700; color: #92400e; text-transform: uppercase;">
-                Missing Keyword Gaps
+
+            <div class="pipeline-pills" id="skill-filter-pills">
+              <button type="button" class="pill-filter active" data-skill-filter="all">
+                All Skills (<span id="count-all-skills">0</span>)
+              </button>
+              <button type="button" class="pill-filter" data-skill-filter="pending">
+                ⏳ To Learn (<span id="count-pending-skills">0</span>)
+              </button>
+              <button type="button" class="pill-filter" data-skill-filter="completed">
+                ✅ Mastered (<span id="count-completed-skills">0</span>)
+              </button>
+              <button type="button" class="pill-filter" data-skill-filter="gcc">
+                🌍 GCC Priority (<span id="count-gcc-skills">0</span>)
+              </button>
+            </div>
+          </div>
+
+          <div class="skill-grid" id="skill-gaps-grid"></div>
+        </section>
+
+        <!-- VIEW 4: CANDIDATE PROFILE & RESUME SWITCHER -->
+        <section class="view-panel" id="view-profile">
+          <div class="profile-grid">
+            <div class="surface-card" id="profile-summary-card">
+              <!-- Populated dynamically by profileView.js -->
+            </div>
+
+            <div class="surface-card">
+              <h2 class="surface-title">Switch Profile or Score Another CV</h2>
+              <p class="surface-sub">
+                Upload an updated resume or test how a friend's CV matches all curated openings—100% locally in your browser.
+              </p>
+              <div style="display: flex; flex-direction: column; gap: 12px;">
+                <button type="button" class="btn btn-primary" id="profile-open-upload-btn">
+                  📤 Open Resume Parser &amp; Profile Switcher
+                </button>
+                <a class="btn btn-outline" id="profile-download-master-btn" href="/api/resumes/Aksam_Akbar_Resume.pdf?download=true" target="_blank" rel="noopener noreferrer">
+                  📥 Download Default Master CV (PDF)
+                </a>
+                <button type="button" class="btn btn-outline" id="profile-reset-btn" style="display: none;">
+                  ↺ Restore Aksam Akbar Default Profile
+                </button>
               </div>
-              <div id="right-pane-gap-count" style="font-size: 24px; font-weight: 900; color: #b45309; margin: 2px 0;">
-                2 Gaps
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- SIDE-BY-SIDE REVIEW & COPILOT MODAL -->
+  <div class="modal-overlay" id="review-modal" role="dialog" aria-modal="true" aria-labelledby="modal-job-title">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div style="min-width: 0; flex: 1;">
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <h2 class="modal-title" id="modal-job-title">Job Details</h2>
+            <span class="badge kw-matched" id="modal-ats-score-pill">🎯 ATS Match: 95%</span>
+          </div>
+          <div class="modal-meta-row">
+            <span>🌐 <strong>Platform:</strong> <span id="modal-platform-val">LinkedIn</span></span>
+            <span>📅 <strong>Posted:</strong> <span id="modal-date-val">Today</span></span>
+            <span>💼 <strong>Exp:</strong> <span id="modal-exp-val">0-2 Yrs</span></span>
+            <span>📍 <strong>Location:</strong> <span id="modal-location-val">Bengaluru</span></span>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" id="close-review-modal-btn" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-split-body">
+        <!-- LEFT PANE: APPLICATION COPILOT -->
+        <div class="modal-pane modal-pane-left">
+          <div class="copilot-tabs" role="tablist">
+            <button type="button" class="copilot-tab-btn active" data-copilot-tab="quickfill">⚡ Quick Fill</button>
+            <button type="button" class="copilot-tab-btn" data-copilot-tab="summaries">💼 Role Summaries</button>
+            <button type="button" class="copilot-tab-btn" data-copilot-tab="qa">🤖 AI Q&amp;A &amp; Letter</button>
+          </div>
+
+          <!-- TAB 1: QUICK FILL -->
+          <div class="copilot-section active" id="copilot-tab-quickfill">
+            <div class="copilot-card info">
+              <div class="copilot-card-title">
+                <span>📄 Master Resume File Path</span>
+                <button type="button" class="btn btn-primary btn-sm" id="copy-resume-path-btn">📋 Copy Path</button>
               </div>
-              <div style="font-size: 10.5px; color: #92400e; font-weight: 600;">
-                Add in portal answers for 98%+
+              <div style="display: flex; gap: 8px; align-items: center;">
+                <input type="text" class="mono-input" id="copilot-resume-path" readonly>
+              </div>
+              <p style="font-size: 11px; color: var(--text-muted); margin-top: 6px;">
+                In the portal file dialog, press <strong>Ctrl+V</strong> in the File name box and hit Enter.
+              </p>
+            </div>
+
+            <div class="copilot-card">
+              <div class="copilot-card-title">
+                <span>👤 Quick Copy Profile Details</span>
+              </div>
+              <div class="quick-copy-grid" id="copilot-quick-copy-grid">
+                <button type="button" class="copy-chip-btn" data-copy-field="name">
+                  <span>Full Name</span> <strong id="qc-name-val">Aksam Akbar 📋</strong>
+                </button>
+                <button type="button" class="copy-chip-btn" data-copy-field="email">
+                  <span>Email</span> <strong id="qc-email-val">aksamakbar@... 📋</strong>
+                </button>
+                <button type="button" class="copy-chip-btn" data-copy-field="phone">
+                  <span>Phone</span> <strong id="qc-phone-val">+91 9539060872 📋</strong>
+                </button>
+                <button type="button" class="copy-chip-btn" data-copy-field="linkedin">
+                  <span>LinkedIn</span> <strong>LinkedIn URL 📋</strong>
+                </button>
+                <button type="button" class="copy-chip-btn" data-copy-field="github">
+                  <span>GitHub</span> <strong>GitHub URL 📋</strong>
+                </button>
+                <button type="button" class="copy-chip-btn" data-copy-field="location" style="border-color: var(--primary-border); background: var(--primary-soft);">
+                  <span>Job Location</span> <strong id="quick-copy-job-loc">Bengaluru 📋</strong>
+                </button>
+              </div>
+            </div>
+
+            <div class="copilot-card">
+              <div class="copilot-card-title">
+                <span>💬 Standard Screening Answers</span>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                <div class="copy-chip-btn" style="cursor: default;">
+                  <span><strong>Notice Period:</strong> 30 Days (Negotiable)</span>
+                  <button type="button" class="btn btn-outline btn-sm" data-copy-literal="30 Days (negotiable for earlier release/buyout)" data-copy-label="Notice Period">Copy</button>
+                </div>
+                <div class="copy-chip-btn" style="cursor: default;">
+                  <span><strong>Expected CTC:</strong> 6,00,000 INR (6 LPA)</span>
+                  <button type="button" class="btn btn-outline btn-sm" data-copy-literal="6,00,000 INR (6 LPA)" data-copy-label="Expected CTC">Copy</button>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- SECTION 1: WHICHEVER IS GOOD (MATCHED SKILLS) -->
-          <div style="background: white; border: 1px solid #bbf7d0; border-radius: 8px; padding: 12px; margin-bottom: 14px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-              <div style="display: flex; align-items: center; gap: 6px;">
-                <span style="background: #dcfce7; color: #166534; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold;">✓</span>
-                <strong style="font-size: 12.5px; color: #166534;">Whichever is Good (Matched Profile Strengths)</strong>
+          <!-- TAB 2: ROLE SUMMARIES -->
+          <div class="copilot-section" id="copilot-tab-summaries">
+            <div class="copilot-card success">
+              <div class="copilot-card-title">
+                <span>📌 Junior Pricing Analyst Summary</span>
+                <button type="button" class="btn btn-outline btn-sm" id="copy-resp-pricing-btn">📋 Copy</button>
               </div>
-              <span id="good-skills-count" style="font-size: 10.5px; font-weight: 800; background: #dcfce7; color: #166534; padding: 1px 6px; border-radius: 4px;">5 Matched</span>
+              <textarea class="copilot-textarea" id="tailored-resp-pricing" rows="6" readonly></textarea>
             </div>
-            <p style="font-size: 11px; color: #475569; margin-bottom: 8px; line-height: 1.4;">
-              These keywords from the job description are already present in your resume, past experience, and projects:
-            </p>
-            <div id="good-keywords-list" style="display: flex; flex-wrap: wrap; gap: 5px;">
-              <!-- Populated dynamically -->
-            </div>
-          </div>
 
-          <!-- SECTION 2: WHICHEVER NEED TO IMPROVE OR ADD (KEYWORD GAPS) -->
-          <div style="background: white; border: 1px solid #fed7aa; border-radius: 8px; padding: 12px; margin-bottom: 14px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-              <div style="display: flex; align-items: center; gap: 6px;">
-                <span style="background: #ffedd5; color: #c2410c; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold;">!</span>
-                <strong style="font-size: 12.5px; color: #9a3412;">Whichever Need to Improve or Add (Keyword Gaps)</strong>
+            <div class="copilot-card success">
+              <div class="copilot-card-title">
+                <span>📌 Associate Project Manager Summary</span>
+                <button type="button" class="btn btn-outline btn-sm" id="copy-resp-pm-btn">📋 Copy</button>
               </div>
-              <span id="gap-skills-count" style="font-size: 10.5px; font-weight: 800; background: #ffedd5; color: #c2410c; padding: 1px 6px; border-radius: 4px;">2 Gaps</span>
-            </div>
-            <p style="font-size: 11px; color: #475569; margin-bottom: 8px; line-height: 1.4;">
-              These keywords are requested in the job description. <strong>Incorporate them into your portal answers, screening inputs, or interview notes to maximize your match score:</strong>
-            </p>
-            <div id="gap-keywords-list" style="display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px;">
-              <!-- Populated dynamically -->
-            </div>
-            <div style="background: #fff7ed; border-left: 3px solid #f97316; padding: 6px 10px; border-radius: 4px; font-size: 11px; color: #7c2d12; line-height: 1.4;">
-              💡 <strong>Action Tip:</strong> When submitting on the employer portal, weave these missing terms into the custom question solver on the left to pass all ATS keyword filters.
+              <textarea class="copilot-textarea" id="tailored-resp-pm" rows="6" readonly></textarea>
             </div>
           </div>
 
-          <!-- SECTION 3: FULL EMPLOYER JOB DESCRIPTION -->
-          <div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-              <strong style="font-size: 12.5px; color: #0f172a;">📋 Employer Job Description &amp; Requirements:</strong>
-              <span style="font-size: 10.5px; color: #64748b;">Keywords highlighted below</span>
+          <!-- TAB 3: AI QUESTION SOLVER & COVER LETTER -->
+          <div class="copilot-section" id="copilot-tab-qa">
+            <div class="copilot-card warning">
+              <div class="copilot-card-title">
+                <span>🤖 AI Portal Question Solver</span>
+                <button type="button" class="btn btn-outline btn-sm" id="solve-chatgpt-btn">In ChatGPT ↗</button>
+              </div>
+              <div class="copilot-chips-row">
+                <button type="button" class="copilot-chip" data-prompt-preset="Why should we hire you for this role?">Why hire you?</button>
+                <button type="button" class="copilot-chip" data-prompt-preset="Describe your experience with SQL and Power BI dashboards.">SQL &amp; Power BI</button>
+                <button type="button" class="copilot-chip" data-prompt-preset="What is your notice period and expected CTC?">Notice &amp; CTC</button>
+                <button type="button" class="copilot-chip" data-prompt-preset="Are you open to relocating or working hybrid?">Relocation</button>
+              </div>
+              <div style="display: flex; gap: 6px; margin-bottom: 8px;">
+                <input type="text" class="search-input" id="copilot-custom-question" placeholder="Paste employer screening question..." style="padding-left: 10px;">
+                <button type="button" class="btn btn-primary btn-sm" id="ask-copilot-btn">⚡ Solve</button>
+              </div>
+              <textarea class="copilot-textarea" id="copilot-answer-output" rows="4" readonly style="display: none; margin-bottom: 6px;"></textarea>
+              <button type="button" class="btn btn-outline btn-sm" id="copilot-copy-answer-btn" style="display: none;">📋 Copy Generated Answer</button>
             </div>
-            <div id="right-pane-jd-text" style="font-size: 12px; color: #334155; line-height: 1.55; white-space: pre-line; max-height: 320px; overflow-y: auto; padding: 10px; background: #f8fafc; border-radius: 6px; border: 1px solid #e2e8f0;">
-              <!-- JD populated dynamically with highlighted keywords -->
+
+            <div class="copilot-card">
+              <div class="copilot-card-title">
+                <span>✉️ Tailored Cover Letter / Cold Email</span>
+                <button type="button" class="btn btn-outline btn-sm" id="copy-cover-letter-btn">📋 Copy Letter</button>
+              </div>
+              <textarea class="copilot-textarea" id="modal-cover-letter" rows="7"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT PANE: ATS MATCH & JOB DESCRIPTION -->
+        <div class="modal-pane modal-pane-right">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <div>
+              <h3 class="surface-title" style="margin-bottom: 0;">🎯 ATS Keyword Gap &amp; Match Booster</h3>
+              <p class="surface-sub" style="margin-bottom: 0;">Optimize your portal answers against target JD keywords</p>
+            </div>
+            <a id="modal-download-cv" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              📥 Download Tailored CV
+            </a>
+          </div>
+
+          <div class="score-split-grid">
+            <div class="score-tile green">
+              <div class="kpi-label" style="color: var(--success-dark);">Profile ATS Match</div>
+              <div class="score-tile-val" id="right-pane-ats-score" style="color: var(--success-dark);">92%</div>
+              <div id="right-pane-match-label" style="font-size: 11px; font-weight: 600; color: var(--success-dark);">✓ Strong Alignment</div>
+            </div>
+            <div class="score-tile amber">
+              <div class="kpi-label" style="color: var(--warning-dark);">Keyword Gaps</div>
+              <div class="score-tile-val" id="right-pane-gap-count" style="color: var(--warning-dark);">0 Gaps</div>
+              <div style="font-size: 11px; font-weight: 600; color: var(--warning-dark);">Include in screening answers</div>
             </div>
           </div>
 
+          <div class="copilot-card">
+            <div class="copilot-card-title">
+              <span>✓ Matched Profile Strengths</span>
+              <span class="badge kw-matched" id="good-skills-count">0 Matched</span>
+            </div>
+            <div class="keywords-row" id="good-keywords-list" style="margin-top: 0;"></div>
+          </div>
+
+          <div class="copilot-card">
+            <div class="copilot-card-title">
+              <span>! Missing Keyword Gaps</span>
+              <span class="badge kw-missing" id="gap-skills-count">0 Gaps</span>
+            </div>
+            <div class="keywords-row" id="gap-keywords-list" style="margin-top: 0;"></div>
+          </div>
+
+          <div class="copilot-card">
+            <div class="copilot-card-title">
+              <span>📋 Employer Job Description</span>
+              <span style="font-size: 10.5px; color: var(--text-muted); text-transform: none; font-weight: 500;">Green = matched, Amber = gap</span>
+            </div>
+            <div class="jd-box" id="right-pane-jd-text"></div>
+          </div>
         </div>
       </div>
 
       <div class="modal-footer">
-        <button class="btn btn-outline" onclick="closeReviewModal()">Close</button>
-        <div style="display: flex; gap: 10px;">
-          <a class="btn btn-primary" id="modal-launch-portal-btn" href="#" target="_blank" rel="noopener noreferrer" style="padding: 10px 18px; font-size: 13px; text-decoration: none;" onclick="launchPortalFromModal(event)">
-            🌐 Step 1: Open Portal in Browser
+        <button type="button" class="btn btn-outline" id="footer-close-modal-btn">Close</button>
+        <div class="modal-footer-group">
+          <a class="btn btn-primary" id="modal-launch-portal-btn" href="#" target="_blank" rel="noopener noreferrer">
+            🌐 Step 1: Open Portal
           </a>
-          <button class="btn btn-success" id="modal-confirm-btn" style="padding: 10px 20px; font-size: 13px;" onclick="confirmSubmissionFromModal()">
+          <button type="button" class="btn btn-success" id="modal-confirm-btn">
             ✅ Step 2: Confirm Submitted
           </button>
         </div>
@@ -499,107 +544,99 @@
   </div>
 
   <!-- RESUME UPLOAD & PROFILE SWITCH MODAL -->
-  <div class="modal-overlay" id="resume-upload-modal">
-    <div class="modal-dialog upload-modal-container">
+  <div class="modal-overlay" id="resume-upload-modal" role="dialog" aria-modal="true" aria-labelledby="upload-modal-title">
+    <div class="modal-container modal-compact">
       <div class="modal-header">
         <div>
-          <div class="modal-title">📤 Upload Resume &amp; Switch Profile</div>
-          <div class="modal-subtitle">Upload your updated CV or test with a friend's resume to calculate personalized ATS matches</div>
+          <h2 class="modal-title" id="upload-modal-title">📤 Upload Resume &amp; Switch Profile</h2>
+          <p class="modal-subtitle">Re-score all openings with your updated CV or test a friend's resume</p>
         </div>
-        <button class="modal-close" onclick="closeResumeUploadModal()">&times;</button>
+        <button type="button" class="modal-close-btn" id="close-upload-modal-btn" aria-label="Close modal">&times;</button>
       </div>
 
-      <div class="modal-body" style="padding: 24px;">
-        
-        <!-- DUAL PURPOSE CALLOUT BANNER -->
+      <div class="modal-scroll-body">
         <div class="upload-purpose-banner">
           <div class="purpose-card">
-            <span class="purpose-icon">🔄</span>
+            <span>🔄</span>
             <div>
-              <strong>1. Updated CV Mode</strong>
-              <p>Re-evaluate openings and refresh your scores with your latest experience and projects.</p>
+              <strong>Updated CV Mode</strong>
+              <p>Re-evaluate openings and refresh scores with your latest skills and experience.</p>
             </div>
           </div>
           <div class="purpose-card">
-            <span class="purpose-icon">👥</span>
+            <span>👥</span>
             <div>
-              <strong>2. Friend's CV Matcher</strong>
-              <p>Let a friend check how their specific skills match today's curated roles without any setup.</p>
+              <strong>Friend's CV Matcher</strong>
+              <p>Score today's curated roles for someone else's CV without changing backend config.</p>
             </div>
           </div>
         </div>
 
-        <!-- DRAG AND DROP ZONE -->
-        <div class="resume-dropzone" id="resume-dropzone" onclick="document.getElementById('resume-file-input').click()">
-          <input type="file" id="resume-file-input" accept=".pdf,.txt,.docx,.json" style="display: none;" onchange="handleResumeFileSelect(event)">
+        <div class="resume-dropzone" id="resume-dropzone">
+          <input type="file" id="resume-file-input" accept=".pdf,.txt,.docx,.json" style="display: none;">
           <div class="dropzone-icon">📄</div>
-          <div class="dropzone-text"><strong>Click to browse</strong> or drag &amp; drop your resume here</div>
-          <div class="dropzone-sub">Supported formats: <strong>PDF (Auto-Parsed in Browser), TXT, JSON, DOCX</strong></div>
-          <div class="dropzone-hint">🔒 Runs 100% privately in your browser &bull; Works seamlessly on GitHub Pages</div>
+          <div style="font-size: 14px; font-weight: 600; color: var(--text-primary);">
+            Click to browse or drag &amp; drop a resume
+          </div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">
+            Supported: PDF (parsed in browser), TXT, JSON, DOCX
+          </div>
+          <div class="dropzone-hint">🔒 Runs 100% privately in your browser</div>
         </div>
 
-        <!-- OR PASTE TEXT TOGGLE -->
-        <div style="margin-top: 14px; text-align: center;">
-          <button type="button" class="btn-text-link" id="toggle-paste-btn" onclick="togglePasteArea()">
+        <div style="text-align: center;">
+          <button type="button" class="btn btn-ghost btn-sm" id="toggle-paste-btn">
             ✍️ Or paste resume text directly
           </button>
         </div>
 
-        <div id="paste-resume-area" style="display: none; margin-top: 12px;">
-          <textarea id="paste-resume-text" placeholder="Paste your resume / CV text here (Summary, Skills, Work Experience)..." rows="6" style="width: 100%; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; font-size: 13px; font-family: inherit; resize: vertical; box-sizing: border-box;"></textarea>
+        <div id="paste-resume-area" style="display: none;">
+          <textarea class="copilot-textarea" id="paste-resume-text" rows="5" placeholder="Paste resume text (Summary, Skills, Work Experience)..."></textarea>
           <div style="margin-top: 8px; text-align: right;">
-            <button class="btn btn-outline" style="padding: 6px 14px; font-size: 12px;" onclick="parsePastedText()">Parse Pasted Text</button>
+            <button type="button" class="btn btn-outline btn-sm" id="parse-pasted-btn">Parse Pasted Text</button>
           </div>
         </div>
 
-        <!-- PARSING STATUS / SPINNER -->
-        <div id="upload-parsing-status" style="display: none; text-align: center; padding: 20px 0;">
+        <div id="upload-parsing-status" style="display: none; text-align: center; padding: 14px 0;">
           <div class="spinner-blue"></div>
-          <div style="margin-top: 10px; font-weight: 600; color: #1e40af; font-size: 14px;" id="parsing-status-text">
-            Reading and extracting skills from resume...
+          <div id="parsing-status-text" style="margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--primary);">
+            Extracting skills from resume...
           </div>
         </div>
 
-        <!-- PARSED PROFILE PREVIEW -->
-        <div id="parsed-profile-preview" style="display: none; margin-top: 18px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 18px;">
-          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+        <div class="parsed-preview-box" id="parsed-profile-preview" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px;">
             <div>
-              <div style="font-size: 11px; font-weight: 700; color: #16a34a; text-transform: uppercase; letter-spacing: 0.5px;">✓ Resume Parsed Successfully</div>
-              <h3 id="preview-candidate-name" style="margin: 4px 0 2px 0; font-size: 18px; font-weight: 800; color: #0f172a;">CANDIDATE NAME</h3>
-              <div id="preview-candidate-headline" style="font-size: 13px; color: #2563eb; font-weight: 600;">Data &amp; Business Analyst</div>
+              <div style="font-size: 11px; font-weight: 700; color: var(--success-dark); text-transform: uppercase;">✓ Resume Parsed</div>
+              <h3 id="preview-candidate-name" style="font-size: 17px; font-weight: 800; color: var(--text-primary);">CANDIDATE</h3>
+              <div id="preview-candidate-headline" style="font-size: 12.5px; color: var(--primary); font-weight: 600;">Analyst</div>
             </div>
-            <span class="badge-pill-green">Ready to Match</span>
+            <span class="badge kw-matched">Ready to Match</span>
           </div>
-
-          <div style="display: flex; gap: 16px; font-size: 12px; color: #475569; margin-bottom: 14px; flex-wrap: wrap;">
-            <div>📧 <span id="preview-candidate-email">email@example.com</span></div>
-            <div>📱 <span id="preview-candidate-phone">+91 0000000000</span></div>
+          <div style="display: flex; gap: 14px; font-size: 12px; color: var(--text-muted); margin-bottom: 10px; flex-wrap: wrap;">
+            <span>📧 <span id="preview-candidate-email">-</span></span>
+            <span>📱 <span id="preview-candidate-phone">-</span></span>
           </div>
-
-          <div style="margin-bottom: 8px;">
-            <div style="font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 6px;">
-              Detected Skills (<span id="preview-skills-count">0</span>):
-            </div>
-            <div id="preview-skills-tags" style="display: flex; flex-wrap: wrap; gap: 6px; max-height: 120px; overflow-y: auto;">
-              <!-- Populated with skill pills -->
-            </div>
+          <div style="font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;">
+            Detected Skills (<span id="preview-skills-count">0</span>):
           </div>
+          <div class="keywords-row" id="preview-skills-tags" style="margin-top: 0; max-height: 110px; overflow-y: auto;"></div>
         </div>
-
       </div>
 
       <div class="modal-footer">
-        <button class="btn btn-outline" onclick="closeResumeUploadModal()">Cancel</button>
-        <button class="btn btn-primary" id="apply-parsed-profile-btn" style="display: none; padding: 10px 22px; font-size: 13px;" onclick="activateUploadedProfile()">
-          ✨ Apply Profile &amp; Re-Score All Openings
+        <button type="button" class="btn btn-outline" id="cancel-upload-modal-btn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="apply-parsed-profile-btn" style="display: none;">
+          ✨ Apply Profile &amp; Re-Score Openings
         </button>
       </div>
     </div>
   </div>
 
-  <!-- FLOATING TOAST NOTIFICATION -->
-  <div id="app-toast" class="app-toast"></div>
+  <!-- TOAST NOTIFICATION -->
+  <div id="app-toast" class="app-toast" role="status" aria-live="polite"></div>
 
-  <script src="static/js/app.js?v=3.5"></script>
+  <!-- MODULAR APPLICATION ENTRY -->
+  <script type="module" src="static/js/main.js?v=4.0"></script>
 </body>
 </html>

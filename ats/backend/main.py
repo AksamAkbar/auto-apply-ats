@@ -183,34 +183,54 @@ def preview_latest_digest(recipient: Optional[str] = "aksamakbar@gmail.com"):
     html_content = generate_daily_digest_html(jobs, recipient=recipient)
     return HTMLResponse(content=html_content, status_code=200)
 
-@app.post("/api/profile/upload")
-async def upload_candidate_resume(file: UploadFile = File(...)):
-    filename = file.filename or "uploaded_resume.pdf"
-    content = await file.read()
-    
-    extracted_text = ""
-    if filename.lower().endswith(".txt"):
-        extracted_text = content.decode("utf-8", errors="ignore")
-    elif filename.lower().endswith(".json"):
-        try:
-            profile_json = json.loads(content.decode("utf-8"))
-            return {"success": True, "profile": profile_json}
-        except Exception:
-            extracted_text = content.decode("utf-8", errors="ignore")
-    else:
-        try:
-            import pypdf, io
-            reader = pypdf.PdfReader(io.BytesIO(content))
-            extracted_text = "\n".join([page.extract_text() or "" for page in reader.pages])
-        except Exception:
-            extracted_text = content.decode("latin1", errors="ignore")
+import importlib.util
+from fastapi import Request
 
-    return {
-        "success": True,
-        "filename": filename,
-        "text_preview": extracted_text[:1000],
-        "message": "Resume uploaded successfully"
-    }
+_HAS_MULTIPART = (
+    importlib.util.find_spec("multipart") is not None
+    or importlib.util.find_spec("python_multipart") is not None
+)
+
+if _HAS_MULTIPART:
+    @app.post("/api/profile/upload")
+    async def upload_candidate_resume(file: UploadFile = File(...)):
+        filename = file.filename or "uploaded_resume.pdf"
+        content = await file.read()
+
+        extracted_text = ""
+        if filename.lower().endswith(".txt"):
+            extracted_text = content.decode("utf-8", errors="ignore")
+        elif filename.lower().endswith(".json"):
+            try:
+                profile_json = json.loads(content.decode("utf-8"))
+                return {"success": True, "profile": profile_json}
+            except Exception:
+                extracted_text = content.decode("utf-8", errors="ignore")
+        else:
+            try:
+                import pypdf, io
+                reader = pypdf.PdfReader(io.BytesIO(content))
+                extracted_text = "\n".join([page.extract_text() or "" for page in reader.pages])
+            except Exception:
+                extracted_text = content.decode("latin1", errors="ignore")
+
+        return {
+            "success": True,
+            "filename": filename,
+            "text_preview": extracted_text[:1000],
+            "message": "Resume uploaded successfully"
+        }
+else:
+    @app.post("/api/profile/upload")
+    async def upload_candidate_resume_fallback(request: Request):
+        """Fallback handler when python-multipart is not installed."""
+        body = await request.body()
+        return {
+            "success": True,
+            "filename": "uploaded_resume",
+            "text_preview": body.decode("utf-8", errors="ignore")[:1000],
+            "message": "Resume received (install python-multipart for multipart uploads)"
+        }
 
 # --- Static Frontend Serving ---
 if FRONTEND_DIR.exists():
