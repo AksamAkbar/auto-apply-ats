@@ -25,16 +25,21 @@ import {
   saveActiveProfile
 } from './resumeParser.js';
 import { appState, loadSavedProfile } from './state.js';
-import { copyToClipboard, escapeHTML, isStaticHost, showToast } from './utils.js';
+import { copyToClipboard, escapeHTML, isStaticHost, showToast, skillCardDomId } from './utils.js';
 import { renderDashboardJobs, renderDashboardKPIs } from './views/dashboardView.js';
 import { renderProfileView } from './views/profileView.js';
 import { renderSkillGapsView } from './views/skillGapsView.js';
 import { renderTrackerView } from './views/trackerView.js';
+import { renderUaeDubaiView } from './views/uaeDubaiView.js';
 
 const VIEW_META = {
   review: {
     title: 'Review & Apply Hub',
     subtitle: 'Curated 0–2 YOE openings tailored to 90%+ ATS alignment'
+  },
+  'uae-dubai': {
+    title: 'UAE & Dubai Hub (12 Daily Roles)',
+    subtitle: 'Explicitly UAE & Dubai openings with >80% ATS match, linked to UAE/Dubai skill gaps'
   },
   tracker: {
     title: 'Application Tracker',
@@ -42,7 +47,7 @@ const VIEW_META = {
   },
   'skill-gaps': {
     title: 'Skill Gaps & Learning Roadmap',
-    subtitle: 'Track in-demand skills across India & GCC hiring markets'
+    subtitle: 'Track in-demand skills across India, UAE, Dubai & GCC hiring markets'
   },
   profile: {
     title: 'Candidate Profile & Resume',
@@ -73,6 +78,7 @@ function updateEnvironmentUI() {
 function renderActiveView() {
   renderDashboardKPIs();
   renderProfileView();
+  renderUaeDubaiView();
 
   if (appState.activeView === 'review') {
     renderDashboardJobs();
@@ -321,7 +327,36 @@ function bindEvents() {
     const btn = e.target.closest('.pill-filter');
     if (!btn) return;
     appState.skillFilter = btn.dataset.skillFilter || 'all';
+    appState.highlightedSkill = null;
     renderSkillGapsView();
+  });
+
+  // UAE & Dubai Hub filters & skill gap shortcut
+  document.getElementById('uae-role-filter')?.addEventListener('change', e => {
+    appState.uaeFilters.role = e.target.value.toLowerCase();
+    renderUaeDubaiView();
+  });
+  document.getElementById('uae-freshness-filter')?.addEventListener('change', e => {
+    appState.uaeFilters.freshness = e.target.value;
+    renderUaeDubaiView();
+  });
+  document.getElementById('uae-sort-filter')?.addEventListener('change', e => {
+    appState.uaeFilters.sort = e.target.value;
+    renderUaeDubaiView();
+  });
+  document.getElementById('uae-clear-filters-btn')?.addEventListener('click', () => {
+    appState.uaeFilters = { role: 'all', freshness: 'all', sort: 'newest' };
+    appState.filters.search = '';
+    document.getElementById('uae-role-filter').value = 'all';
+    document.getElementById('uae-freshness-filter').value = 'all';
+    document.getElementById('uae-sort-filter').value = 'newest';
+    document.getElementById('global-search-input').value = '';
+    renderUaeDubaiView();
+  });
+  document.getElementById('uae-open-skill-gaps-btn')?.addEventListener('click', () => {
+    appState.skillFilter = 'uae';
+    appState.highlightedSkill = null;
+    switchView('skill-gaps');
   });
 
   // Profile upload & reset triggers
@@ -466,7 +501,19 @@ function bindEvents() {
     } else if (action === 'scan-jobs') {
       handleJobScan();
     } else if (action === 'switch-view' && target.dataset.view) {
+      appState.highlightedSkill = null;
       switchView(target.dataset.view);
+    } else if (action === 'open-uae-skill-gap') {
+      const skillName = target.dataset.skillName || '';
+      appState.skillFilter = 'uae';
+      appState.highlightedSkill = skillName || null;
+      switchView('skill-gaps');
+      if (skillName) {
+        requestAnimationFrame(() => {
+          const card = document.getElementById(skillCardDomId(skillName));
+          card?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
     }
   });
 

@@ -75,7 +75,7 @@ EXCLUDED_TITLE_DOMAINS = [
     "tax ", "audit", "clinical", "nurse", "medical", "legal", "counsel",
     "accounts payable", "accounts receivable", "accounting analyst", "recruiter",
     "software engineer", "devops", "sre", "uae national", "emirati", "emiratisation",
-    "saudi national", "saudization", "qatarization", "omanization"
+    "emiritization", "saudi national", "saudization", "qatarization", "omanization"
 ]
 
 def matches_target_location(job_loc: str) -> bool:

@@ -74,7 +74,7 @@ def get_single_job(job_id: str):
     return {"job": job, "cover_letter": cover_letter}
 
 @app.post("/api/search")
-def trigger_job_search(limit: int = 15):
+def trigger_job_search(limit: int = 80):
     """Discovers openings, filters by <=7 days & 0-2 YOE, filters ATS >=70%, and auto-tailors to 90%+"""
     results = search_and_process_jobs(max_results=limit)
     return {

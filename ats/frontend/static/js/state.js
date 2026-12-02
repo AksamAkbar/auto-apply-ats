@@ -39,8 +39,14 @@ export const appState = {
     sort: 'priority',
     search: ''
   },
+  uaeFilters: {
+    role: 'all',
+    freshness: 'all',
+    sort: 'newest'
+  },
   trackerStage: 'all',
   skillFilter: 'all',
+  highlightedSkill: null,
   activeProfile: null,
   parsedStagingProfile: null,
   currentModalJob: null

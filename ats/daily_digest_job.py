@@ -34,7 +34,7 @@ def run_daily_cycle(recipient: Optional[str] = None):
 
     # 2. Discover, filter, and score new openings with daily rotation
     print("[2/4] Scanning fresh openings across platforms (Indeed, LinkedIn, Greenhouse, Portals)...")
-    new_jobs = search_and_process_jobs(max_results=50)
+    new_jobs = search_and_process_jobs(max_results=80)
     print(f"      Scanned, dynamically rotated, and evaluated {len(new_jobs)} openings (Fresher-2 YOE, 90%+ ATS).")
 
     # 3. Compile top 15 daily openings and generate digest

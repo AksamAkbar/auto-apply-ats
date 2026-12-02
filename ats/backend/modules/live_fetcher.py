@@ -325,9 +325,17 @@ LINKEDIN_SEARCH_QUERIES: List[Tuple[str, str]] = [
     ("Data Analyst", "Mumbai, Maharashtra, India"),
     ("Business Analyst", "Hyderabad, Telangana, India"),
     ("Operations Analyst", "Chennai, Tamil Nadu, India"),
+    # Dedicated UAE & Dubai queries to keep the 12-tile UAE/Dubai Hub fresh daily
     ("Data Analyst", "Dubai, United Arab Emirates"),
     ("Business Analyst", "Dubai, United Arab Emirates"),
     ("Pricing Analyst", "Dubai, United Arab Emirates"),
+    ("Operations Analyst", "Dubai, United Arab Emirates"),
+    ("Reporting Analyst", "Dubai, United Arab Emirates"),
+    ("BI Analyst", "Dubai, United Arab Emirates"),
+    ("Revenue Analyst", "Dubai, United Arab Emirates"),
+    ("Account Manager", "Dubai, United Arab Emirates"),
+    ("Data Analyst", "Abu Dhabi, United Arab Emirates"),
+    ("Business Analyst", "United Arab Emirates"),
     ("Data Analyst", "Saudi Arabia"),
 ]
 
@@ -380,19 +388,26 @@ def fetch_linkedin_guest_jobs(max_age_days: int = 7) -> List[Dict[str, Any]]:
             if resp.status_code != 200:
                 continue
 
+            per_query_count = 0
             for card in resp.text.split("<li>")[1:]:
+                if per_query_count >= 12:
+                    break
                 jid_m = re.search(r'data-entity-urn="urn:li:jobPosting:(\d+)"', card)
                 jid = jid_m.group(1) if jid_m else ""
                 if not jid or jid in seen_jids:
                     continue
 
-                title_m = re.search(r'class="base-search-card__title[^"]*">\s*(.*?)\s*</h3>', card, re.S)
-                comp_m = re.search(r'class="base-search-card__subtitle[^"]*">.*?>(.*?)</a>', card, re.S)
-                loc_m = re.search(r'class="job-search-card__location[^"]*">\s*(.*?)\s*</span>', card, re.S)
+                title_m = re.search(r'<h3[^>]*class="base-search-card__title[^"]*"[^>]*>(.*?)</h3>', card, re.S)
+                comp_m = re.search(r'<h4[^>]*class="base-search-card__subtitle[^"]*"[^>]*>(.*?)</h4>', card, re.S)
+                loc_m = re.search(r'<span[^>]*class="job-search-card__location[^"]*"[^>]*>(.*?)</span>', card, re.S)
                 dt_m = re.search(r'datetime="(\d{4}-\d{2}-\d{2})"', card)
                 link_m = re.search(r'href="(https://[^"]*linkedin\.com/jobs/view/[^"]+?)(?:\?|")', card)
 
-                if not title_m or not comp_m or not link_m:
+                title_text = strip_html(title_m.group(1)) if title_m else ""
+                comp_text = strip_html(comp_m.group(1)) if comp_m else ""
+                loc_text = strip_html(loc_m.group(1)) if loc_m else location
+
+                if not title_text or not comp_text or not link_m:
                     continue
 
                 posted_date = dt_m.group(1) if dt_m else now_utc.strftime("%Y-%m-%d")
@@ -401,11 +416,12 @@ def fetch_linkedin_guest_jobs(max_age_days: int = 7) -> List[Dict[str, Any]]:
                     continue
 
                 seen_jids.add(jid)
+                per_query_count += 1
                 candidates.append({
                     "jid": jid,
-                    "title": html.unescape(title_m.group(1)).strip(),
-                    "company": html.unescape(comp_m.group(1)).strip(),
-                    "location": html.unescape(loc_m.group(1)).strip() if loc_m else location,
+                    "title": title_text,
+                    "company": comp_text,
+                    "location": loc_text,
                     "url": link_m.group(1).strip(),
                     "source": "LinkedIn Jobs",
                     "posted_date": posted_date,
@@ -415,8 +431,8 @@ def fetch_linkedin_guest_jobs(max_age_days: int = 7) -> List[Dict[str, Any]]:
         except Exception:
             continue
 
-    # Fetch full job descriptions concurrently across all discovered cards (cap at 120)
-    to_enrich = candidates[:120]
+    # Fetch full job descriptions concurrently across balanced per-query cards
+    to_enrich = candidates[:180]
     with concurrent.futures.ThreadPoolExecutor(max_workers=10) as executor:
         descs = list(executor.map(lambda c: _fetch_linkedin_job_description(c["jid"]), to_enrich))
 

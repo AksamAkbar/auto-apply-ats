@@ -94,7 +94,7 @@ DEFAULT_ROADMAP = {
 }
 
 def analyze_skill_gaps() -> List[Dict[str, Any]]:
-    recorded_gaps = get_skill_gaps(limit=20)
+    recorded_gaps = get_skill_gaps(limit=40)
     analyzed = []
     
     # If database is fresh, supply key high-yield target tools
@@ -121,6 +121,10 @@ def analyze_skill_gaps() -> List[Dict[str, Any]]:
         db_gcc = item.get("gcc_countries_list", [])
         roadmap_gcc = guide.get("gcc_countries", [])
         all_gcc = sorted(list(set(db_gcc + roadmap_gcc)))
+        is_uae_dubai = any(
+            any(k in c.lower() for k in ("dubai", "uae", "abu dhabi", "sharjah"))
+            for c in all_gcc
+        )
         
         gemini_prompt = (
             f"Act as a senior data analytics coach. Teach me {name} specifically for a Junior to Mid Business & Data Analyst. "
@@ -139,6 +143,7 @@ def analyze_skill_gaps() -> List[Dict[str, Any]]:
             "demand": guide.get("demand", "High"),
             "gcc_countries": all_gcc,
             "is_gcc_priority": len(all_gcc) > 0,
+            "is_uae_dubai": is_uae_dubai,
             "is_completed": bool(item.get("is_completed", 0)),
             "why_it_matters": guide.get("why_it_matters", ""),
             "estimated_hours": guide.get("estimated_hours", "10-15 Hours"),

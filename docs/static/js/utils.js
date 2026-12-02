@@ -71,3 +71,22 @@ export function getJobMissing(job) {
   if (!job) return [];
   return job.custom_missing !== undefined ? job.custom_missing : (job.missing_keywords || []);
 }
+
+export function isUaeOrDubaiLocation(location) {
+  const loc = (location || '').toLowerCase();
+  return [
+    'dubai',
+    'abu dhabi',
+    'sharjah',
+    'ajman',
+    'ras al khaimah',
+    'fujairah',
+    'umm al quwain',
+    'uae',
+    'united arab emirates'
+  ].some(token => loc.includes(token));
+}
+
+export function skillCardDomId(skillName) {
+  return `skill-card-${String(skillName || '').replace(/[^a-zA-Z0-9]/g, '_')}`;
+}

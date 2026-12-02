@@ -1,5 +1,12 @@
 import { appState } from '../state.js';
-import { escapeHTML, getJobMatched, getJobMissing, getJobScore, getResumeUrl } from '../utils.js';
+import {
+  escapeHTML,
+  getJobMatched,
+  getJobMissing,
+  getJobScore,
+  getResumeUrl,
+  isUaeOrDubaiLocation
+} from '../utils.js';
 
 function getLocationPriorityBadge(job) {
   const loc = (job.location || '').toLowerCase();
@@ -21,13 +28,14 @@ function getLocationPriorityBadge(job) {
   return '';
 }
 
-export function createJobCardHTML(job, { trackerMode = false } = {}) {
+export function createJobCardHTML(job, { trackerMode = false, showUaeSkillLink = false } = {}) {
   const score = getJobScore(job);
   const matched = getJobMatched(job);
   const missing = getJobMissing(job);
   const isCustom = Boolean(appState.activeProfile);
   const isHot = job.is_hot === 1 || (job.days_ago !== undefined && job.days_ago <= 1);
   const isTracked = ['applied', 'interview', 'offer', 'rejected'].includes(job.status);
+  const isUae = showUaeSkillLink || isUaeOrDubaiLocation(job.location);
 
   const hotBadge = isHot ? '<span class="badge badge-hot">🔥 &lt;24h Hot</span>' : '';
   const prioBadge = getLocationPriorityBadge(job);
@@ -37,6 +45,21 @@ export function createJobCardHTML(job, { trackerMode = false } = {}) {
   const scoreLabel = isCustom ? 'CV Match' : 'ATS Match';
 
   const resumeHref = getResumeUrl(job.tailored_pdf_path, true);
+
+  const missingChipsHTML = missing.slice(0, 3).map(k => {
+    if (isUae) {
+      return `<button type="button" class="kw-chip kw-missing kw-chip-link" data-action="open-uae-skill-gap" data-skill-name="${escapeHTML(k)}" title="View UAE/Dubai skill gap roadmap for ${escapeHTML(k)}">+ ${escapeHTML(k)} (UAE/Dubai Gap ↗)</button>`;
+    }
+    return `<span class="kw-chip kw-missing">+ ${escapeHTML(k)}</span>`;
+  }).join('');
+
+  const uaeSkillLinkRow = isUae
+    ? `<div style="margin-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+         <button type="button" class="btn btn-ghost btn-sm" style="padding: 3px 6px; font-size: 11px; color: var(--warning-dark);" data-action="open-uae-skill-gap" data-skill-name="${escapeHTML(missing[0] || '')}">
+           💡 Linked UAE &amp; Dubai Skill Gaps &rarr;
+         </button>
+       </div>`
+    : '';
 
   const actionsHTML = isTracked || trackerMode
     ? `
@@ -92,8 +115,9 @@ export function createJobCardHTML(job, { trackerMode = false } = {}) {
 
         <div class="keywords-row">
           ${matched.slice(0, 4).map(k => `<span class="kw-chip kw-matched">✓ ${escapeHTML(k)}</span>`).join('')}
-          ${missing.slice(0, 2).map(k => `<span class="kw-chip kw-missing">+ ${escapeHTML(k)}</span>`).join('')}
+          ${missingChipsHTML}
         </div>
+        ${uaeSkillLinkRow}
       </div>
 
       <div class="job-card-actions">

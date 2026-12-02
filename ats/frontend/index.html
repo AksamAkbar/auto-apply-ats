@@ -57,6 +57,14 @@
           <span class="nav-pill" id="nav-count-review">0</span>
         </button>
 
+        <button type="button" class="nav-item" data-view="uae-dubai">
+          <span class="nav-item-left">
+            <span class="nav-icon">🇦🇪</span>
+            <span>UAE &amp; Dubai</span>
+          </span>
+          <span class="nav-pill" id="nav-count-uae">0</span>
+        </button>
+
         <button type="button" class="nav-item" data-view="tracker">
           <span class="nav-item-left">
             <span class="nav-icon">📋</span>
@@ -251,6 +259,98 @@
           <div class="job-grid" id="jobs-grid"></div>
         </section>
 
+        <!-- VIEW 1B: UAE & DUBAI DEDICATED HUB -->
+        <section class="view-panel" id="view-uae-dubai">
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div>
+                <div class="kpi-label">UAE &amp; Dubai Slots</div>
+                <div class="kpi-value" id="uae-stat-count">0 / 12</div>
+                <div class="kpi-sub">Refreshed daily at 9 AM IST</div>
+              </div>
+              <div class="kpi-icon amber">🇦🇪</div>
+            </div>
+            <div class="kpi-card">
+              <div>
+                <div class="kpi-label">ATS Threshold</div>
+                <div class="kpi-value">&gt; 80%</div>
+                <div class="kpi-sub">Verified high-match openings</div>
+              </div>
+              <div class="kpi-icon green">🎯</div>
+            </div>
+            <div class="kpi-card">
+              <div>
+                <div class="kpi-label">Hot (&lt;24h / 1d)</div>
+                <div class="kpi-value" id="uae-stat-hot">0</div>
+                <div class="kpi-sub">Fresh UAE &amp; Dubai postings</div>
+              </div>
+              <div class="kpi-icon blue">🔥</div>
+            </div>
+            <div class="kpi-card">
+              <div>
+                <div class="kpi-label">UAE / Dubai Skill Gaps</div>
+                <div class="kpi-value" id="uae-stat-gaps">0</div>
+                <div class="kpi-sub">Linked to Learning Roadmap</div>
+              </div>
+              <div class="kpi-icon indigo">💡</div>
+            </div>
+          </div>
+
+          <div class="uae-linked-skills-card">
+            <div style="min-width: 0; flex: 1;">
+              <div style="font-size: 13px; font-weight: 800; color: var(--warning-dark); margin-bottom: 6px;">
+                🇦🇪 Linked UAE &amp; Dubai Skill Gaps (Click any skill to open in Roadmap)
+              </div>
+              <div class="keywords-row" id="uae-linked-skills-bar" style="margin-top: 0;"></div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="uae-open-skill-gaps-btn">
+              💡 View All UAE &amp; Dubai Skill Gaps &rarr;
+            </button>
+          </div>
+
+          <div class="toolbar-card">
+            <div class="filters-row">
+              <div class="filter-field">
+                <label class="filter-label" for="uae-role-filter">Role</label>
+                <select class="filter-select" id="uae-role-filter">
+                  <option value="all">All UAE &amp; Dubai Roles</option>
+                  <option value="business analyst">Business Analyst</option>
+                  <option value="data analyst">Data Analyst</option>
+                  <option value="pricing">Pricing / Revenue Analyst</option>
+                  <option value="operations">Operations / Reporting</option>
+                  <option value="product">Product / BI Analyst</option>
+                  <option value="account manager">Account Manager</option>
+                </select>
+              </div>
+
+              <div class="filter-field">
+                <label class="filter-label" for="uae-freshness-filter">Freshness</label>
+                <select class="filter-select" id="uae-freshness-filter">
+                  <option value="all">All (&le; 7 Days)</option>
+                  <option value="hot">🔥 Last 24 Hours</option>
+                </select>
+              </div>
+
+              <div class="filter-field">
+                <label class="filter-label" for="uae-sort-filter">Sort</label>
+                <select class="filter-select" id="uae-sort-filter">
+                  <option value="newest">Newest + Highest ATS Score</option>
+                  <option value="score">Highest ATS Score</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="toolbar-meta">
+              <span class="result-count-pill" id="uae-result-count">0 of 12 tiles</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="uae-clear-filters-btn" style="display: none;">
+                Reset Filters
+              </button>
+            </div>
+          </div>
+
+          <div class="job-grid" id="uae-jobs-grid"></div>
+        </section>
+
         <!-- VIEW 2: APPLICATION TRACKER -->
         <section class="view-panel" id="view-tracker">
           <div class="section-banner">
@@ -305,6 +405,9 @@
               </button>
               <button type="button" class="pill-filter" data-skill-filter="gcc">
                 🌍 GCC Priority (<span id="count-gcc-skills">0</span>)
+              </button>
+              <button type="button" class="pill-filter" data-skill-filter="uae">
+                🇦🇪 UAE &amp; Dubai (<span id="count-uae-skills">0</span>)
               </button>
             </div>
           </div>
