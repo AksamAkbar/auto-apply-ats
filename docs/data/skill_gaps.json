@@ -2,7 +2,7 @@
   "skill_gaps": [
     {
       "skill_name": "Azure",
-      "frequency": 28,
+      "frequency": 31,
       "category": "Cloud Infrastructure",
       "demand": "Very High in India & Middle East",
       "gcc_countries": [
@@ -23,7 +23,7 @@
     },
     {
       "skill_name": "Sap",
-      "frequency": 20,
+      "frequency": 21,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -42,28 +42,8 @@
       "youtube_query": "Sap tutorial for data analyst full course"
     },
     {
-      "skill_name": "Looker",
-      "frequency": 16,
-      "category": "Analytical & Business Tools",
-      "demand": "Moderate",
-      "gcc_countries": [
-        "Dubai (UAE)"
-      ],
-      "is_gcc_priority": true,
-      "is_uae_dubai": true,
-      "is_completed": false,
-      "why_it_matters": "Requested in current job market postings to complement core SQL/Excel stack.",
-      "estimated_hours": "10 Hours",
-      "recommended_project": "Implement a focused mini-case study demonstrating application in pricing or reporting.",
-      "learning_resources": [
-        "Online documentation & official quickstart guides"
-      ],
-      "gemini_prompt": "Act as a senior data analytics coach. Teach me Looker specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
-      "youtube_query": "Looker tutorial for data analyst full course"
-    },
-    {
       "skill_name": "Aws",
-      "frequency": 16,
+      "frequency": 19,
       "category": "Cloud Infrastructure",
       "demand": "High",
       "gcc_countries": [
@@ -83,8 +63,28 @@
       "youtube_query": "AWS Athena and S3 for Data Analysis tutorial"
     },
     {
+      "skill_name": "Looker",
+      "frequency": 17,
+      "category": "Analytical & Business Tools",
+      "demand": "Moderate",
+      "gcc_countries": [
+        "Dubai (UAE)"
+      ],
+      "is_gcc_priority": true,
+      "is_uae_dubai": true,
+      "is_completed": false,
+      "why_it_matters": "Requested in current job market postings to complement core SQL/Excel stack.",
+      "estimated_hours": "10 Hours",
+      "recommended_project": "Implement a focused mini-case study demonstrating application in pricing or reporting.",
+      "learning_resources": [
+        "Online documentation & official quickstart guides"
+      ],
+      "gemini_prompt": "Act as a senior data analytics coach. Teach me Looker specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
+      "youtube_query": "Looker tutorial for data analyst full course"
+    },
+    {
       "skill_name": "Statistics",
-      "frequency": 15,
+      "frequency": 17,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -104,7 +104,7 @@
     },
     {
       "skill_name": "Gcp",
-      "frequency": 14,
+      "frequency": 15,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [],
@@ -122,7 +122,7 @@
     },
     {
       "skill_name": "Snowflake",
-      "frequency": 10,
+      "frequency": 11,
       "category": "Cloud Data Warehousing",
       "demand": "Very High",
       "gcc_countries": [
@@ -144,7 +144,7 @@
     },
     {
       "skill_name": "Power Automate",
-      "frequency": 5,
+      "frequency": 6,
       "category": "Workflow Automation",
       "demand": "High in Enterprise Operations",
       "gcc_countries": [
@@ -162,6 +162,26 @@
       ],
       "gemini_prompt": "Act as a senior data analytics coach. Teach me Power Automate specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
       "youtube_query": "Power Automate desktop tutorial for excel automation"
+    },
+    {
+      "skill_name": "Bigquery",
+      "frequency": 4,
+      "category": "Cloud Analytics",
+      "demand": "High",
+      "gcc_countries": [
+        "Dubai (UAE)"
+      ],
+      "is_gcc_priority": true,
+      "is_uae_dubai": true,
+      "is_completed": false,
+      "why_it_matters": "Google Cloud's serverless data warehouse; standard for marketing and ecommerce analytics (Swiggy, Noon, Zomato).",
+      "estimated_hours": "10-15 Hours",
+      "recommended_project": "Query Google Analytics 4 public e-commerce datasets using BigQuery SQL.",
+      "learning_resources": [
+        "Google Cloud Skills Boost BigQuery Quest"
+      ],
+      "gemini_prompt": "Act as a senior data analytics coach. Teach me Bigquery specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
+      "youtube_query": "Google BigQuery tutorial for business analyst Luke Barousse"
     },
     {
       "skill_name": "Alteryx",
@@ -185,26 +205,6 @@
       "youtube_query": "Alteryx full course tutorial for beginner data analyst"
     },
     {
-      "skill_name": "Bigquery",
-      "frequency": 3,
-      "category": "Cloud Analytics",
-      "demand": "High",
-      "gcc_countries": [
-        "Dubai (UAE)"
-      ],
-      "is_gcc_priority": true,
-      "is_uae_dubai": true,
-      "is_completed": false,
-      "why_it_matters": "Google Cloud's serverless data warehouse; standard for marketing and ecommerce analytics (Swiggy, Noon, Zomato).",
-      "estimated_hours": "10-15 Hours",
-      "recommended_project": "Query Google Analytics 4 public e-commerce datasets using BigQuery SQL.",
-      "learning_resources": [
-        "Google Cloud Skills Boost BigQuery Quest"
-      ],
-      "gemini_prompt": "Act as a senior data analytics coach. Teach me Bigquery specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
-      "youtube_query": "Google BigQuery tutorial for business analyst Luke Barousse"
-    },
-    {
       "skill_name": "Dbt",
       "frequency": 3,
       "category": "Data Transformation & Engineering",
@@ -226,7 +226,7 @@
     },
     {
       "skill_name": "Google Analytics",
-      "frequency": 3,
+      "frequency": 1,
       "category": "Digital & Product Analytics",
       "demand": "High for E-commerce & Startups",
       "gcc_countries": [
