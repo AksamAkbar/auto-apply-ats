@@ -2,7 +2,7 @@
   "skill_gaps": [
     {
       "skill_name": "Azure",
-      "frequency": 31,
+      "frequency": 34,
       "category": "Cloud Infrastructure",
       "demand": "Very High in India & Middle East",
       "gcc_countries": [
@@ -23,7 +23,7 @@
     },
     {
       "skill_name": "Sap",
-      "frequency": 21,
+      "frequency": 24,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -43,7 +43,7 @@
     },
     {
       "skill_name": "Aws",
-      "frequency": 19,
+      "frequency": 21,
       "category": "Cloud Infrastructure",
       "demand": "High",
       "gcc_countries": [
@@ -63,28 +63,8 @@
       "youtube_query": "AWS Athena and S3 for Data Analysis tutorial"
     },
     {
-      "skill_name": "Looker",
-      "frequency": 17,
-      "category": "Analytical & Business Tools",
-      "demand": "Moderate",
-      "gcc_countries": [
-        "Dubai (UAE)"
-      ],
-      "is_gcc_priority": true,
-      "is_uae_dubai": true,
-      "is_completed": false,
-      "why_it_matters": "Requested in current job market postings to complement core SQL/Excel stack.",
-      "estimated_hours": "10 Hours",
-      "recommended_project": "Implement a focused mini-case study demonstrating application in pricing or reporting.",
-      "learning_resources": [
-        "Online documentation & official quickstart guides"
-      ],
-      "gemini_prompt": "Act as a senior data analytics coach. Teach me Looker specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
-      "youtube_query": "Looker tutorial for data analyst full course"
-    },
-    {
       "skill_name": "Statistics",
-      "frequency": 17,
+      "frequency": 20,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -103,8 +83,28 @@
       "youtube_query": "Statistics tutorial for data analyst full course"
     },
     {
+      "skill_name": "Looker",
+      "frequency": 18,
+      "category": "Analytical & Business Tools",
+      "demand": "Moderate",
+      "gcc_countries": [
+        "Dubai (UAE)"
+      ],
+      "is_gcc_priority": true,
+      "is_uae_dubai": true,
+      "is_completed": false,
+      "why_it_matters": "Requested in current job market postings to complement core SQL/Excel stack.",
+      "estimated_hours": "10 Hours",
+      "recommended_project": "Implement a focused mini-case study demonstrating application in pricing or reporting.",
+      "learning_resources": [
+        "Online documentation & official quickstart guides"
+      ],
+      "gemini_prompt": "Act as a senior data analytics coach. Teach me Looker specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
+      "youtube_query": "Looker tutorial for data analyst full course"
+    },
+    {
       "skill_name": "Gcp",
-      "frequency": 15,
+      "frequency": 16,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [],
@@ -122,7 +122,7 @@
     },
     {
       "skill_name": "Snowflake",
-      "frequency": 11,
+      "frequency": 12,
       "category": "Cloud Data Warehousing",
       "demand": "Very High",
       "gcc_countries": [
@@ -165,7 +165,7 @@
     },
     {
       "skill_name": "Bigquery",
-      "frequency": 4,
+      "frequency": 5,
       "category": "Cloud Analytics",
       "demand": "High",
       "gcc_countries": [
@@ -226,7 +226,7 @@
     },
     {
       "skill_name": "Google Analytics",
-      "frequency": 1,
+      "frequency": 2,
       "category": "Digital & Product Analytics",
       "demand": "High for E-commerce & Startups",
       "gcc_countries": [
@@ -243,7 +243,25 @@
       ],
       "gemini_prompt": "Act as a senior data analytics coach. Teach me Google Analytics specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
       "youtube_query": "GA4 Google Analytics 4 tutorial for analysts"
+    },
+    {
+      "skill_name": "Spark",
+      "frequency": 1,
+      "category": "Analytical & Business Tools",
+      "demand": "Moderate",
+      "gcc_countries": [],
+      "is_gcc_priority": false,
+      "is_uae_dubai": false,
+      "is_completed": false,
+      "why_it_matters": "Requested in current job market postings to complement core SQL/Excel stack.",
+      "estimated_hours": "10 Hours",
+      "recommended_project": "Implement a focused mini-case study demonstrating application in pricing or reporting.",
+      "learning_resources": [
+        "Online documentation & official quickstart guides"
+      ],
+      "gemini_prompt": "Act as a senior data analytics coach. Teach me Spark specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
+      "youtube_query": "Spark tutorial for data analyst full course"
     }
   ],
-  "total": 12
+  "total": 13
 }
