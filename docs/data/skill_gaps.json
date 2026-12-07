@@ -2,7 +2,7 @@
   "skill_gaps": [
     {
       "skill_name": "Azure",
-      "frequency": 36,
+      "frequency": 38,
       "category": "Cloud Infrastructure",
       "demand": "Very High in India & Middle East",
       "gcc_countries": [
@@ -23,7 +23,7 @@
     },
     {
       "skill_name": "Sap",
-      "frequency": 27,
+      "frequency": 30,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -43,7 +43,7 @@
     },
     {
       "skill_name": "Statistics",
-      "frequency": 24,
+      "frequency": 26,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -63,7 +63,7 @@
     },
     {
       "skill_name": "Aws",
-      "frequency": 22,
+      "frequency": 23,
       "category": "Cloud Infrastructure",
       "demand": "High",
       "gcc_countries": [
@@ -84,7 +84,7 @@
     },
     {
       "skill_name": "Looker",
-      "frequency": 19,
+      "frequency": 20,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -104,7 +104,7 @@
     },
     {
       "skill_name": "Gcp",
-      "frequency": 17,
+      "frequency": 18,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [],
@@ -122,7 +122,7 @@
     },
     {
       "skill_name": "Snowflake",
-      "frequency": 13,
+      "frequency": 14,
       "category": "Cloud Data Warehousing",
       "demand": "Very High",
       "gcc_countries": [
@@ -185,7 +185,7 @@
     },
     {
       "skill_name": "Alteryx",
-      "frequency": 4,
+      "frequency": 5,
       "category": "Automated ETL & Prep",
       "demand": "High in MNCs & GCC",
       "gcc_countries": [
@@ -206,7 +206,7 @@
     },
     {
       "skill_name": "Google Analytics",
-      "frequency": 3,
+      "frequency": 4,
       "category": "Digital & Product Analytics",
       "demand": "High for E-commerce & Startups",
       "gcc_countries": [
