@@ -8,7 +8,7 @@ from typing import List, Dict, Any
 from ..config import (
     TARGET_ROLES, TARGET_LOCATIONS, MAX_POSTING_AGE_DAYS,
     MAX_EXPERIENCE_YEARS, MIN_BASELINE_ATS_SCORE, TARGET_TAILORED_ATS_SCORE,
-    RESUMES_DIR
+    RESUMES_DIR, TARGET_OPENINGS_POOL_SIZE, INDEED_SOURCE_RATIO, LINKEDIN_SOURCE_RATIO
 )
 from .ats_scorer import analyze_job_keywords
 from .resume_tailorer import tailor_resume_for_job
@@ -623,6 +623,46 @@ def get_daily_rotated_jobs() -> List[Dict[str, Any]]:
 
     return rotated_all
 
+def apply_source_quota(jobs: List[Dict[str, Any]], max_results: int) -> List[Dict[str, Any]]:
+    """
+    Enforces the 60% Indeed / 40% LinkedIn source cap while keeping balanced
+    India and Dubai/UAE representation within each source bucket.
+    """
+    target_total = min(max_results, TARGET_OPENINGS_POOL_SIZE)
+    indeed_cap = round(target_total * INDEED_SOURCE_RATIO)
+    linkedin_cap = max(0, target_total - indeed_cap)
+
+    indeed_pool = [j for j in jobs if "indeed" in (j.get("source") or "").lower()]
+    linkedin_pool = [j for j in jobs if "linkedin" in (j.get("source") or "").lower()]
+
+    def _pick_balanced(bucket: List[Dict[str, Any]], cap: int) -> List[Dict[str, Any]]:
+        if cap <= 0 or not bucket:
+            return []
+        dubai_items = [j for j in bucket if calculate_location_priority(j.get("location", "")) == 4]
+        india_items = [j for j in bucket if calculate_location_priority(j.get("location", "")) != 4]
+        # Reserve up to ~35% of the bucket for Dubai/UAE when available, rest India
+        dubai_target = min(len(dubai_items), max(1, round(cap * 0.35))) if dubai_items else 0
+        india_target = min(len(india_items), cap - dubai_target)
+        selected = india_items[:india_target] + dubai_items[:dubai_target]
+        if len(selected) < cap:
+            used_ids = {j["id"] for j in selected}
+            leftover = [j for j in bucket if j["id"] not in used_ids]
+            selected.extend(leftover[: cap - len(selected)])
+        return selected[:cap]
+
+    selected_indeed = _pick_balanced(indeed_pool, indeed_cap)
+    selected_linkedin = _pick_balanced(linkedin_pool, linkedin_cap)
+    combined = selected_indeed + selected_linkedin
+    combined.sort(
+        key=lambda x: (
+            calculate_location_priority(x.get("location", "")),
+            int(x.get("days_ago", 99)),
+            -float(x.get("tailored_score", 0.0)),
+        )
+    )
+    return combined
+
+
 def _process_candidate_pool(pool: List[Dict[str, Any]], max_results: int, is_live: bool) -> List[Dict[str, Any]]:
     processed_jobs: List[Dict[str, Any]] = []
     seen_ids = set()
@@ -707,11 +747,15 @@ def _process_candidate_pool(pool: List[Dict[str, Any]], max_results: int, is_liv
             "created_at": datetime.now().isoformat(),
         }
 
-        save_job(job_record)
         processed_jobs.append(job_record)
 
-        if len(processed_jobs) >= max_results:
-            break
+    if is_live:
+        processed_jobs = apply_source_quota(processed_jobs, max_results=max_results)
+    else:
+        processed_jobs = processed_jobs[:max_results]
+
+    for job_record in processed_jobs:
+        save_job(job_record)
 
     return processed_jobs
 

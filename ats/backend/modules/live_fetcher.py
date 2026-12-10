@@ -1139,10 +1139,158 @@ def fetch_indeed_rss_jobs(max_age_days: int = 7) -> List[Dict[str, Any]]:
     return results
 
 
+def fetch_indeed_via_serpapi(max_age_days: int = 7) -> List[Dict[str, Any]]:
+    """
+    Fetches live Indeed-indexed openings for India & Dubai via SerpAPI Google Jobs
+    when SERPAPI_KEY is configured (avoids Cloudflare blocks cleanly).
+    """
+    api_key = os.getenv("SERPAPI_KEY", "").strip()
+    if not api_key:
+        return []
+
+    now_utc = datetime.now(timezone.utc)
+    queries = [
+        ("Data Analyst Indeed", "Bengaluru, India", "India"),
+        ("Business Analyst Indeed", "India", "India"),
+        ("Data Analyst Indeed", "Dubai, United Arab Emirates", "Dubai, United Arab Emirates"),
+        ("Business Analyst Indeed", "Dubai, United Arab Emirates", "Dubai, United Arab Emirates"),
+    ]
+    results: List[Dict[str, Any]] = []
+    seen_links = set()
+
+    for q, loc, fallback_loc in queries:
+        try:
+            resp = requests.get(
+                "https://serpapi.com/search.json",
+                params={
+                    "engine": "google_jobs",
+                    "q": q,
+                    "location": loc,
+                    "chips": "date_posted:week",
+                    "api_key": api_key,
+                },
+                timeout=REQUEST_TIMEOUT,
+            )
+            if resp.status_code != 200:
+                continue
+            for job in resp.json().get("jobs_results", []):
+                via = (job.get("via") or "").lower()
+                apply_opts = job.get("apply_options") or []
+                indeed_link = next(
+                    (o.get("link") for o in apply_opts if "indeed" in (o.get("title") or "").lower() or "indeed" in (o.get("link") or "").lower()),
+                    None,
+                )
+                if "indeed" not in via and not indeed_link:
+                    continue
+
+                link = indeed_link or (apply_opts[0].get("link") if apply_opts else "") or ""
+                if not link or link in seen_links:
+                    continue
+                seen_links.add(link)
+
+                title = (job.get("title") or "").strip()
+                desc = strip_html(job.get("description") or "")
+                ok, exp_label = extract_experience_requirement(title, desc)
+                if not ok:
+                    continue
+
+                posted_raw = ((job.get("detected_extensions") or {}).get("posted_at") or "today")
+                days_ago, posted_date = parse_relative_days_ago(posted_raw, now_utc)
+                if days_ago > max_age_days:
+                    continue
+
+                job_loc = (job.get("location") or fallback_loc).strip()
+                region_tag = "Indeed UAE" if any(k in job_loc.lower() for k in ("dubai", "uae", "emirates", "abu dhabi")) else "Indeed India"
+                results.append({
+                    "title": title,
+                    "company": (job.get("company_name") or "Indeed Employer").strip(),
+                    "location": job_loc,
+                    "description": desc,
+                    "url": link,
+                    "source": region_tag,
+                    "posted_date": posted_date,
+                    "days_ago": days_ago,
+                    "experience_req": exp_label,
+                })
+        except Exception:
+            continue
+    return results
+
+
+def fetch_indeed_via_jsearch(max_age_days: int = 7) -> List[Dict[str, Any]]:
+    """
+    Fetches live Indeed openings for India & Dubai via RapidAPI JSearch
+    when RAPIDAPI_KEY is configured.
+    """
+    api_key = os.getenv("RAPIDAPI_KEY", "").strip()
+    if not api_key:
+        return []
+
+    now_utc = datetime.now(timezone.utc)
+    queries = [
+        ("Data Analyst in Bengaluru India", "in", "India"),
+        ("Business Analyst in India", "in", "India"),
+        ("Data Analyst in Dubai UAE", "ae", "Dubai, United Arab Emirates"),
+        ("Business Analyst in Dubai UAE", "ae", "Dubai, United Arab Emirates"),
+    ]
+    results: List[Dict[str, Any]] = []
+    seen_links = set()
+
+    for query_text, country_code, fallback_loc in queries:
+        try:
+            resp = requests.get(
+                "https://jsearch.p.rapidapi.com/search",
+                params={"query": query_text, "page": "1", "num_pages": "1", "date_posted": "week", "country": country_code},
+                headers={
+                    "X-RapidAPI-Key": api_key,
+                    "X-RapidAPI-Host": "jsearch.p.rapidapi.com",
+                },
+                timeout=REQUEST_TIMEOUT,
+            )
+            if resp.status_code != 200:
+                continue
+            for job in resp.json().get("data", []):
+                pub = (job.get("job_publisher") or "").lower()
+                apply_link = (job.get("job_apply_link") or "").strip()
+                if "indeed" not in pub and "indeed" not in apply_link.lower():
+                    continue
+                if not apply_link or apply_link in seen_links:
+                    continue
+                seen_links.add(apply_link)
+
+                title = (job.get("job_title") or "").strip()
+                desc = strip_html(job.get("job_description") or "")
+                ok, exp_label = extract_experience_requirement(title, desc)
+                if not ok:
+                    continue
+
+                days_ago, posted_date = parse_iso_days_ago(job.get("job_posted_at_datetime_utc", ""), now_utc)
+                if days_ago > max_age_days:
+                    continue
+
+                city = job.get("job_city") or ""
+                country = job.get("job_country") or ""
+                loc_str = ", ".join(filter(None, [city, country])) or fallback_loc
+                region_tag = "Indeed UAE" if country_code == "ae" else "Indeed India"
+                results.append({
+                    "title": title,
+                    "company": (job.get("employer_name") or "Indeed Employer").strip(),
+                    "location": loc_str,
+                    "description": desc,
+                    "url": apply_link,
+                    "source": region_tag,
+                    "posted_date": posted_date,
+                    "days_ago": days_ago,
+                    "experience_req": exp_label,
+                })
+        except Exception:
+            continue
+    return results
+
+
 def fetch_all_live_jobs(max_age_days: int = 7) -> List[Dict[str, Any]]:
     """
-    Fetches live job postings strictly from LinkedIn and Indeed (when RSS is accessible)
-    across India and Dubai/UAE.
+    Fetches live job postings strictly from LinkedIn and Indeed across India and Dubai/UAE.
     """
     tasks = []
     all_jobs: List[Dict[str, Any]] = []
@@ -1150,6 +1298,8 @@ def fetch_all_live_jobs(max_age_days: int = 7) -> List[Dict[str, Any]]:
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
         tasks.append(executor.submit(fetch_linkedin_guest_jobs, max_age_days))
         tasks.append(executor.submit(fetch_indeed_rss_jobs, max_age_days))
+        tasks.append(executor.submit(fetch_indeed_via_serpapi, max_age_days))
+        tasks.append(executor.submit(fetch_indeed_via_jsearch, max_age_days))
 
         for future in concurrent.futures.as_completed(tasks):
             try:

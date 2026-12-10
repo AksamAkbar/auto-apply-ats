@@ -2,7 +2,7 @@
   "skill_gaps": [
     {
       "skill_name": "Azure",
-      "frequency": 24,
+      "frequency": 25,
       "category": "Cloud Infrastructure",
       "demand": "Very High in India & Middle East",
       "gcc_countries": [
@@ -22,28 +22,8 @@
       "youtube_query": "Azure Data Fundamentals DP-900 full course"
     },
     {
-      "skill_name": "Sap",
-      "frequency": 19,
-      "category": "Analytical & Business Tools",
-      "demand": "Moderate",
-      "gcc_countries": [
-        "Dubai (UAE)"
-      ],
-      "is_gcc_priority": true,
-      "is_uae_dubai": true,
-      "is_completed": false,
-      "why_it_matters": "Requested in current job market postings to complement core SQL/Excel stack.",
-      "estimated_hours": "10 Hours",
-      "recommended_project": "Implement a focused mini-case study demonstrating application in pricing or reporting.",
-      "learning_resources": [
-        "Online documentation & official quickstart guides"
-      ],
-      "gemini_prompt": "Act as a senior data analytics coach. Teach me Sap specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
-      "youtube_query": "Sap tutorial for data analyst full course"
-    },
-    {
       "skill_name": "Looker",
-      "frequency": 18,
+      "frequency": 20,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -63,7 +43,7 @@
     },
     {
       "skill_name": "Statistics",
-      "frequency": 18,
+      "frequency": 20,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -80,6 +60,26 @@
       ],
       "gemini_prompt": "Act as a senior data analytics coach. Teach me Statistics specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
       "youtube_query": "Statistics tutorial for data analyst full course"
+    },
+    {
+      "skill_name": "Sap",
+      "frequency": 20,
+      "category": "Analytical & Business Tools",
+      "demand": "Moderate",
+      "gcc_countries": [
+        "Dubai (UAE)"
+      ],
+      "is_gcc_priority": true,
+      "is_uae_dubai": true,
+      "is_completed": false,
+      "why_it_matters": "Requested in current job market postings to complement core SQL/Excel stack.",
+      "estimated_hours": "10 Hours",
+      "recommended_project": "Implement a focused mini-case study demonstrating application in pricing or reporting.",
+      "learning_resources": [
+        "Online documentation & official quickstart guides"
+      ],
+      "gemini_prompt": "Act as a senior data analytics coach. Teach me Sap specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
+      "youtube_query": "Sap tutorial for data analyst full course"
     },
     {
       "skill_name": "Gcp",
@@ -165,7 +165,7 @@
     },
     {
       "skill_name": "Google Analytics",
-      "frequency": 4,
+      "frequency": 5,
       "category": "Digital & Product Analytics",
       "demand": "High for E-commerce & Startups",
       "gcc_countries": [
@@ -205,6 +205,26 @@
       "youtube_query": "Alteryx full course tutorial for beginner data analyst"
     },
     {
+      "skill_name": "Dbt",
+      "frequency": 3,
+      "category": "Data Transformation & Engineering",
+      "demand": "Rapidly Growing",
+      "gcc_countries": [
+        "Dubai (UAE)"
+      ],
+      "is_gcc_priority": true,
+      "is_uae_dubai": true,
+      "is_completed": false,
+      "why_it_matters": "Allows analysts to write modular SQL transformations with built-in version control and testing.",
+      "estimated_hours": "12 Hours",
+      "recommended_project": "Build dbt models on top of PostgreSQL/SQL Server with schema tests.",
+      "learning_resources": [
+        "dbt Fundamentals Free Certification (getdbt.com)"
+      ],
+      "gemini_prompt": "Act as a senior data analytics coach. Teach me Dbt specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
+      "youtube_query": "dbt tutorial for beginners Data with Zach"
+    },
+    {
       "skill_name": "Bigquery",
       "frequency": 3,
       "category": "Cloud Analytics",
@@ -223,26 +243,6 @@
       ],
       "gemini_prompt": "Act as a senior data analytics coach. Teach me Bigquery specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
       "youtube_query": "Google BigQuery tutorial for business analyst Luke Barousse"
-    },
-    {
-      "skill_name": "Dbt",
-      "frequency": 2,
-      "category": "Data Transformation & Engineering",
-      "demand": "Rapidly Growing",
-      "gcc_countries": [
-        "Dubai (UAE)"
-      ],
-      "is_gcc_priority": true,
-      "is_uae_dubai": true,
-      "is_completed": false,
-      "why_it_matters": "Allows analysts to write modular SQL transformations with built-in version control and testing.",
-      "estimated_hours": "12 Hours",
-      "recommended_project": "Build dbt models on top of PostgreSQL/SQL Server with schema tests.",
-      "learning_resources": [
-        "dbt Fundamentals Free Certification (getdbt.com)"
-      ],
-      "gemini_prompt": "Act as a senior data analytics coach. Teach me Dbt specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
-      "youtube_query": "dbt tutorial for beginners Data with Zach"
     }
   ],
   "total": 12
