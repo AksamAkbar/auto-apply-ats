@@ -2,12 +2,12 @@
   "status": "healthy",
   "quota": {
     "allowed": true,
-    "current_count": 0,
+    "current_count": 1,
     "daily_cap": 15,
-    "remaining": 15
+    "remaining": 14
   },
   "metrics": {
-    "ready_for_review": 18,
+    "ready_for_review": 20,
     "applied_total": 1,
     "interviews": 0,
     "offers": 0
