@@ -78,11 +78,21 @@ def export_static_site():
         
     print(f"[2/4] Exported {len(jobs)} jobs, status, and skill gaps to docs/data/.")
 
-    # 4. Copy tailored resumes (HTML & PDF)
+    # 4. Copy ONLY active job resumes + master resumes (avoids bloating /docs with stale artifacts)
+    if resumes_dir.exists():
+        shutil.rmtree(resumes_dir)
+    resumes_dir.mkdir(parents=True, exist_ok=True)
+
+    needed_stems = {"Aksam_Akbar_Resume", "master_Aksam_Akbar_Resume"}
+    for j in jobs:
+        pdf_name = j.get("tailored_pdf_path") or ""
+        if pdf_name:
+            needed_stems.add(Path(pdf_name).stem)
+
     copied_resumes = 0
     if RESUMES_DIR.exists():
         for item in RESUMES_DIR.iterdir():
-            if item.is_file() and (item.suffix in [".html", ".pdf"]):
+            if item.is_file() and item.suffix in (".html", ".pdf") and item.stem in needed_stems:
                 shutil.copy2(item, resumes_dir / item.name)
                 copied_resumes += 1
                 

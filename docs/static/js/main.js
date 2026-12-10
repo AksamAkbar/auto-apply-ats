@@ -24,13 +24,13 @@ import {
   reScoreJobsForProfile,
   saveActiveProfile
 } from './resumeParser.js';
-import { appState, loadSavedProfile } from './state.js';
-import { copyToClipboard, escapeHTML, isStaticHost, showToast, skillCardDomId } from './utils.js';
-import { renderDashboardJobs, renderDashboardKPIs } from './views/dashboardView.js';
-import { renderProfileView } from './views/profileView.js';
-import { renderSkillGapsView } from './views/skillGapsView.js';
-import { renderTrackerView } from './views/trackerView.js';
-import { renderUaeDubaiView } from './views/uaeDubaiView.js';
+import { appState, loadSavedProfile } from './state.js?v=4.1';
+import { copyToClipboard, escapeHTML, isStaticHost, showToast, skillCardDomId } from './utils.js?v=4.1';
+import { renderDashboardJobs, renderDashboardKPIs } from './views/dashboardView.js?v=4.1';
+import { renderProfileView } from './views/profileView.js?v=4.1';
+import { renderSkillGapsView } from './views/skillGapsView.js?v=4.1';
+import { renderTrackerView } from './views/trackerView.js?v=4.1';
+import { renderUaeDubaiView } from './views/uaeDubaiView.js?v=4.1';
 
 const VIEW_META = {
   review: {
