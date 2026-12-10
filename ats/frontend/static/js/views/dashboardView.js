@@ -1,15 +1,16 @@
 import { appState } from '../state.js';
-import { getJobMatched, getJobScore } from '../utils.js';
+import { getJobMatched, getJobScore, isIndiaLocation } from '../utils.js';
 import { createJobCardHTML } from './jobCard.js';
 
 function matchesLocationFilter(location, locFilter) {
+  if (!isIndiaLocation(location)) return false;
   if (locFilter === 'all') return true;
   const loc = (location || '').toLowerCase();
-  if (locFilter === 'gcc') {
-    return ['dubai', 'uae', 'saudi', 'riyadh', 'qatar', 'oman', 'kuwait', 'bahrain'].some(g => loc.includes(g));
-  }
   if (locFilter === 'kerala') {
     return ['kochi', 'cochin', 'kerala', 'trivandrum', 'calicut', 'kozhikode'].some(k => loc.includes(k));
+  }
+  if (locFilter === 'delhi') {
+    return ['delhi', 'ncr', 'gurgaon', 'gurugram', 'noida'].some(k => loc.includes(k));
   }
   return loc.includes(locFilter);
 }
@@ -29,7 +30,9 @@ function matchesSearchQuery(job, query) {
 }
 
 export function renderDashboardKPIs() {
-  const readyJobs = appState.jobs.filter(j => !['applied', 'interview', 'offer', 'rejected'].includes(j.status));
+  const readyIndiaJobs = appState.jobs.filter(
+    j => !['applied', 'interview', 'offer', 'rejected'].includes(j.status) && isIndiaLocation(j.location)
+  );
   const trackedJobs = appState.jobs.filter(j => ['applied', 'interview', 'offer', 'rejected'].includes(j.status));
   const interviewCount = trackedJobs.filter(j => j.status === 'interview').length;
 
@@ -38,7 +41,7 @@ export function renderDashboardKPIs() {
   const todayCount = Math.max(quota.current_count || 0, 0);
   const pct = Math.min(100, Math.round((todayCount / cap) * 100));
 
-  const readyCount = readyJobs.length || appState.statusData.metrics?.ready_for_review || 0;
+  const readyCount = readyIndiaJobs.length;
   const totalApplied = Math.max(trackedJobs.length, appState.statusData.metrics?.applied_total || 0);
   const totalInterviews = Math.max(interviewCount, appState.statusData.metrics?.interviews || 0);
 

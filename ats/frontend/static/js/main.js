@@ -34,12 +34,12 @@ import { renderUaeDubaiView } from './views/uaeDubaiView.js';
 
 const VIEW_META = {
   review: {
-    title: 'Review & Apply Hub',
-    subtitle: 'Curated 0–2 YOE openings tailored to 90%+ ATS alignment'
+    title: 'India Jobs (0–2 YOE)',
+    subtitle: 'Live LinkedIn & Indeed openings across India tailored to 90%+ ATS alignment'
   },
   'uae-dubai': {
-    title: 'UAE & Dubai Hub (12 Daily Roles)',
-    subtitle: 'Explicitly UAE & Dubai openings with >80% ATS match, linked to UAE/Dubai skill gaps'
+    title: 'Dubai Jobs (UAE Hub)',
+    subtitle: 'Live Dubai & UAE openings with >80% ATS match, linked to UAE & Dubai skill gaps'
   },
   tracker: {
     title: 'Application Tracker',

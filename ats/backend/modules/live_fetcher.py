@@ -76,14 +76,27 @@ WORKDAY_BOARDS: List[Tuple[str, str, str]] = [
 ]
 
 LINKEDIN_SEARCH_QUERIES: List[Tuple[str, str]] = [
+    # India Priority Hubs (Bengaluru, Kochi/Kerala, Mumbai, Hyderabad, Pune, Chennai, Delhi, Remote)
     ("Data Analyst", "Bengaluru, Karnataka, India"),
     ("Business Analyst", "Bengaluru, Karnataka, India"),
     ("Pricing Analyst", "Bengaluru, Karnataka, India"),
+    ("Operations Analyst", "Bengaluru, Karnataka, India"),
     ("Data Analyst", "Kerala, India"),
     ("Business Analyst", "Kerala, India"),
+    ("Data Analyst", "Kochi, Kerala, India"),
     ("Data Analyst", "Mumbai, Maharashtra, India"),
+    ("Business Analyst", "Mumbai, Maharashtra, India"),
+    ("Data Analyst", "Hyderabad, Telangana, India"),
     ("Business Analyst", "Hyderabad, Telangana, India"),
+    ("Data Analyst", "Pune, Maharashtra, India"),
+    ("Business Analyst", "Pune, Maharashtra, India"),
+    ("Data Analyst", "Chennai, Tamil Nadu, India"),
     ("Operations Analyst", "Chennai, Tamil Nadu, India"),
+    ("Data Analyst", "Delhi, India"),
+    ("Business Analyst", "Delhi, India"),
+    ("Data Analyst", "India"),
+    ("Pricing Analyst", "India"),
+    # Dubai & UAE Hubs
     ("Data Analyst", "Dubai, United Arab Emirates"),
     ("Business Analyst", "Dubai, United Arab Emirates"),
     ("Pricing Analyst", "Dubai, United Arab Emirates"),
@@ -922,9 +935,9 @@ def _fetch_linkedin_job_detail(job_id: str) -> Tuple[str, str]:
     """Returns (description_text, seniority_level) or ('', '') if unavailable/rate-limited."""
     if not job_id:
         return "", ""
-    for attempt in range(2):
+    for attempt in range(3):
         try:
-            time.sleep(0.25 if attempt == 0 else 1.2)
+            time.sleep(0.35 if attempt == 0 else 1.5 * attempt)
             resp = requests.get(
                 f"https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/{job_id}",
                 timeout=REQUEST_TIMEOUT,
@@ -947,73 +960,110 @@ def _fetch_linkedin_job_detail(job_id: str) -> Tuple[str, str]:
 def fetch_linkedin_guest_jobs(max_age_days: int = 7) -> List[Dict[str, Any]]:
     """
     Fetches recent (<=7d) entry-level & associate openings from LinkedIn's
-    public guest jobs endpoint, verifying real JD & seniority (never guessing 0-2 YOE).
+    public guest jobs endpoint, balancing India & Dubai/UAE queries and verifying
+    real JD & seniority (never guessing 0-2 YOE).
     """
     now_utc = datetime.now(timezone.utc)
     seen_jids = set()
-    candidates: List[Dict[str, Any]] = []
+    india_candidates: List[Dict[str, Any]] = []
+    dubai_candidates: List[Dict[str, Any]] = []
+    session = requests.Session()
+    session.headers.update({"User-Agent": USER_AGENT})
+
+    # Pre-filter titles before fetching detail pages to avoid wasting LinkedIn requests on Senior/Irrelevant roles
+    title_skip_tokens = (
+        "senior", "sr.", "sr ", "lead", "principal", "manager", "director", "head of",
+        "vp", "vice president", "avp", "chief", "architect", "staff", "l3", "l4", "l5",
+        "key account", "enterprise account", "regional", "security", "soc ", "siem",
+        "cyber", "privacy", "actuarial", "payroll", "tax ", "audit", "clinical", "nurse",
+        "medical", "legal", "counsel", "accounts payable", "accounts receivable",
+        "accounting analyst", "recruiter", "software engineer", "devops", "sre",
+        "uae national", "emirati", "emiratisation", "emiritization", "saudi national"
+    )
+    title_want_tokens = (
+        "analyst", "analytics", "pricing", "account manager", "mis", "reporting",
+        "operations", "excel", "bi ", "business intelligence", "revenue"
+    )
 
     for keywords, location in LINKEDIN_SEARCH_QUERIES:
-        try:
-            resp = requests.get(
-                "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search",
-                params={
-                    "keywords": keywords,
-                    "location": location,
-                    "f_TPR": "r604800",
-                    "f_E": "1,2",
-                    "start": "0",
-                },
-                timeout=REQUEST_TIMEOUT,
-                headers={"User-Agent": USER_AGENT},
-            )
-            if resp.status_code != 200:
-                continue
-
-            per_query_count = 0
-            for card in resp.text.split("<li>")[1:]:
-                if per_query_count >= 10:
+        is_dubai_query = "emirates" in location.lower() or "dubai" in location.lower()
+        target_bucket = dubai_candidates if is_dubai_query else india_candidates
+        resp = None
+        for attempt in range(3):
+            try:
+                time.sleep(0.45 if attempt == 0 else 2.0 * attempt)
+                r = session.get(
+                    "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search",
+                    params={
+                        "keywords": keywords,
+                        "location": location,
+                        "f_TPR": "r604800",
+                        "f_E": "1,2",
+                        "start": "0",
+                    },
+                    timeout=REQUEST_TIMEOUT,
+                )
+                if r.status_code == 200:
+                    resp = r
                     break
-                jid_m = re.search(r'data-entity-urn="urn:li:jobPosting:(\d+)"', card)
-                jid = jid_m.group(1) if jid_m else ""
-                if not jid or jid in seen_jids:
-                    continue
+                if r.status_code != 429:
+                    break
+            except Exception:
+                break
 
-                title_m = re.search(r'<h3[^>]*class="base-search-card__title[^"]*"[^>]*>(.*?)</h3>', card, re.S)
-                comp_m = re.search(r'<h4[^>]*class="base-search-card__subtitle[^"]*"[^>]*>(.*?)</h4>', card, re.S)
-                loc_m = re.search(r'<span[^>]*class="job-search-card__location[^"]*"[^>]*>(.*?)</span>', card, re.S)
-                dt_m = re.search(r'datetime="(\d{4}-\d{2}-\d{2})"', card)
-                link_m = re.search(r'href="(https://[^"]*linkedin\.com/jobs/view/[^"]+?)(?:\?|")', card)
-
-                title_text = strip_html(title_m.group(1)) if title_m else ""
-                comp_text = strip_html(comp_m.group(1)) if comp_m else ""
-                loc_text = strip_html(loc_m.group(1)) if loc_m else location
-
-                if not title_text or not comp_text or not link_m:
-                    continue
-
-                posted_date = dt_m.group(1) if dt_m else now_utc.strftime("%Y-%m-%d")
-                days_ago, _ = parse_iso_days_ago(f"{posted_date}T00:00:00+00:00", now_utc)
-                if days_ago > max_age_days:
-                    continue
-
-                seen_jids.add(jid)
-                per_query_count += 1
-                candidates.append({
-                    "jid": jid,
-                    "title": title_text,
-                    "company": comp_text,
-                    "location": loc_text,
-                    "url": link_m.group(1).strip(),
-                    "source": "LinkedIn Jobs",
-                    "posted_date": posted_date,
-                    "days_ago": days_ago,
-                })
-        except Exception:
+        if not resp:
             continue
 
-    # Use lower concurrency (max_workers=2) to avoid LinkedIn 429 rate-limits on detail pages
-    to_enrich = candidates[:140]
+        per_query_count = 0
+        for card in resp.text.split("<li>")[1:]:
+            if per_query_count >= 10:
+                break
+            jid_m = re.search(r'data-entity-urn="urn:li:jobPosting:(\d+)"', card)
+            jid = jid_m.group(1) if jid_m else ""
+            if not jid or jid in seen_jids:
+                continue
+
+            title_m = re.search(r'<h3[^>]*class="base-search-card__title[^"]*"[^>]*>(.*?)</h3>', card, re.S)
+            comp_m = re.search(r'<h4[^>]*class="base-search-card__subtitle[^"]*"[^>]*>(.*?)</h4>', card, re.S)
+            loc_m = re.search(r'<span[^>]*class="job-search-card__location[^"]*"[^>]*>(.*?)</span>', card, re.S)
+            dt_m = re.search(r'datetime="(\d{4}-\d{2}-\d{2})"', card)
+            link_m = re.search(r'href="(https://[^"]*linkedin\.com/jobs/view/[^"]+?)(?:\?|")', card)
+
+            title_text = strip_html(title_m.group(1)) if title_m else ""
+            comp_text = strip_html(comp_m.group(1)) if comp_m else ""
+            loc_text = strip_html(loc_m.group(1)) if loc_m else location
+
+            if not title_text or not comp_text or not link_m:
+                continue
+
+            t_lower = title_text.lower()
+            if any(bad in t_lower for bad in title_skip_tokens):
+                continue
+            if re.search(r"\b(?:ii|iii|iv|v)\b", t_lower):
+                continue
+            if not any(good in t_lower for good in title_want_tokens):
+                continue
+
+            posted_date = dt_m.group(1) if dt_m else now_utc.strftime("%Y-%m-%d")
+            days_ago, _ = parse_iso_days_ago(f"{posted_date}T00:00:00+00:00", now_utc)
+            if days_ago > max_age_days:
+                continue
+
+            seen_jids.add(jid)
+            per_query_count += 1
+            target_bucket.append({
+                "jid": jid,
+                "title": title_text,
+                "company": comp_text,
+                "location": loc_text,
+                "url": link_m.group(1).strip(),
+                "source": "LinkedIn Jobs",
+                "posted_date": posted_date,
+                "days_ago": days_ago,
+            })
+
+    # Balance India and Dubai/UAE detail checks so both regions stay well stocked
+    to_enrich = india_candidates[:60] + dubai_candidates[:55]
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as executor:
         details = list(executor.map(lambda c: _fetch_linkedin_job_detail(c["jid"]), to_enrich))
 
@@ -1040,34 +1090,63 @@ def fetch_linkedin_guest_jobs(max_age_days: int = 7) -> List[Dict[str, Any]]:
     return results
 
 
+def fetch_indeed_rss_jobs(max_age_days: int = 7) -> List[Dict[str, Any]]:
+    """
+    Checks official Indeed RSS feeds for India & Dubai without bypassing any anti-bot/Cloudflare gates.
+    Returns [] immediately if Indeed blocks automated RSS requests with 403/429.
+    """
+    now_utc = datetime.now(timezone.utc)
+    feeds = [
+        ("https://in.indeed.com/rss?q=data+analyst&l=Bengaluru", "Bengaluru, India", "Indeed India"),
+        ("https://in.indeed.com/rss?q=business+analyst&l=India", "India", "Indeed India"),
+        ("https://ae.indeed.com/rss?q=analyst&l=Dubai", "Dubai, United Arab Emirates", "Indeed UAE"),
+    ]
+    results: List[Dict[str, Any]] = []
+    for url, fallback_loc, source_label in feeds:
+        try:
+            resp = requests.get(url, timeout=REQUEST_TIMEOUT, headers={"User-Agent": USER_AGENT})
+            if resp.status_code != 200 or "<rss" not in resp.text.lower():
+                continue
+            items = re.findall(r"<item>(.*?)</item>", resp.text, re.S)
+            for item_xml in items:
+                title_m = re.search(r"<title>(.*?)</title>", item_xml, re.S)
+                link_m = re.search(r"<link>(.*?)</link>", item_xml, re.S)
+                desc_m = re.search(r"<description>(.*?)</description>", item_xml, re.S)
+                pub_m = re.search(r"<pubDate>(.*?)</pubDate>", item_xml, re.S)
+                if not title_m or not link_m:
+                    continue
+                title = strip_html(title_m.group(1))
+                desc = strip_html(desc_m.group(1)) if desc_m else ""
+                ok, exp_label = extract_experience_requirement(title, desc)
+                if not ok:
+                    continue
+                results.append({
+                    "title": title,
+                    "company": "Indeed Listing",
+                    "location": fallback_loc,
+                    "description": desc,
+                    "url": strip_html(link_m.group(1)),
+                    "source": source_label,
+                    "posted_date": now_utc.strftime("%Y-%m-%d"),
+                    "days_ago": 0,
+                    "experience_req": exp_label,
+                })
+        except Exception:
+            continue
+    return results
+
+
 def fetch_all_live_jobs(max_age_days: int = 7) -> List[Dict[str, Any]]:
     """
-    Concurrently fetches live job postings from multiple platforms:
-    - Direct company ATS APIs: Greenhouse, Lever, Ashby, Workday, Amazon Careers
-    - Regional portals: LinkedIn Jobs, Bayt.com (UAE), Internshala (India)
-    - Remote & aggregator feeds: Himalayas, Remotive, Adzuna (if keys configured)
+    Fetches live job postings strictly from LinkedIn and Indeed (when RSS is accessible)
+    across India and Dubai/UAE.
     """
     tasks = []
     all_jobs: List[Dict[str, Any]] = []
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=14) as executor:
-        for company, slug in GREENHOUSE_BOARDS:
-            tasks.append(executor.submit(fetch_greenhouse_board, company, slug, max_age_days))
-        for company, slug in LEVER_BOARDS:
-            tasks.append(executor.submit(fetch_lever_board, company, slug, max_age_days))
-        for company, slug in ASHBY_BOARDS:
-            tasks.append(executor.submit(fetch_ashby_board, company, slug, max_age_days))
-        for company, api_url, base_url in WORKDAY_BOARDS:
-            tasks.append(executor.submit(fetch_workday_board, company, api_url, base_url, max_age_days))
-
-        tasks.append(executor.submit(fetch_amazon_jobs, max_age_days))
-        tasks.append(executor.submit(fetch_bayt_uae_jobs, max_age_days))
-        tasks.append(executor.submit(fetch_talent_jobs, max_age_days))
-        tasks.append(executor.submit(fetch_internshala_jobs, max_age_days))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
         tasks.append(executor.submit(fetch_linkedin_guest_jobs, max_age_days))
-        tasks.append(executor.submit(fetch_himalayas_jobs, max_age_days))
-        tasks.append(executor.submit(fetch_remotive_jobs, max_age_days))
-        tasks.append(executor.submit(fetch_adzuna_jobs, max_age_days))
+        tasks.append(executor.submit(fetch_indeed_rss_jobs, max_age_days))
 
         for future in concurrent.futures.as_completed(tasks):
             try:

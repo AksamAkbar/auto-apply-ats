@@ -154,7 +154,7 @@ def calculate_location_priority(location: str) -> int:
     if any(k in loc for k in ["chennai", "hyderabad", "mumbai", "pune", "delhi", "noida", "gurgaon"]):
         return 3
     # 4th Priority: GCC Countries
-    if any(k in loc for k in ["dubai", "uae", "saudi", "riyadh", "qatar", "doha", "oman", "kuwait", "bahrain"]):
+    if any(k in loc for k in ["dubai", "abu dhabi", "sharjah", "uae", "united arab emirates", "saudi", "riyadh", "qatar", "doha", "oman", "kuwait", "bahrain"]):
         return 4
     return 5
 

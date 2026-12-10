@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-10",
+  "applied": [
+    {
+      "job_id": "c4a6bc3a154f",
+      "title": "Data Analyst",
+      "company": "Honhr",
+      "url": "https://internshala.com/job/detail/data-analyst-job-in-multiple-locations-at-honhr1794895660",
+      "reason": "Submitted via Internshala Copilot",
+      "timestamp": "2026-12-10T23:38:22.605872"
+    }
+  ],
+  "stuck": [
+    {
+      "job_id": "c4a6bc3a154f",
+      "title": "Data Analyst",
+      "company": "Honhr",
+      "url": "https://internshala.com/job/detail/data-analyst-job-in-multiple-locations-at-honhr1794895660",
+      "reason": "Internshala login/sign-up required at https://internshala.com/registration/student",
+      "timestamp": "2026-12-10T23:21:32.001742"
+    }
+  ],
+  "skipped": [],
+  "updated_at": "2026-12-10T23:38:22.605900"
+}

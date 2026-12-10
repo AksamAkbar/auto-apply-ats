@@ -87,6 +87,25 @@ export function isUaeOrDubaiLocation(location) {
   ].some(token => loc.includes(token));
 }
 
+export function isGccLocation(location) {
+  const loc = (location || '').toLowerCase();
+  return isUaeOrDubaiLocation(loc) || [
+    'saudi',
+    'riyadh',
+    'jeddah',
+    'qatar',
+    'doha',
+    'oman',
+    'muscat',
+    'kuwait',
+    'bahrain'
+  ].some(token => loc.includes(token));
+}
+
+export function isIndiaLocation(location) {
+  return !isGccLocation(location);
+}
+
 export function skillCardDomId(skillName) {
   return `skill-card-${String(skillName || '').replace(/[^a-zA-Z0-9]/g, '_')}`;
 }

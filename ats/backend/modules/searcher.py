@@ -32,6 +32,8 @@ def is_experience_eligible(exp_text: str, title: str, description: str) -> bool:
         "vp", "vice president", "avp", "chief", "architect", "staff", "l3", "l4", "l5",
         " 3+", " 4+", " 5+", "key account", "enterprise account", "regional"
     ]
+    if any(s in title_lower for s in ["senior", "sr.", "sr ", "lead", "principal", "director", "head of", "vp", "vice president", "avp", "chief", "architect", "staff"]):
+        return False
     if any(d in title_lower for d in disqualifiers):
         if not any(a in title_lower for a in ["junior", "associate", "trainee", "entry", "intern"]):
             if "account manager" not in title_lower or any(s in title_lower for s in ["senior", "sr.", "key account", "enterprise", "regional", "director"]):

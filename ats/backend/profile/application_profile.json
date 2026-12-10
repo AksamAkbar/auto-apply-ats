@@ -1,0 +1,57 @@
+{
+  "candidate": {
+    "full_name": "Aksam Akbar",
+    "first_name": "Aksam",
+    "last_name": "Akbar",
+    "email": "aksamakbar@gmail.com",
+    "phone": "+91 9539060872",
+    "current_city": "Kochi",
+    "current_state": "Kerala",
+    "current_country": "India",
+    "preferred_india_locations": [
+      "Bengaluru",
+      "Mumbai",
+      "Hyderabad",
+      "Pune",
+      "Kochi",
+      "Kerala",
+      "Chennai",
+      "Delhi",
+      "Remote"
+    ],
+    "willing_to_relocate": true,
+    "linkedin": "https://linkedin.com/in/aksamakbar",
+    "github": "https://github.com/aksamakbar",
+    "portfolio": "https://aksamakbar.com"
+  },
+  "compensation_and_availability": {
+    "current_ctc_inr": 410000,
+    "current_ctc_display": "4,10,000 INR (4.1 LPA)",
+    "expected_ctc_inr": 600000,
+    "expected_ctc_display": "6,00,000 INR (6 LPA)",
+    "notice_period_days": 30,
+    "notice_period_display": "30 Days (Negotiable for early release)",
+    "currently_serving_notice": false,
+    "total_experience_years": 2
+  },
+  "education_and_work": {
+    "highest_qualification": "MBA in Data Analytics",
+    "university": "Pondicherry University",
+    "graduation_year": 2024,
+    "undergraduate_degree": "Bachelor of Commerce (B.Com)",
+    "undergraduate_year": 2022,
+    "current_company": "Allianze Infosoft",
+    "current_title": "Junior Pricing Analyst",
+    "previous_company": "Global Survey",
+    "previous_title": "Project Management Associate",
+    "work_authorization_india": "Indian Citizen - Authorized to work in India without sponsorship"
+  },
+  "automation_preferences": {
+    "target_region": "india_only",
+    "daily_cap": 15,
+    "auto_submit_when_ready": false,
+    "pause_when_missing_info": true,
+    "master_resume_pdf": "C:\\Users\\aksam\\Desktop\\aksamakbar-main\\ats\\storage\\resumes\\Aksam_Akbar_Resume.pdf"
+  },
+  "custom_qa_memory": {}
+}

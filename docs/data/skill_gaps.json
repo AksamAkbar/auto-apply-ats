@@ -2,7 +2,7 @@
   "skill_gaps": [
     {
       "skill_name": "Azure",
-      "frequency": 22,
+      "frequency": 23,
       "category": "Cloud Infrastructure",
       "demand": "Very High in India & Middle East",
       "gcc_countries": [
@@ -23,7 +23,7 @@
     },
     {
       "skill_name": "Sap",
-      "frequency": 17,
+      "frequency": 18,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -43,7 +43,7 @@
     },
     {
       "skill_name": "Looker",
-      "frequency": 13,
+      "frequency": 16,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -63,7 +63,7 @@
     },
     {
       "skill_name": "Statistics",
-      "frequency": 13,
+      "frequency": 16,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -164,24 +164,25 @@
       "youtube_query": "Power Automate desktop tutorial for excel automation"
     },
     {
-      "skill_name": "Dbt",
+      "skill_name": "Alteryx",
       "frequency": 3,
-      "category": "Data Transformation & Engineering",
-      "demand": "Rapidly Growing",
+      "category": "Automated ETL & Prep",
+      "demand": "High in MNCs & GCC",
       "gcc_countries": [
-        "Dubai (UAE)"
+        "Dubai (UAE)",
+        "Qatar (Doha)"
       ],
       "is_gcc_priority": true,
       "is_uae_dubai": true,
       "is_completed": false,
-      "why_it_matters": "Allows analysts to write modular SQL transformations with built-in version control and testing.",
-      "estimated_hours": "12 Hours",
-      "recommended_project": "Build dbt models on top of PostgreSQL/SQL Server with schema tests.",
+      "why_it_matters": "Heavily utilized by Big 4 (EY, Deloitte) and GCC conglomerates for automated finance and pricing data prep without coding.",
+      "estimated_hours": "15 Hours",
+      "recommended_project": "Automate daily supplier pricing reconciliation and variance checking.",
       "learning_resources": [
-        "dbt Fundamentals Free Certification (getdbt.com)"
+        "Alteryx Designer Core Certification Prep"
       ],
-      "gemini_prompt": "Act as a senior data analytics coach. Teach me Dbt specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
-      "youtube_query": "dbt tutorial for beginners Data with Zach"
+      "gemini_prompt": "Act as a senior data analytics coach. Teach me Alteryx specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
+      "youtube_query": "Alteryx full course tutorial for beginner data analyst"
     },
     {
       "skill_name": "Google Analytics",
@@ -224,25 +225,24 @@
       "youtube_query": "Google BigQuery tutorial for business analyst Luke Barousse"
     },
     {
-      "skill_name": "Alteryx",
-      "frequency": 2,
-      "category": "Automated ETL & Prep",
-      "demand": "High in MNCs & GCC",
+      "skill_name": "Dbt",
+      "frequency": 1,
+      "category": "Data Transformation & Engineering",
+      "demand": "Rapidly Growing",
       "gcc_countries": [
-        "Dubai (UAE)",
-        "Qatar (Doha)"
+        "Dubai (UAE)"
       ],
       "is_gcc_priority": true,
       "is_uae_dubai": true,
       "is_completed": false,
-      "why_it_matters": "Heavily utilized by Big 4 (EY, Deloitte) and GCC conglomerates for automated finance and pricing data prep without coding.",
-      "estimated_hours": "15 Hours",
-      "recommended_project": "Automate daily supplier pricing reconciliation and variance checking.",
+      "why_it_matters": "Allows analysts to write modular SQL transformations with built-in version control and testing.",
+      "estimated_hours": "12 Hours",
+      "recommended_project": "Build dbt models on top of PostgreSQL/SQL Server with schema tests.",
       "learning_resources": [
-        "Alteryx Designer Core Certification Prep"
+        "dbt Fundamentals Free Certification (getdbt.com)"
       ],
-      "gemini_prompt": "Act as a senior data analytics coach. Teach me Alteryx specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
-      "youtube_query": "Alteryx full course tutorial for beginner data analyst"
+      "gemini_prompt": "Act as a senior data analytics coach. Teach me Dbt specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
+      "youtube_query": "dbt tutorial for beginners Data with Zach"
     }
   ],
   "total": 12

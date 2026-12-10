@@ -8,13 +8,13 @@ from .ats_scorer import load_master_profile
 
 # Default Candidate Screening Responses
 STANDARD_ANSWERS = {
-    "notice_period": "30 Days",
-    "experience_years": "1 - 2 Years",
+    "notice_period": "30 Days (Negotiable for early release)",
+    "experience_years": "2 Years",
     "current_location": "Kochi, India",
-    "relocation": "Yes, open to relocate immediately (Bengaluru, Mumbai, Hyderabad, Pune, Delhi, or GCC countries).",
-    "work_authorization": "Indian Citizen. Open to GCC employment visa sponsorship or immediate domestic joining.",
+    "relocation": "Yes, open to relocate immediately (Bengaluru, Mumbai, Hyderabad, Pune, Kochi, all Kerala, Chennai, Delhi, or Remote).",
+    "work_authorization": "Indian Citizen. Authorized to work in India without sponsorship; open to GCC visa sponsorship.",
     "expected_ctc": "6,00,000 INR (6 LPA)",
-    "current_ctc": "Confidential / Negotiable",
+    "current_ctc": "4,10,000 INR (4.1 LPA)",
     "highest_qualification": "Master of Business Administration (MBA in Data Analytics) - Pondicherry University (2024)"
 }
 
