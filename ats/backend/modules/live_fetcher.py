@@ -181,6 +181,9 @@ def parse_relative_days_ago(text: str, now_utc: datetime) -> Tuple[int, str]:
         d = int(m.group(1))
         dt = now_utc - timedelta(days=d)
         return d, dt.strftime("%Y-%m-%d")
+    if re.search(r"\b1\s*week\b", t):
+        dt = now_utc - timedelta(days=7)
+        return 7, dt.strftime("%Y-%m-%d")
     return 99, now_utc.strftime("%Y-%m-%d")
 
 
@@ -1144,21 +1147,27 @@ def fetch_indeed_via_serpapi(max_age_days: int = 7) -> List[Dict[str, Any]]:
     Fetches live Indeed-indexed openings for India & Dubai via SerpAPI Google Jobs
     when SERPAPI_KEY is configured (avoids Cloudflare blocks cleanly).
     """
-    api_key = os.getenv("SERPAPI_KEY", "").strip()
+    api_key = (os.getenv("SERPAPI_KEY") or os.getenv("SERPAPI_API_KEY") or "").strip()
     if not api_key:
+        print("[Indeed/SerpAPI] Skipped: SERPAPI_KEY is not set in environment/secrets.")
         return []
 
     now_utc = datetime.now(timezone.utc)
     queries = [
-        ("Data Analyst Indeed", "Bengaluru, India", "India"),
-        ("Business Analyst Indeed", "India", "India"),
-        ("Data Analyst Indeed", "Dubai, United Arab Emirates", "Dubai, United Arab Emirates"),
-        ("Business Analyst Indeed", "Dubai, United Arab Emirates", "Dubai, United Arab Emirates"),
+        ("Data Analyst", "Bengaluru, Karnataka, India", "in", "google.co.in", "Bengaluru, India"),
+        ("Business Analyst", "Bengaluru, Karnataka, India", "in", "google.co.in", "Bengaluru, India"),
+        ("Data Analyst", "India", "in", "google.co.in", "India"),
+        ("Operations Analyst", "India", "in", "google.co.in", "India"),
+        ("Data Analyst", "Dubai, United Arab Emirates", "ae", "google.ae", "Dubai, United Arab Emirates"),
+        ("Business Analyst", "Dubai, United Arab Emirates", "ae", "google.ae", "Dubai, United Arab Emirates"),
+        ("Reporting Analyst", "Dubai, United Arab Emirates", "ae", "google.ae", "Dubai, United Arab Emirates"),
     ]
     results: List[Dict[str, Any]] = []
     seen_links = set()
+    raw_total = 0
+    indeed_total = 0
 
-    for q, loc, fallback_loc in queries:
+    for q, loc, gl_code, domain, fallback_loc in queries:
         try:
             resp = requests.get(
                 "https://serpapi.com/search.json",
@@ -1166,24 +1175,41 @@ def fetch_indeed_via_serpapi(max_age_days: int = 7) -> List[Dict[str, Any]]:
                     "engine": "google_jobs",
                     "q": q,
                     "location": loc,
+                    "gl": gl_code,
+                    "google_domain": domain,
+                    "hl": "en",
                     "chips": "date_posted:week",
                     "api_key": api_key,
                 },
                 timeout=REQUEST_TIMEOUT,
             )
             if resp.status_code != 200:
+                print(f"[Indeed/SerpAPI] query='{q}' gl='{gl_code}' HTTP {resp.status_code}: {resp.text[:160]}")
                 continue
-            for job in resp.json().get("jobs_results", []):
+            payload = resp.json()
+            if payload.get("error"):
+                print(f"[Indeed/SerpAPI] query='{q}' gl='{gl_code}' error: {payload.get('error')}")
+                continue
+            jobs_list = payload.get("jobs_results", [])
+            raw_total += len(jobs_list)
+            for job in jobs_list:
                 via = (job.get("via") or "").lower()
                 apply_opts = job.get("apply_options") or []
                 indeed_link = next(
-                    (o.get("link") for o in apply_opts if "indeed" in (o.get("title") or "").lower() or "indeed" in (o.get("link") or "").lower()),
+                    (
+                        o.get("link")
+                        for o in apply_opts
+                        if "indeed" in (o.get("title") or "").lower()
+                        or "indeed" in (o.get("link") or "").lower()
+                        or "indeed" in (o.get("detected_site") or "").lower()
+                    ),
                     None,
                 )
                 if "indeed" not in via and not indeed_link:
                     continue
+                indeed_total += 1
 
-                link = indeed_link or (apply_opts[0].get("link") if apply_opts else "") or ""
+                link = indeed_link or (apply_opts[0].get("link") if apply_opts else "") or (job.get("share_link") or "")
                 if not link or link in seen_links:
                     continue
                 seen_links.add(link)
@@ -1212,8 +1238,10 @@ def fetch_indeed_via_serpapi(max_age_days: int = 7) -> List[Dict[str, Any]]:
                     "days_ago": days_ago,
                     "experience_req": exp_label,
                 })
-        except Exception:
+        except Exception as exc:
+            print(f"[Indeed/SerpAPI] Exception on query='{q}': {exc}")
             continue
+    print(f"[Indeed/SerpAPI] Summary: raw={raw_total}, indeed_matched={indeed_total}, eligible_0_2yoe={len(results)}")
     return results
 
 
@@ -1222,25 +1250,31 @@ def fetch_indeed_via_jsearch(max_age_days: int = 7) -> List[Dict[str, Any]]:
     Fetches live Indeed openings for India & Dubai via RapidAPI JSearch
     when RAPIDAPI_KEY is configured.
     """
-    api_key = os.getenv("RAPIDAPI_KEY", "").strip()
+    api_key = (os.getenv("RAPIDAPI_KEY") or os.getenv("JSEARCH_API_KEY") or os.getenv("RAPID_API_KEY") or "").strip()
     if not api_key:
+        print("[Indeed/JSearch] Skipped: RAPIDAPI_KEY is not set in environment/secrets.")
         return []
 
     now_utc = datetime.now(timezone.utc)
     queries = [
         ("Data Analyst in Bengaluru India", "in", "India"),
         ("Business Analyst in India", "in", "India"),
+        ("Operations Analyst in India", "in", "India"),
+        ("Data Analyst in Kochi Kerala", "in", "Kochi, India"),
         ("Data Analyst in Dubai UAE", "ae", "Dubai, United Arab Emirates"),
         ("Business Analyst in Dubai UAE", "ae", "Dubai, United Arab Emirates"),
+        ("Pricing Operations Analyst in Dubai UAE", "ae", "Dubai, United Arab Emirates"),
     ]
     results: List[Dict[str, Any]] = []
     seen_links = set()
+    raw_total = 0
+    indeed_total = 0
 
     for query_text, country_code, fallback_loc in queries:
         try:
             resp = requests.get(
                 "https://jsearch.p.rapidapi.com/search",
-                params={"query": query_text, "page": "1", "num_pages": "1", "date_posted": "week", "country": country_code},
+                params={"query": query_text, "page": "1", "num_pages": "2", "date_posted": "week", "country": country_code},
                 headers={
                     "X-RapidAPI-Key": api_key,
                     "X-RapidAPI-Host": "jsearch.p.rapidapi.com",
@@ -1248,15 +1282,31 @@ def fetch_indeed_via_jsearch(max_age_days: int = 7) -> List[Dict[str, Any]]:
                 timeout=REQUEST_TIMEOUT,
             )
             if resp.status_code != 200:
+                print(f"[Indeed/JSearch] query='{query_text}' country='{country_code}' HTTP {resp.status_code}: {resp.text[:160]}")
                 continue
-            for job in resp.json().get("data", []):
+            items = resp.json().get("data", [])
+            raw_total += len(items)
+            for job in items:
                 pub = (job.get("job_publisher") or "").lower()
                 apply_link = (job.get("job_apply_link") or "").strip()
-                if "indeed" not in pub and "indeed" not in apply_link.lower():
+                apply_opts = job.get("apply_options") or []
+                indeed_opt_link = next(
+                    (
+                        (o.get("apply_link") or "").strip()
+                        for o in apply_opts
+                        if "indeed" in (o.get("publisher") or "").lower()
+                        or "indeed" in (o.get("apply_link") or "").lower()
+                    ),
+                    "",
+                )
+                if "indeed" not in pub and "indeed" not in apply_link.lower() and not indeed_opt_link:
                     continue
-                if not apply_link or apply_link in seen_links:
+                indeed_total += 1
+
+                final_link = indeed_opt_link or apply_link
+                if not final_link or final_link in seen_links:
                     continue
-                seen_links.add(apply_link)
+                seen_links.add(final_link)
 
                 title = (job.get("job_title") or "").strip()
                 desc = strip_html(job.get("job_description") or "")
@@ -1264,7 +1314,15 @@ def fetch_indeed_via_jsearch(max_age_days: int = 7) -> List[Dict[str, Any]]:
                 if not ok:
                     continue
 
-                days_ago, posted_date = parse_iso_days_ago(job.get("job_posted_at_datetime_utc", ""), now_utc)
+                posted_iso = job.get("job_posted_at_datetime_utc") or ""
+                if posted_iso:
+                    days_ago, posted_date = parse_iso_days_ago(posted_iso, now_utc)
+                elif job.get("job_posted_at_timestamp"):
+                    ts_dt = datetime.fromtimestamp(int(job["job_posted_at_timestamp"]), tz=timezone.utc)
+                    days_ago = max(0, (now_utc - ts_dt).days)
+                    posted_date = ts_dt.strftime("%Y-%m-%d")
+                else:
+                    days_ago, posted_date = 0, now_utc.strftime("%Y-%m-%d")
                 if days_ago > max_age_days:
                     continue
 
@@ -1277,14 +1335,16 @@ def fetch_indeed_via_jsearch(max_age_days: int = 7) -> List[Dict[str, Any]]:
                     "company": (job.get("employer_name") or "Indeed Employer").strip(),
                     "location": loc_str,
                     "description": desc,
-                    "url": apply_link,
+                    "url": final_link,
                     "source": region_tag,
                     "posted_date": posted_date,
                     "days_ago": days_ago,
                     "experience_req": exp_label,
                 })
-        except Exception:
+        except Exception as exc:
+            print(f"[Indeed/JSearch] Exception on query='{query_text}': {exc}")
             continue
+    print(f"[Indeed/JSearch] Summary: raw={raw_total}, indeed_matched={indeed_total}, eligible_0_2yoe={len(results)}")
     return results
 
 
