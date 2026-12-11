@@ -2,7 +2,7 @@
   "skill_gaps": [
     {
       "skill_name": "Azure",
-      "frequency": 26,
+      "frequency": 27,
       "category": "Cloud Infrastructure",
       "demand": "Very High in India & Middle East",
       "gcc_countries": [
@@ -23,7 +23,7 @@
     },
     {
       "skill_name": "Looker",
-      "frequency": 23,
+      "frequency": 24,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -40,6 +40,26 @@
       ],
       "gemini_prompt": "Act as a senior data analytics coach. Teach me Looker specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
       "youtube_query": "Looker tutorial for data analyst full course"
+    },
+    {
+      "skill_name": "Sap",
+      "frequency": 24,
+      "category": "Analytical & Business Tools",
+      "demand": "Moderate",
+      "gcc_countries": [
+        "Dubai (UAE)"
+      ],
+      "is_gcc_priority": true,
+      "is_uae_dubai": true,
+      "is_completed": false,
+      "why_it_matters": "Requested in current job market postings to complement core SQL/Excel stack.",
+      "estimated_hours": "10 Hours",
+      "recommended_project": "Implement a focused mini-case study demonstrating application in pricing or reporting.",
+      "learning_resources": [
+        "Online documentation & official quickstart guides"
+      ],
+      "gemini_prompt": "Act as a senior data analytics coach. Teach me Sap specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
+      "youtube_query": "Sap tutorial for data analyst full course"
     },
     {
       "skill_name": "Statistics",
@@ -60,26 +80,6 @@
       ],
       "gemini_prompt": "Act as a senior data analytics coach. Teach me Statistics specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
       "youtube_query": "Statistics tutorial for data analyst full course"
-    },
-    {
-      "skill_name": "Sap",
-      "frequency": 22,
-      "category": "Analytical & Business Tools",
-      "demand": "Moderate",
-      "gcc_countries": [
-        "Dubai (UAE)"
-      ],
-      "is_gcc_priority": true,
-      "is_uae_dubai": true,
-      "is_completed": false,
-      "why_it_matters": "Requested in current job market postings to complement core SQL/Excel stack.",
-      "estimated_hours": "10 Hours",
-      "recommended_project": "Implement a focused mini-case study demonstrating application in pricing or reporting.",
-      "learning_resources": [
-        "Online documentation & official quickstart guides"
-      ],
-      "gemini_prompt": "Act as a senior data analytics coach. Teach me Sap specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
-      "youtube_query": "Sap tutorial for data analyst full course"
     },
     {
       "skill_name": "Gcp",
@@ -144,7 +144,7 @@
     },
     {
       "skill_name": "Google Analytics",
-      "frequency": 6,
+      "frequency": 7,
       "category": "Digital & Product Analytics",
       "demand": "High for E-commerce & Startups",
       "gcc_countries": [
@@ -184,6 +184,27 @@
       "youtube_query": "Power Automate desktop tutorial for excel automation"
     },
     {
+      "skill_name": "Alteryx",
+      "frequency": 4,
+      "category": "Automated ETL & Prep",
+      "demand": "High in MNCs & GCC",
+      "gcc_countries": [
+        "Dubai (UAE)",
+        "Qatar (Doha)"
+      ],
+      "is_gcc_priority": true,
+      "is_uae_dubai": true,
+      "is_completed": false,
+      "why_it_matters": "Heavily utilized by Big 4 (EY, Deloitte) and GCC conglomerates for automated finance and pricing data prep without coding.",
+      "estimated_hours": "15 Hours",
+      "recommended_project": "Automate daily supplier pricing reconciliation and variance checking.",
+      "learning_resources": [
+        "Alteryx Designer Core Certification Prep"
+      ],
+      "gemini_prompt": "Act as a senior data analytics coach. Teach me Alteryx specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
+      "youtube_query": "Alteryx full course tutorial for beginner data analyst"
+    },
+    {
       "skill_name": "Dbt",
       "frequency": 4,
       "category": "Data Transformation & Engineering",
@@ -202,27 +223,6 @@
       ],
       "gemini_prompt": "Act as a senior data analytics coach. Teach me Dbt specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
       "youtube_query": "dbt tutorial for beginners Data with Zach"
-    },
-    {
-      "skill_name": "Alteryx",
-      "frequency": 3,
-      "category": "Automated ETL & Prep",
-      "demand": "High in MNCs & GCC",
-      "gcc_countries": [
-        "Dubai (UAE)",
-        "Qatar (Doha)"
-      ],
-      "is_gcc_priority": true,
-      "is_uae_dubai": true,
-      "is_completed": false,
-      "why_it_matters": "Heavily utilized by Big 4 (EY, Deloitte) and GCC conglomerates for automated finance and pricing data prep without coding.",
-      "estimated_hours": "15 Hours",
-      "recommended_project": "Automate daily supplier pricing reconciliation and variance checking.",
-      "learning_resources": [
-        "Alteryx Designer Core Certification Prep"
-      ],
-      "gemini_prompt": "Act as a senior data analytics coach. Teach me Alteryx specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
-      "youtube_query": "Alteryx full course tutorial for beginner data analyst"
     },
     {
       "skill_name": "Bigquery",
