@@ -10,65 +10,67 @@ Dashboard: http://127.0.0.1:8000
 
 
 --- PRIORITY 1: BENGALURU (Top Priority) ---
-1. Data Analyst @ Ascendion [🔥 HOT <24h]
+1. Operations Analyst 1 @ IQVIA [🔥 HOT <24h]
+   Location: Bengaluru, Karnataka, India | Source: LinkedIn Jobs | Match: 98.0%
+   Direct URL: https://in.linkedin.com/jobs/view/operations-analyst-1-at-iqvia-4500138506
+
+2. Supply Chain Analyst @ Furlenco [🔥 HOT <24h]
+   Location: Bengaluru, Karnataka, India | Source: LinkedIn Jobs | Match: 98.0%
+   Direct URL: https://in.linkedin.com/jobs/view/supply-chain-analyst-at-furlenco-4500120680
+
+3. Data Analyst @ Ascendion [🔥 HOT <24h]
    Location: Bengaluru, Karnataka, India | Source: LinkedIn Jobs | Match: 98.0%
    Direct URL: https://in.linkedin.com/jobs/view/data-analyst-at-ascendion-4499716048
 
-2. Data Analyst @ Porter [🔥 HOT <24h]
-   Location: Bengaluru, Karnataka, India | Source: LinkedIn Jobs | Match: 98.0%
-   Direct URL: https://in.linkedin.com/jobs/view/data-analyst-at-porter-4498392203
-
-3. Pricing Systems & Data Analyst @ LSEG [🔥 HOT <24h]
-   Location: Bengaluru, Karnataka, India | Source: LinkedIn Jobs | Match: 98.0%
-   Direct URL: https://in.linkedin.com/jobs/view/pricing-systems-data-analyst-at-lseg-4499683869
-
-4. Global Banking & Markets Operations- BD Services -Analyst-Bengaluru @ Goldman Sachs [🔥 HOT <24h]
-   Location: Bengaluru, Karnataka, India | Source: LinkedIn Jobs | Match: 98.0%
-   Direct URL: https://in.linkedin.com/jobs/view/global-banking-markets-operations-bd-services-analyst-bengaluru-at-goldman-sachs-4498367791
-
-5. Investments Analyst, Data Management @ BlackRock 
+4. Investments Analyst, Data Management @ BlackRock 
    Location: Bengaluru, Karnataka | Source: Indeed India | Match: 98.0%
    Direct URL: https://in.indeed.com/viewjob?jk=64a6359038fdfa48
 
-6. Data Analyst @ Myntra 
+5. Data Analyst @ Myntra 
    Location: Bengaluru, Karnataka, India | Source: LinkedIn Jobs | Match: 98.0%
    Direct URL: https://in.linkedin.com/jobs/view/data-analyst-at-myntra-4483547754
 
-7. Advanced Business Analyst I @ Novo Nordisk 
-   Location: Bengaluru East, Karnataka, India | Source: LinkedIn Jobs | Match: 98.0%
-   Direct URL: https://in.linkedin.com/jobs/view/advanced-business-analyst-i-at-novo-nordisk-4497426010
-
 
 --- PRIORITY 2: KOCHI & ALL KERALA ---
-8. Data Analyst @ GBL Job 
+6. Data Analyst @ GBL Job 
    Location: Calicut, Kerala | Source: Indeed India | Match: 98.0%
    Direct URL: https://in.indeed.com/viewjob?jk=e1ab53bd43fe95cb
 
-9. Data Analyst @ DB CONSUMER PRODUCTS 
+7. Data Analyst @ DB CONSUMER PRODUCTS 
    Location: Kozhikode District, Kerala | Source: Indeed India | Match: 98.0%
    Direct URL: https://in.indeed.com/viewjob?jk=e178ba8ddf05e6e1
 
-10. MIS Executive @ SAP Motors PVT LTD 
+8. MIS Executive @ SAP Motors PVT LTD 
    Location: Kozhikode District, Kerala | Source: Indeed India | Match: 98.0%
    Direct URL: https://in.indeed.com/viewjob?jk=711b1eaa24a72e1c
 
-11. Business Analyst – Sales & Data Analytics @ Alps Distributors Pvt Ltd 
+9. Business Analyst – Sales & Data Analytics @ Alps Distributors Pvt Ltd 
    Location: Panampilly Nagar, Kochi, Kerala | Source: Indeed India | Match: 98.0%
    Direct URL: https://in.indeed.com/viewjob?jk=fff4f4f8011eb82d
 
 
---- PRIORITY 4: GCC COUNTRIES (Dubai / UAE) ---
-12. 2027 MUFG Global Corporate & Investment Banking Rotational Analyst Program - Dubai @ MUFG [🔥 HOT <24h]
-   Location: Dubai, Dubai, United Arab Emirates | Source: LinkedIn Jobs | Match: 92.0%
-   Direct URL: https://ae.linkedin.com/jobs/view/2027-mufg-global-corporate-investment-banking-rotational-analyst-program-dubai-at-mufg-4500844337
+--- PRIORITY 3: METRO HUBS (Chennai/Hyderabad/Mumbai/Pune/Delhi) ---
+10. Data Operations Analyst @ JPMorganChase [🔥 HOT <24h]
+   Location: Mumbai, Maharashtra, India | Source: LinkedIn Jobs | Match: 98.0%
+   Direct URL: https://in.linkedin.com/jobs/view/data-operations-analyst-at-jpmorganchase-4501389549
 
-13. Data Analyst Market Planning @ Nord Anglia Education 
+11. BI Analyst in Chennai, Delhi, Kolkata, Mumbai, Bangalore @ HONHR 
+   Location: Mumbai Metropolitan Region | Source: LinkedIn Jobs | Match: 98.0%
+   Direct URL: https://in.linkedin.com/jobs/view/bi-analyst-in-chennai-delhi-kolkata-mumbai-bangalore-at-honhr-4499203479
+
+
+--- PRIORITY 4: GCC COUNTRIES (Dubai / UAE) ---
+12. Associate Data Analyst @ Funsol Technologies [🔥 HOT <24h]
+   Location: Dubai | Source: Indeed UAE | Match: 98.0%
+   Direct URL: https://ae.indeed.com/viewjob?jk=9f6031f90ac8416b&utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic
+
+13. Sinyar Graduate Program | Financial Analyst @ Al-Futtaim [🔥 HOT <24h]
+   Location: Dubai, Dubai, United Arab Emirates | Source: LinkedIn Jobs | Match: 98.0%
+   Direct URL: https://ae.linkedin.com/jobs/view/sinyar-graduate-program-financial-analyst-at-al-futtaim-4501335974
+
+14. Data Analyst Market Planning @ Nord Anglia Education 
    Location: Dubai Regional Office, UAE | Source: Indeed UAE | Match: 98.0%
    Direct URL: https://ae.indeed.com/viewjob?jk=355122697b270b5e
-
-14. Sinyar Graduate Program | Financial Analyst | Retail @ Al-Futtaim 
-   Location: Dubai, Dubai, United Arab Emirates | Source: LinkedIn Jobs | Match: 98.0%
-   Direct URL: https://ae.linkedin.com/jobs/view/sinyar-graduate-program-financial-analyst-retail-at-al-futtaim-4483558438
 
 
 --- OTHER RELEVANT OPENINGS ---
