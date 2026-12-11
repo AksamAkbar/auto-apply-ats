@@ -75,9 +75,15 @@ EXCLUDED_TITLE_DOMAINS = [
 def matches_target_location(job_loc: str) -> bool:
     loc_lower = (job_loc or "").lower()
     explicit_geo = [t.lower() for t in TARGET_LOCATIONS if t.lower() not in ("remote", "hybrid")]
-    if any(target in loc_lower for target in explicit_geo) or "india" in loc_lower:
+    if (
+        any(target in loc_lower for target in explicit_geo)
+        or "india" in loc_lower
+        or "united arab emirates" in loc_lower
+        or "sharjah" in loc_lower
+        or "ajman" in loc_lower
+    ):
         return True
-    if "remote" in loc_lower or "hybrid" in loc_lower:
+    if "remote" in loc_lower or "hybrid" in loc_lower or "anywhere" in loc_lower or "work from home" in loc_lower:
         if any(bad in loc_lower for bad in NON_TARGET_REMOTE_REGIONS):
             return False
         return True

@@ -1146,6 +1146,8 @@ def fetch_indeed_via_serpapi(max_age_days: int = 7) -> List[Dict[str, Any]]:
     """
     Fetches live Indeed-indexed openings for India & Dubai via SerpAPI Google Jobs
     when SERPAPI_KEY is configured (avoids Cloudflare blocks cleanly).
+    Uses entry-level/junior queries + next_page_token pagination up to 2 pages per query,
+    stopping once India and UAE targets are filled so API quota stays minimal.
     """
     api_key = (os.getenv("SERPAPI_KEY") or os.getenv("SERPAPI_API_KEY") or "").strip()
     if not api_key:
@@ -1154,94 +1156,130 @@ def fetch_indeed_via_serpapi(max_age_days: int = 7) -> List[Dict[str, Any]]:
 
     now_utc = datetime.now(timezone.utc)
     queries = [
-        ("Data Analyst", "Bengaluru, Karnataka, India", "in", "google.co.in", "Bengaluru, India"),
-        ("Business Analyst", "Bengaluru, Karnataka, India", "in", "google.co.in", "Bengaluru, India"),
-        ("Data Analyst", "India", "in", "google.co.in", "India"),
-        ("Operations Analyst", "India", "in", "google.co.in", "India"),
-        ("Data Analyst", "Dubai, United Arab Emirates", "ae", "google.ae", "Dubai, United Arab Emirates"),
-        ("Business Analyst", "Dubai, United Arab Emirates", "ae", "google.ae", "Dubai, United Arab Emirates"),
-        ("Reporting Analyst", "Dubai, United Arab Emirates", "ae", "google.ae", "Dubai, United Arab Emirates"),
+        # India 0-2 YOE Analyst queries
+        ("Junior Data Analyst", "India", "in", "google.co.in", "India", "india"),
+        ("Data Analyst", "Bengaluru, Karnataka, India", "in", "google.co.in", "Bengaluru, India", "india"),
+        ("Business Analyst", "India", "in", "google.co.in", "India", "india"),
+        ("Data Analyst fresher", "India", "in", "google.co.in", "India", "india"),
+        ("Operations Analyst", "India", "in", "google.co.in", "India", "india"),
+        # Dubai & UAE 0-2 YOE Analyst queries
+        ("Data Analyst", "Dubai, United Arab Emirates", "ae", "google.ae", "Dubai, United Arab Emirates", "uae"),
+        ("Business Analyst", "Dubai, United Arab Emirates", "ae", "google.ae", "Dubai, United Arab Emirates", "uae"),
+        ("Junior Analyst", "Dubai, United Arab Emirates", "ae", "google.ae", "Dubai, United Arab Emirates", "uae"),
+        ("Operations Analyst", "United Arab Emirates", "ae", "google.ae", "Dubai, United Arab Emirates", "uae"),
     ]
     results: List[Dict[str, Any]] = []
     seen_links = set()
     raw_total = 0
     indeed_total = 0
+    india_count = 0
+    uae_count = 0
+    max_pages = 2
 
-    for q, loc, gl_code, domain, fallback_loc in queries:
-        try:
-            resp = requests.get(
-                "https://serpapi.com/search.json",
-                params={
-                    "engine": "google_jobs",
-                    "q": q,
-                    "location": loc,
-                    "gl": gl_code,
-                    "google_domain": domain,
-                    "hl": "en",
-                    "chips": "date_posted:week",
-                    "api_key": api_key,
-                },
-                timeout=REQUEST_TIMEOUT,
-            )
-            if resp.status_code != 200:
-                print(f"[Indeed/SerpAPI] query='{q}' gl='{gl_code}' HTTP {resp.status_code}: {resp.text[:160]}")
-                continue
-            payload = resp.json()
-            if payload.get("error"):
-                print(f"[Indeed/SerpAPI] query='{q}' gl='{gl_code}' error: {payload.get('error')}")
-                continue
-            jobs_list = payload.get("jobs_results", [])
-            raw_total += len(jobs_list)
-            for job in jobs_list:
-                via = (job.get("via") or "").lower()
-                apply_opts = job.get("apply_options") or []
-                indeed_link = next(
-                    (
-                        o.get("link")
-                        for o in apply_opts
-                        if "indeed" in (o.get("title") or "").lower()
-                        or "indeed" in (o.get("link") or "").lower()
-                        or "indeed" in (o.get("detected_site") or "").lower()
-                    ),
-                    None,
-                )
-                if "indeed" not in via and not indeed_link:
-                    continue
-                indeed_total += 1
-
-                link = indeed_link or (apply_opts[0].get("link") if apply_opts else "") or (job.get("share_link") or "")
-                if not link or link in seen_links:
-                    continue
-                seen_links.add(link)
-
-                title = (job.get("title") or "").strip()
-                desc = strip_html(job.get("description") or "")
-                ok, exp_label = extract_experience_requirement(title, desc)
-                if not ok:
-                    continue
-
-                posted_raw = ((job.get("detected_extensions") or {}).get("posted_at") or "today")
-                days_ago, posted_date = parse_relative_days_ago(posted_raw, now_utc)
-                if days_ago > max_age_days:
-                    continue
-
-                job_loc = (job.get("location") or fallback_loc).strip()
-                region_tag = "Indeed UAE" if any(k in job_loc.lower() for k in ("dubai", "uae", "emirates", "abu dhabi")) else "Indeed India"
-                results.append({
-                    "title": title,
-                    "company": (job.get("company_name") or "Indeed Employer").strip(),
-                    "location": job_loc,
-                    "description": desc,
-                    "url": link,
-                    "source": region_tag,
-                    "posted_date": posted_date,
-                    "days_ago": days_ago,
-                    "experience_req": exp_label,
-                })
-        except Exception as exc:
-            print(f"[Indeed/SerpAPI] Exception on query='{q}': {exc}")
+    for q, loc, gl_code, domain, fallback_loc, region_bucket in queries:
+        if region_bucket == "india" and india_count >= 18:
             continue
-    print(f"[Indeed/SerpAPI] Summary: raw={raw_total}, indeed_matched={indeed_total}, eligible_0_2yoe={len(results)}")
+        if region_bucket == "uae" and uae_count >= 10:
+            continue
+
+        params: Dict[str, Any] = {
+            "engine": "google_jobs",
+            "q": q,
+            "location": loc,
+            "gl": gl_code,
+            "google_domain": domain,
+            "hl": "en",
+            "chips": "date_posted:week",
+            "api_key": api_key,
+        }
+
+        for _page in range(max_pages):
+            if (region_bucket == "india" and india_count >= 18) or (region_bucket == "uae" and uae_count >= 10):
+                break
+            try:
+                resp = requests.get("https://serpapi.com/search.json", params=params, timeout=REQUEST_TIMEOUT)
+                if resp.status_code != 200:
+                    print(f"[Indeed/SerpAPI] query='{q}' gl='{gl_code}' HTTP {resp.status_code}: {resp.text[:160]}")
+                    break
+                payload = resp.json()
+                if payload.get("error"):
+                    print(f"[Indeed/SerpAPI] query='{q}' gl='{gl_code}' error: {payload.get('error')}")
+                    break
+
+                jobs_list = payload.get("jobs_results", [])
+                raw_total += len(jobs_list)
+                for job in jobs_list:
+                    via = (job.get("via") or "").lower()
+                    apply_opts = job.get("apply_options") or []
+                    indeed_link = next(
+                        (
+                            o.get("link")
+                            for o in apply_opts
+                            if "indeed" in (o.get("title") or "").lower()
+                            or "indeed" in (o.get("link") or "").lower()
+                            or "indeed" in (o.get("detected_site") or "").lower()
+                        ),
+                        None,
+                    )
+                    if "indeed" not in via and not indeed_link:
+                        continue
+                    indeed_total += 1
+
+                    link = indeed_link or (apply_opts[0].get("link") if apply_opts else "") or (job.get("share_link") or "")
+                    if not link or link in seen_links:
+                        continue
+                    seen_links.add(link)
+
+                    title = (job.get("title") or "").strip()
+                    desc = strip_html(job.get("description") or "")
+                    ok, exp_label = extract_experience_requirement(title, desc)
+                    if not ok:
+                        continue
+
+                    posted_raw = ((job.get("detected_extensions") or {}).get("posted_at") or "today")
+                    days_ago, posted_date = parse_relative_days_ago(posted_raw, now_utc)
+                    if days_ago > max_age_days:
+                        continue
+
+                    raw_loc = (job.get("location") or fallback_loc).strip()
+                    if raw_loc.lower() in ("anywhere", "work from home", "remote"):
+                        job_loc = f"Remote ({fallback_loc})"
+                    else:
+                        job_loc = raw_loc
+
+                    is_uae = region_bucket == "uae" or any(
+                        k in job_loc.lower() for k in ("dubai", "uae", "united arab emirates", "abu dhabi", "sharjah")
+                    )
+                    region_tag = "Indeed UAE" if is_uae else "Indeed India"
+                    if is_uae:
+                        uae_count += 1
+                    else:
+                        india_count += 1
+
+                    results.append({
+                        "title": title,
+                        "company": (job.get("company_name") or "Indeed Employer").strip(),
+                        "location": job_loc,
+                        "description": desc,
+                        "url": link,
+                        "source": region_tag,
+                        "posted_date": posted_date,
+                        "days_ago": days_ago,
+                        "experience_req": exp_label,
+                    })
+
+                next_token = (payload.get("serpapi_pagination") or {}).get("next_page_token")
+                if not next_token:
+                    break
+                params = {
+                    "engine": "google_jobs",
+                    "next_page_token": next_token,
+                    "api_key": api_key,
+                }
+            except Exception as exc:
+                print(f"[Indeed/SerpAPI] Exception on query='{q}': {exc}")
+                break
+    print(f"[Indeed/SerpAPI] Summary: raw={raw_total}, indeed_matched={indeed_total}, eligible_0_2yoe={len(results)} (india={india_count}, uae={uae_count})")
     return results
 
 
