@@ -65,7 +65,7 @@ NON_TARGET_REMOTE_REGIONS = [
 ]
 
 EXCLUDED_TITLE_DOMAINS = [
-    "security", "soc ", "siem", "cyber", "privacy", "actuarial", "payroll",
+    "security", "soc ", "siem", "cyber", "secops", "privacy", "actuarial", "payroll",
     "tax ", "audit", "clinical", "nurse", "medical", "legal", "counsel",
     "accounts payable", "accounts receivable", "accounting analyst", "recruiter",
     "software engineer", "devops", "sre", "uae national", "emirati", "emiratisation",
@@ -657,7 +657,14 @@ def apply_source_quota(jobs: List[Dict[str, Any]], max_results: int) -> List[Dic
         return selected[:cap]
 
     selected_indeed = _pick_balanced(indeed_pool, indeed_cap)
-    selected_linkedin = _pick_balanced(linkedin_pool, linkedin_cap)
+    # Keep exact 60/40 balance when Indeed has valid postings below indeed_cap
+    effective_linkedin_cap = linkedin_cap
+    if selected_indeed and INDEED_SOURCE_RATIO > 0:
+        effective_linkedin_cap = min(
+            linkedin_cap,
+            max(1, round(len(selected_indeed) * (LINKEDIN_SOURCE_RATIO / INDEED_SOURCE_RATIO))),
+        )
+    selected_linkedin = _pick_balanced(linkedin_pool, effective_linkedin_cap)
     combined = selected_indeed + selected_linkedin
     combined.sort(
         key=lambda x: (

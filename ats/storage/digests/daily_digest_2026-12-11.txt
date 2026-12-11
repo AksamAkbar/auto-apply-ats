@@ -26,53 +26,55 @@ Dashboard: http://127.0.0.1:8000
    Location: Bengaluru, Karnataka, India | Source: LinkedIn Jobs | Match: 98.0%
    Direct URL: https://in.linkedin.com/jobs/view/global-banking-markets-operations-bd-services-analyst-bengaluru-at-goldman-sachs-4498367791
 
-5. Data Analyst @ Myntra 
+5. Investments Analyst, Data Management @ BlackRock 
+   Location: Bengaluru, Karnataka | Source: Indeed India | Match: 98.0%
+   Direct URL: https://in.indeed.com/viewjob?jk=64a6359038fdfa48
+
+6. Data Analyst @ Myntra 
    Location: Bengaluru, Karnataka, India | Source: LinkedIn Jobs | Match: 98.0%
    Direct URL: https://in.linkedin.com/jobs/view/data-analyst-at-myntra-4483547754
 
-6. Advanced Business Analyst I @ Novo Nordisk 
+7. Advanced Business Analyst I @ Novo Nordisk 
    Location: Bengaluru East, Karnataka, India | Source: LinkedIn Jobs | Match: 98.0%
    Direct URL: https://in.linkedin.com/jobs/view/advanced-business-analyst-i-at-novo-nordisk-4497426010
 
-7. Business Analyst in Chennai, Delhi, Kolkata, Mumbai, Bangalore @ HONHR 
-   Location: Bengaluru, Karnataka, India | Source: LinkedIn Jobs | Match: 98.0%
-   Direct URL: https://in.linkedin.com/jobs/view/business-analyst-in-chennai-delhi-kolkata-mumbai-bangalore-at-honhr-4499202541
 
-8. Service Operations Analyst & Quote Representative @ HP 
-   Location: Bengaluru, Karnataka, India | Source: LinkedIn Jobs | Match: 98.0%
-   Direct URL: https://in.linkedin.com/jobs/view/service-operations-analyst-quote-representative-at-hp-4498570622
+--- PRIORITY 2: KOCHI & ALL KERALA ---
+8. Data Analyst @ GBL Job 
+   Location: Calicut, Kerala | Source: Indeed India | Match: 98.0%
+   Direct URL: https://in.indeed.com/viewjob?jk=e1ab53bd43fe95cb
 
+9. Data Analyst @ DB CONSUMER PRODUCTS 
+   Location: Kozhikode District, Kerala | Source: Indeed India | Match: 98.0%
+   Direct URL: https://in.indeed.com/viewjob?jk=e178ba8ddf05e6e1
 
---- PRIORITY 3: METRO HUBS (Chennai/Hyderabad/Mumbai/Pune/Delhi) ---
-9. Data Analyst | SQL | PostgreSQL | Power BI | Tableau | 1–2 Years | Pune (Hybrid)[Graduated from a tier1/tier2 institution] @ CLient of SCHS [🔥 HOT <24h]
-   Location: Pune City, Maharashtra, India | Source: LinkedIn Jobs | Match: 98.0%
-   Direct URL: https://in.linkedin.com/jobs/view/data-analyst-sql-postgresql-power-bi-tableau-1%E2%80%932-years-pune-hybrid-graduated-from-a-tier1-tier2-institution-4500687250
+10. MIS Executive @ SAP Motors PVT LTD 
+   Location: Kozhikode District, Kerala | Source: Indeed India | Match: 98.0%
+   Direct URL: https://in.indeed.com/viewjob?jk=711b1eaa24a72e1c
 
-10. Business Analyst, Digital Trust Enterprise @ Novartis India 
-   Location: Greater Hyderabad Area | Source: LinkedIn Jobs | Match: 98.0%
-   Direct URL: https://in.linkedin.com/jobs/view/business-analyst-digital-trust-enterprise-at-novartis-india-4498324570
+11. Business Analyst – Sales & Data Analytics @ Alps Distributors Pvt Ltd 
+   Location: Panampilly Nagar, Kochi, Kerala | Source: Indeed India | Match: 98.0%
+   Direct URL: https://in.indeed.com/viewjob?jk=fff4f4f8011eb82d
 
 
 --- PRIORITY 4: GCC COUNTRIES (Dubai / UAE) ---
-11. SECOPS Analyst @ KEOLIS [🔥 HOT <24h]
-   Location: Dubai | Source: Indeed UAE | Match: 98.0%
-   Direct URL: https://ae.indeed.com/viewjob?jk=6131566f245654d6&utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic
-
 12. 2027 MUFG Global Corporate & Investment Banking Rotational Analyst Program - Dubai @ MUFG [🔥 HOT <24h]
    Location: Dubai, Dubai, United Arab Emirates | Source: LinkedIn Jobs | Match: 92.0%
    Direct URL: https://ae.linkedin.com/jobs/view/2027-mufg-global-corporate-investment-banking-rotational-analyst-program-dubai-at-mufg-4500844337
 
-13. Sinyar Graduate Program | Financial Analyst | Retail @ Al-Futtaim 
+13. Data Analyst Market Planning @ Nord Anglia Education 
+   Location: Dubai Regional Office, UAE | Source: Indeed UAE | Match: 98.0%
+   Direct URL: https://ae.indeed.com/viewjob?jk=355122697b270b5e
+
+14. Sinyar Graduate Program | Financial Analyst | Retail @ Al-Futtaim 
    Location: Dubai, Dubai, United Arab Emirates | Source: LinkedIn Jobs | Match: 98.0%
    Direct URL: https://ae.linkedin.com/jobs/view/sinyar-graduate-program-financial-analyst-retail-at-al-futtaim-4483558438
 
-14. Change Analyst – Fresh Graduate @ DXC Technology 
-   Location: Dubai, Dubai, United Arab Emirates | Source: LinkedIn Jobs | Match: 98.0%
-   Direct URL: https://ae.linkedin.com/jobs/view/change-analyst-%E2%80%93-fresh-graduate-at-dxc-technology-4490901503
 
-15. Analyst - Import & Export @ Wesco 
-   Location: Dubai, Dubai, United Arab Emirates | Source: LinkedIn Jobs | Match: 98.0%
-   Direct URL: https://ae.linkedin.com/jobs/view/analyst-import-export-at-wesco-4499857634
+--- OTHER RELEVANT OPENINGS ---
+15. Data Analyst @ MHTECHIN 
+   Location: Remote | Source: Indeed India | Match: 98.0%
+   Direct URL: https://in.indeed.com/viewjob?jk=7a9ca1dc056e36ac
 
 -----------------------------------------------------------
 Review your tailored CV & 1-click answers at: http://127.0.0.1:8000

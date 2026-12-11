@@ -2,7 +2,7 @@
   "skill_gaps": [
     {
       "skill_name": "Azure",
-      "frequency": 28,
+      "frequency": 30,
       "category": "Cloud Infrastructure",
       "demand": "Very High in India & Middle East",
       "gcc_countries": [
@@ -23,7 +23,7 @@
     },
     {
       "skill_name": "Looker",
-      "frequency": 26,
+      "frequency": 30,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -43,7 +43,7 @@
     },
     {
       "skill_name": "Sap",
-      "frequency": 26,
+      "frequency": 28,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -63,7 +63,7 @@
     },
     {
       "skill_name": "Statistics",
-      "frequency": 25,
+      "frequency": 27,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -80,6 +80,27 @@
       ],
       "gemini_prompt": "Act as a senior data analytics coach. Teach me Statistics specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
       "youtube_query": "Statistics tutorial for data analyst full course"
+    },
+    {
+      "skill_name": "Aws",
+      "frequency": 12,
+      "category": "Cloud Infrastructure",
+      "demand": "High",
+      "gcc_countries": [
+        "Dubai (UAE)",
+        "Saudi Arabia"
+      ],
+      "is_gcc_priority": true,
+      "is_uae_dubai": true,
+      "is_completed": false,
+      "why_it_matters": "Amazon S3, Athena, and QuickSight are commonly used alongside SQL for enterprise reporting.",
+      "estimated_hours": "20 Hours",
+      "recommended_project": "Store CSV retail datasets in AWS S3 and query them directly using Amazon Athena SQL.",
+      "learning_resources": [
+        "AWS Cloud Practitioner Essentials (Free)"
+      ],
+      "gemini_prompt": "Act as a senior data analytics coach. Teach me Aws specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
+      "youtube_query": "AWS Athena and S3 for Data Analysis tutorial"
     },
     {
       "skill_name": "Gcp",
@@ -100,29 +121,8 @@
       "youtube_query": "Gcp tutorial for data analyst full course"
     },
     {
-      "skill_name": "Aws",
-      "frequency": 11,
-      "category": "Cloud Infrastructure",
-      "demand": "High",
-      "gcc_countries": [
-        "Dubai (UAE)",
-        "Saudi Arabia"
-      ],
-      "is_gcc_priority": true,
-      "is_uae_dubai": true,
-      "is_completed": false,
-      "why_it_matters": "Amazon S3, Athena, and QuickSight are commonly used alongside SQL for enterprise reporting.",
-      "estimated_hours": "20 Hours",
-      "recommended_project": "Store CSV retail datasets in AWS S3 and query them directly using Amazon Athena SQL.",
-      "learning_resources": [
-        "AWS Cloud Practitioner Essentials (Free)"
-      ],
-      "gemini_prompt": "Act as a senior data analytics coach. Teach me Aws specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
-      "youtube_query": "AWS Athena and S3 for Data Analysis tutorial"
-    },
-    {
       "skill_name": "Google Analytics",
-      "frequency": 8,
+      "frequency": 10,
       "category": "Digital & Product Analytics",
       "demand": "High for E-commerce & Startups",
       "gcc_countries": [
@@ -226,7 +226,7 @@
     },
     {
       "skill_name": "Bigquery",
-      "frequency": 3,
+      "frequency": 1,
       "category": "Cloud Analytics",
       "demand": "High",
       "gcc_countries": [

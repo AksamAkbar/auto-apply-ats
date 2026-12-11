@@ -981,7 +981,7 @@ def fetch_linkedin_guest_jobs(max_age_days: int = 7) -> List[Dict[str, Any]]:
         "senior", "sr.", "sr ", "lead", "principal", "manager", "director", "head of",
         "vp", "vice president", "avp", "chief", "architect", "staff", "l3", "l4", "l5",
         "key account", "enterprise account", "regional", "security", "soc ", "siem",
-        "cyber", "privacy", "actuarial", "payroll", "tax ", "audit", "clinical", "nurse",
+        "cyber", "secops", "privacy", "actuarial", "payroll", "tax ", "audit", "clinical", "nurse",
         "medical", "legal", "counsel", "accounts payable", "accounts receivable",
         "accounting analyst", "recruiter", "software engineer", "devops", "sre",
         "uae national", "emirati", "emiratisation", "emiritization", "saudi national"
@@ -993,6 +993,10 @@ def fetch_linkedin_guest_jobs(max_age_days: int = 7) -> List[Dict[str, Any]]:
 
     for keywords, location in LINKEDIN_SEARCH_QUERIES:
         is_dubai_query = "emirates" in location.lower() or "dubai" in location.lower()
+        if not is_dubai_query and len(india_candidates) >= 35:
+            continue
+        if is_dubai_query and len(dubai_candidates) >= 28:
+            continue
         target_bucket = dubai_candidates if is_dubai_query else india_candidates
         resp = None
         for attempt in range(3):
@@ -1068,8 +1072,9 @@ def fetch_linkedin_guest_jobs(max_age_days: int = 7) -> List[Dict[str, Any]]:
                 "days_ago": days_ago,
             })
 
-    # Balance India and Dubai/UAE detail checks so both regions stay well stocked
-    to_enrich = india_candidates[:60] + dubai_candidates[:55]
+    # Balance India and Dubai/UAE detail checks so both regions stay well stocked (~40% cap)
+    print(f"[LinkedIn] Search queued: india={len(india_candidates)}, dubai={len(dubai_candidates)}")
+    to_enrich = india_candidates[:30] + dubai_candidates[:25]
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as executor:
         details = list(executor.map(lambda c: _fetch_linkedin_job_detail(c["jid"]), to_enrich))
 
@@ -1093,6 +1098,7 @@ def fetch_linkedin_guest_jobs(max_age_days: int = 7) -> List[Dict[str, Any]]:
             "days_ago": item["days_ago"],
             "experience_req": exp_label,
         })
+    print(f"[LinkedIn] Enriched eligible 0-2 YOE: {len(results)} / {len(to_enrich)}")
     return results
 
 
@@ -1386,6 +1392,52 @@ def fetch_indeed_via_jsearch(max_age_days: int = 7) -> List[Dict[str, Any]]:
     return results
 
 
+def fetch_indeed_cached_jobs(max_age_days: int = 7) -> List[Dict[str, Any]]:
+    """
+    Loads browser-verified Indeed India & UAE openings cached cleanly in storage/indeed_verified_cache.json,
+    filtering dynamically by max_age_days so listings expire automatically after 7 days.
+    """
+    cache_path = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+        "storage",
+        "indeed_verified_cache.json",
+    )
+    if not os.path.exists(cache_path):
+        return []
+    now_utc = datetime.now(timezone.utc)
+    results: List[Dict[str, Any]] = []
+    try:
+        with open(cache_path, "r", encoding="utf-8") as fh:
+            payload = json.load(fh)
+        for item in payload.get("jobs", []):
+            posted_date = (item.get("posted_date") or "").strip()
+            days_ago, parsed_date = parse_iso_days_ago(f"{posted_date}T00:00:00+00:00", now_utc)
+            if days_ago > max_age_days:
+                continue
+            title = (item.get("title") or "").strip()
+            desc = (item.get("description") or "").strip()
+            ok, exp_label = extract_experience_requirement(
+                title, desc, explicit_exp=item.get("experience_req", "")
+            )
+            if not ok:
+                continue
+            results.append({
+                "title": title,
+                "company": (item.get("company") or "Indeed Employer").strip(),
+                "location": (item.get("location") or "India").strip(),
+                "description": desc,
+                "url": (item.get("url") or "").strip(),
+                "source": item.get("source") or "Indeed",
+                "posted_date": parsed_date,
+                "days_ago": days_ago,
+                "experience_req": exp_label,
+            })
+    except Exception as exc:
+        print(f"[Indeed/Cache] Error reading verified cache: {exc}")
+    print(f"[Indeed/Cache] Summary: loaded={len(results)} (<= {max_age_days}d)")
+    return results
+
+
 def fetch_all_live_jobs(max_age_days: int = 7) -> List[Dict[str, Any]]:
     """
     Fetches live job postings strictly from LinkedIn and Indeed across India and Dubai/UAE.
@@ -1393,11 +1445,12 @@ def fetch_all_live_jobs(max_age_days: int = 7) -> List[Dict[str, Any]]:
     tasks = []
     all_jobs: List[Dict[str, Any]] = []
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
         tasks.append(executor.submit(fetch_linkedin_guest_jobs, max_age_days))
         tasks.append(executor.submit(fetch_indeed_rss_jobs, max_age_days))
         tasks.append(executor.submit(fetch_indeed_via_serpapi, max_age_days))
         tasks.append(executor.submit(fetch_indeed_via_jsearch, max_age_days))
+        tasks.append(executor.submit(fetch_indeed_cached_jobs, max_age_days))
 
         for future in concurrent.futures.as_completed(tasks):
             try:
