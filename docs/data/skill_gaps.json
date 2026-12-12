@@ -2,7 +2,7 @@
   "skill_gaps": [
     {
       "skill_name": "Looker",
-      "frequency": 33,
+      "frequency": 35,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -22,7 +22,7 @@
     },
     {
       "skill_name": "Azure",
-      "frequency": 32,
+      "frequency": 33,
       "category": "Cloud Infrastructure",
       "demand": "Very High in India & Middle East",
       "gcc_countries": [
@@ -43,7 +43,7 @@
     },
     {
       "skill_name": "Statistics",
-      "frequency": 30,
+      "frequency": 32,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -63,7 +63,7 @@
     },
     {
       "skill_name": "Sap",
-      "frequency": 29,
+      "frequency": 30,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -103,26 +103,8 @@
       "youtube_query": "AWS Athena and S3 for Data Analysis tutorial"
     },
     {
-      "skill_name": "Gcp",
-      "frequency": 11,
-      "category": "Analytical & Business Tools",
-      "demand": "Moderate",
-      "gcc_countries": [],
-      "is_gcc_priority": false,
-      "is_uae_dubai": false,
-      "is_completed": false,
-      "why_it_matters": "Requested in current job market postings to complement core SQL/Excel stack.",
-      "estimated_hours": "10 Hours",
-      "recommended_project": "Implement a focused mini-case study demonstrating application in pricing or reporting.",
-      "learning_resources": [
-        "Online documentation & official quickstart guides"
-      ],
-      "gemini_prompt": "Act as a senior data analytics coach. Teach me Gcp specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
-      "youtube_query": "Gcp tutorial for data analyst full course"
-    },
-    {
       "skill_name": "Google Analytics",
-      "frequency": 11,
+      "frequency": 12,
       "category": "Digital & Product Analytics",
       "demand": "High for E-commerce & Startups",
       "gcc_countries": [
@@ -139,6 +121,24 @@
       ],
       "gemini_prompt": "Act as a senior data analytics coach. Teach me Google Analytics specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
       "youtube_query": "GA4 Google Analytics 4 tutorial for analysts"
+    },
+    {
+      "skill_name": "Gcp",
+      "frequency": 11,
+      "category": "Analytical & Business Tools",
+      "demand": "Moderate",
+      "gcc_countries": [],
+      "is_gcc_priority": false,
+      "is_uae_dubai": false,
+      "is_completed": false,
+      "why_it_matters": "Requested in current job market postings to complement core SQL/Excel stack.",
+      "estimated_hours": "10 Hours",
+      "recommended_project": "Implement a focused mini-case study demonstrating application in pricing or reporting.",
+      "learning_resources": [
+        "Online documentation & official quickstart guides"
+      ],
+      "gemini_prompt": "Act as a senior data analytics coach. Teach me Gcp specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
+      "youtube_query": "Gcp tutorial for data analyst full course"
     },
     {
       "skill_name": "Snowflake",
