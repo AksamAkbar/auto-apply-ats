@@ -2,7 +2,7 @@
   "skill_gaps": [
     {
       "skill_name": "Looker",
-      "frequency": 38,
+      "frequency": 40,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -22,7 +22,7 @@
     },
     {
       "skill_name": "Azure",
-      "frequency": 35,
+      "frequency": 36,
       "category": "Cloud Infrastructure",
       "demand": "Very High in India & Middle East",
       "gcc_countries": [
@@ -43,7 +43,7 @@
     },
     {
       "skill_name": "Statistics",
-      "frequency": 33,
+      "frequency": 36,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -63,7 +63,7 @@
     },
     {
       "skill_name": "Sap",
-      "frequency": 31,
+      "frequency": 32,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -83,7 +83,7 @@
     },
     {
       "skill_name": "Aws",
-      "frequency": 14,
+      "frequency": 15,
       "category": "Cloud Infrastructure",
       "demand": "High",
       "gcc_countries": [
@@ -226,7 +226,7 @@
     },
     {
       "skill_name": "Bigquery",
-      "frequency": 3,
+      "frequency": 4,
       "category": "Cloud Analytics",
       "demand": "High",
       "gcc_countries": [

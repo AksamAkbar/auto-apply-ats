@@ -215,7 +215,7 @@
       ],
       "missing_keywords": [],
       "notes": "",
-      "created_at": "2026-12-13T17:11:45.653783",
+      "created_at": "2026-12-13T18:18:45.367485",
       "is_hot": 0,
       "days_ago": 2,
       "location_priority": 1
@@ -443,7 +443,7 @@
         "Statistics"
       ],
       "notes": "Submitted via LinkedIn Easy Apply on 2026-12-13 (Your application was sent to Furlenco!)",
-      "created_at": "2026-12-13T17:11:45.723743",
+      "created_at": "2026-12-13T18:18:45.375860",
       "is_hot": 0,
       "days_ago": 2,
       "location_priority": 1
@@ -674,23 +674,23 @@
       "location_priority": 1
     },
     {
-      "id": "7a3466ade02a",
-      "title": "Investments Analyst, Data Management",
-      "company": "BlackRock",
-      "location": "Bengaluru, Karnataka",
-      "description": "Location: Bengaluru, Karnataka | Team: Data Management | Job Requisition #: R266612 | Date posted: Dec. 08, 2026. About Preqin (A BlackRock Company): Conduct deep secondary market research; build structured intelligence across company profiles, ownership relationships, investments and deals, valuations and corporate events. Resolve data inconsistencies, coverage gaps, conflicting records; maintain Data Quality, Data Validation and Final outputs. Qualifications: Post Graduate or BTech with excellent academic record. Minimum 18 months of relevant experience in Research, Financial/market data, Private markets, or Business intelligence. Tools & Technical Skills: Excel, Office 365, SharePoint; SQL / Python (preferred).",
-      "url": "https://in.indeed.com/viewjob?jk=64a6359038fdfa48",
-      "source": "Indeed India",
-      "posted_date": "2026-12-08",
+      "id": "fe757dabbb1b",
+      "title": "Pricing Systems & Data Analyst",
+      "company": "LSEG",
+      "location": "Bengaluru, Karnataka, India",
+      "description": "Role Profile: We are seeking a dynamic and commercially astute Analyst to work on a core element of commercial pricing execution for LSEG. This role will be pivotal in governing the execution of our annual price increase strategy through support of the systems and processes deployed as part of the annual price increase cycle. Role Summary: The role will report into the Director of Finance, Pricing Execution and Commercial Finance to support the end-to-end process for Price Increase execution and analysis Working with a range of Stakeholders from across Finance, Commercial Policy, Customer Operations, Engineering and Product to facilitate annual Price Increase and ensure this critical part of our business is executed effectively What you'll be doing: Process Documentation and formalisation: Spending time documenting the current estate of systems, SQL datasets, data flows and processes that support our price increase cycle. This will require working with a range of Stakeholders across Finance, Engineering and Commercial Policy to gather insight and ensure a full audit trail exists SQL development and data automation: Develop, maintain and optimise SQL queries, views, stored procedures and reusable data workflows to support annual price increase execution, analysis and reporting Data quality, controls and reconciliation: Design and run data validation checks, exception reporting and reconciliations to ensure pricing inputs, outputs and audit trails are complete, accurate and reliable System support and migration: Owner of the Annual Price Increase Portal, including responsibility for ongoing maintenance, support, SQL-backed data feeds and design of future state ways of working Execution of annual price increase: Engaging with Commercial Policy to support the annual processes associated with annual price increase execution Commercial modelling: Leveraging SQL, Excel/VBA and other analytical tools to model the outcome of pricing strategies, automate recurring analysis and create robust, reusable pricing datasets Future state design: Working with various teams to assess the future state price increase process as part of Billing Transformation What you'll bring: Strong SQL developer capability, including complex joins, aggregations, views, stored procedures, query optimisation, data validation and reconciliation Experience building repeatable, well-documented data solutions that transform raw operational and financial data into controlled pricing analysis outputs Knowledge of core systems and tools \u2013 SQL, VBA, MS Excel and MS Access; experience connecting SQL outputs into reporting or modelling tools would be beneficial Ability to translate complex financial and operational data into actionable insight, strategic recommendations and clearly controlled analytical outputs. A collaborative, inclusive, and forward-thinking colleague who thrives in a fast-paced, change-oriented environment. What you\u2019ll get in return: This is a great opportunity to express yourself in a role at the centre of a pivotal area of revenue generation for LSEG. Potential for significant exposure to a wide range of internal groups within LSEG and a real opportunity to learn about commercial drivers We recognize that to attract the best talent, we need to be flexible and we are open to discussing work arrangements with you. We take hybrid approach to workplace, this role is Office First. Career Stage: Senior Associate LSEG unlocks the power of markets to create opportunities across the global economy. Through our connected network of market infrastructure, data and analytics, we help customers access capital, manage risk and make confident decisions. Our insights bring clarity to complex markets, and our trusted services ensure resilience and stability. With deep expertise and global scale, we partner with customers to drive innovation and shape the future of finance. Few organisations operate at the scale, complexity and reach of LSEG. Here, you\u2019ll work alongside experts, be inspired to deliver your best work and help shape what\u2019s next for our business and the global economy. Guided by our values of Integrity, Partnership, Excellence and Change, we bring together diverse perspectives, encourage fresh thinking, and create an environment where learning never stops. Join more than 26,000 colleagues across 60 countries, supporting customers in over 170 countries. Alongside flexible ways of working, you'll have access to benefits that support your wellbeing a",
+      "url": "https://in.linkedin.com/jobs/view/pricing-systems-data-analyst-at-lseg-4499683869",
+      "source": "LinkedIn Jobs",
+      "posted_date": "2026-12-10",
       "experience_req": "Not Specified (Check Portal)",
       "baseline_score": 88.0,
       "tailored_score": 98.0,
       "status": "ready_for_review",
       "applied_at": null,
-      "tailored_pdf_path": "7a3466ade02a_Aksam_Akbar_Resume.pdf",
+      "tailored_pdf_path": "fe757dabbb1b_Aksam_Akbar_Resume.pdf",
       "tailored_resume_json": {
         "name": "AKSAM AKBAR",
-        "title": "DATA & BUSINESS ANALYST | SQL | ADVANCED EXCEL | POWER BI | PYTHON",
+        "title": "PRICING & REVENUE ANALYST | ADVANCED EXCEL | SQL | POWER BI",
         "contact": {
           "location": "Kochi, India",
           "phone": "+91 9539060872",
@@ -699,7 +699,7 @@
           "github": "https://github.com/aksamakbar",
           "portfolio": "https://aksamakbar.com"
         },
-        "summary": "Data & Business Analyst holding an MBA in Data Analytics with expertise in data extraction, predictive modeling, and interactive BI dashboards. Demonstrated success leveraging <mark class='tailored-highlight'>Business Analysis</mark>, <mark class='tailored-highlight'>Excel</mark>, <mark class='tailored-highlight'>Python</mark>, <mark class='tailored-highlight'>Sql</mark> across ETL data warehousing, KPI reporting, and variance analysis to drive measurable business decisions and organizational impact.",
+        "summary": "Results-oriented Pricing & Data Analyst with an MBA in Data Analytics and hands-on experience in revenue forecasting, price performance benchmarking, and margin optimization. Proven proficiency in <mark class='tailored-highlight'>Excel</mark>, <mark class='tailored-highlight'>Operations & Project Management</mark>, <mark class='tailored-highlight'>Pricing</mark>, <mark class='tailored-highlight'>Reporting</mark>, <mark class='tailored-highlight'>Sql</mark> for developing variance reports, sensitivity analyses, and executive KPI dashboards. Adept at cross-functional collaboration, data-driven forecasting, and driving high-margin commercial growth.",
         "work_experience": [
           {
             "id": "exp_allianze",
@@ -719,11 +719,11 @@
               "Variance Reports"
             ],
             "bullets": [
-              "Develop pricing analyses using <mark class=\"tailored-highlight\">SQL</mark> and Advanced <mark class=\"tailored-highlight\">Excel</mark> to evaluate market trends, historical demand, price performance, and margin opportunities.",
-              "Build Power BI dashboards and variance reports to monitor pricing KPIs, price realization, discount compliance, and product margins.",
-              "Conduct competitor benchmarking and cost-structure analysis to support pricing decisions and margin optimization.",
-              "Manage pricing workflows, custom deal requests, and approval tickets through Jira while coordinating with cross-functional teams.",
-              "Prepare revenue forecasts, scenario models, and sensitivity analyses to support data-driven pricing recommendations and business decisions."
+              "Develop <mark class=\"tailored-highlight\">pricing</mark> analyses using <mark class=\"tailored-highlight\">SQL</mark> and Advanced <mark class=\"tailored-highlight\">Excel</mark> to evaluate market trends, historical demand, price performance, and margin opportunities.",
+              "Build Power BI dashboards and variance reports to monitor <mark class=\"tailored-highlight\">pricing</mark> KPIs, price realization, discount compliance, and product margins.",
+              "Conduct competitor benchmarking and cost-structure analysis to support <mark class=\"tailored-highlight\">pricing</mark> decisions and margin optimization.",
+              "Manage <mark class=\"tailored-highlight\">pricing</mark> workflows, custom deal requests, and approval tickets through Jira while coordinating with cross-functional teams.",
+              "Prepare revenue forecasts, scenario models, and sensitivity analyses to support data-driven <mark class=\"tailored-highlight\">pricing</mark> recommendations and business decisions."
             ]
           },
           {
@@ -743,9 +743,9 @@
               "Cross-functional Collaboration"
             ],
             "bullets": [
+              "Built Power BI dashboards to track project KPIs, operational metrics, and financial milestones for management <mark class=\"tailored-highlight\">reporting</mark>.",
+              "Performed data validation, quality checks, and <mark class=\"tailored-highlight\">reporting</mark> analysis to maintain data accuracy and <mark class=\"tailored-highlight\">reporting</mark> integrity.",
               "Managed data-centric projects from planning through delivery, coordinating timelines, stakeholders, resources, and project requirements.",
-              "Built Power BI dashboards to track project KPIs, operational metrics, and financial milestones for management reporting.",
-              "Performed data validation, quality checks, and reporting analysis to maintain data accuracy and reporting integrity.",
               "Coordinated with cross-functional teams to resolve operational issues, monitor project progress, and support timely delivery.",
               "Conducted root cause analysis on operational bottlenecks and supported process improvements to enhance project turnaround."
             ]
@@ -850,10 +850,10 @@
           "technical_stack": [
             "SQL",
             "Advanced Excel (Pivot Tables, XLOOKUP, VBA, Power Query, Conditional Formatting)",
-            "Python (Pandas, NumPy)",
             "Data warehousing",
             "Power BI (Dashboard, DAX, Data Modeling)",
             "Tableau",
+            "Python (Pandas, NumPy)",
             "R Programming"
           ],
           "business_tools": [
@@ -877,20 +877,21 @@
             "Automated Reporting frameworks"
           ]
         },
-        "target_company": "BlackRock",
-        "target_role_badge": "TARGET ROLE MATCH: INVESTMENTS ANALYST, DATA MANAGEMENT (ATS 95%+)"
+        "target_company": "LSEG",
+        "target_role_badge": "TARGET ROLE MATCH: PRICING SYSTEMS & DATA ANALYST (ATS 95%+)"
       },
       "matched_keywords": [
-        "Business Analysis",
         "Excel",
-        "Python",
+        "Operations & Project Management",
+        "Pricing",
+        "Reporting",
         "Sql"
       ],
       "missing_keywords": [],
       "notes": "",
-      "created_at": "2026-12-13T17:11:45.830407",
+      "created_at": "2026-12-13T18:18:45.388647",
       "is_hot": 0,
-      "days_ago": 5,
+      "days_ago": 3,
       "location_priority": 1
     },
     {
@@ -1122,6 +1123,226 @@
       "location_priority": 1
     },
     {
+      "id": "7a3466ade02a",
+      "title": "Investments Analyst, Data Management",
+      "company": "BlackRock",
+      "location": "Bengaluru, Karnataka",
+      "description": "Location: Bengaluru, Karnataka | Team: Data Management | Job Requisition #: R266612 | Date posted: Dec. 08, 2026. About Preqin (A BlackRock Company): Conduct deep secondary market research; build structured intelligence across company profiles, ownership relationships, investments and deals, valuations and corporate events. Resolve data inconsistencies, coverage gaps, conflicting records; maintain Data Quality, Data Validation and Final outputs. Qualifications: Post Graduate or BTech with excellent academic record. Minimum 18 months of relevant experience in Research, Financial/market data, Private markets, or Business intelligence. Tools & Technical Skills: Excel, Office 365, SharePoint; SQL / Python (preferred).",
+      "url": "https://in.indeed.com/viewjob?jk=64a6359038fdfa48",
+      "source": "Indeed India",
+      "posted_date": "2026-12-08",
+      "experience_req": "Not Specified (Check Portal)",
+      "baseline_score": 88.0,
+      "tailored_score": 98.0,
+      "status": "ready_for_review",
+      "applied_at": null,
+      "tailored_pdf_path": "7a3466ade02a_Aksam_Akbar_Resume.pdf",
+      "tailored_resume_json": {
+        "name": "AKSAM AKBAR",
+        "title": "DATA & BUSINESS ANALYST | SQL | ADVANCED EXCEL | POWER BI | PYTHON",
+        "contact": {
+          "location": "Kochi, India",
+          "phone": "+91 9539060872",
+          "email": "aksamakbar@gmail.com",
+          "linkedin": "https://linkedin.com/in/aksamakbar",
+          "github": "https://github.com/aksamakbar",
+          "portfolio": "https://aksamakbar.com"
+        },
+        "summary": "Data & Business Analyst holding an MBA in Data Analytics with expertise in data extraction, predictive modeling, and interactive BI dashboards. Demonstrated success leveraging <mark class='tailored-highlight'>Business Analysis</mark>, <mark class='tailored-highlight'>Excel</mark>, <mark class='tailored-highlight'>Python</mark>, <mark class='tailored-highlight'>Sql</mark> across ETL data warehousing, KPI reporting, and variance analysis to drive measurable business decisions and organizational impact.",
+        "work_experience": [
+          {
+            "id": "exp_allianze",
+            "title": "Junior Pricing Analyst",
+            "company": "Allianze Infosoft",
+            "location": "Kochi, India",
+            "period": "Jun. 2025 \u2013 Present",
+            "keywords": [
+              "Pricing Strategy",
+              "SQL",
+              "Advanced Excel",
+              "Power BI",
+              "Margin Optimization",
+              "Jira",
+              "Revenue Forecasting",
+              "Sensitivity Analysis",
+              "Variance Reports"
+            ],
+            "bullets": [
+              "Develop pricing analyses using <mark class=\"tailored-highlight\">SQL</mark> and Advanced <mark class=\"tailored-highlight\">Excel</mark> to evaluate market trends, historical demand, price performance, and margin opportunities.",
+              "Build Power BI dashboards and variance reports to monitor pricing KPIs, price realization, discount compliance, and product margins.",
+              "Conduct competitor benchmarking and cost-structure analysis to support pricing decisions and margin optimization.",
+              "Manage pricing workflows, custom deal requests, and approval tickets through Jira while coordinating with cross-functional teams.",
+              "Prepare revenue forecasts, scenario models, and sensitivity analyses to support data-driven pricing recommendations and business decisions."
+            ]
+          },
+          {
+            "id": "exp_globalsurvey",
+            "title": "Project Management Associate",
+            "company": "Global Survey",
+            "location": "Mumbai, India",
+            "period": "Nov. 2024 \u2013 Jun. 2025",
+            "keywords": [
+              "Project Management",
+              "Operations",
+              "Power BI",
+              "Data Validation",
+              "KPI Tracking",
+              "Root Cause Analysis",
+              "Process Optimization",
+              "Cross-functional Collaboration"
+            ],
+            "bullets": [
+              "Managed data-centric projects from planning through delivery, coordinating timelines, stakeholders, resources, and project requirements.",
+              "Built Power BI dashboards to track project KPIs, operational metrics, and financial milestones for management reporting.",
+              "Performed data validation, quality checks, and reporting analysis to maintain data accuracy and reporting integrity.",
+              "Coordinated with cross-functional teams to resolve operational issues, monitor project progress, and support timely delivery.",
+              "Conducted root cause analysis on operational bottlenecks and supported process improvements to enhance project turnaround."
+            ]
+          }
+        ],
+        "projects": [
+          {
+            "id": "proj_warehouse",
+            "title": "SQL Data Warehouse - Portfolio Project",
+            "tech_stack": "SQL, Data Modeling, ETL Pipeline",
+            "link": "https://github.com/aksamakbar/sql-data-warehouse",
+            "keywords": [
+              "SQL Server",
+              "T-SQL",
+              "ETL",
+              "Medallion Architecture",
+              "Data Modeling",
+              "Star Schema",
+              "Data Cleansing",
+              "Data Warehousing",
+              "ERP",
+              "CRM"
+            ],
+            "bullets": [
+              "Architected and deployed a multi-layer modern data warehouse using Medallion Architecture (Bronze, Silver, Gold) within SQL Server to handle end-to-end data pipelines.",
+              "Developed T-SQL ETL processes using automated stored procedures to manage batch processing and ingest raw ERP and CRM data.",
+              "Engineered data cleansing, normalization, and enrichment workflows, designing business-ready Star Schema data models optimized for BI reporting."
+            ]
+          },
+          {
+            "id": "proj_marketing",
+            "title": "Marketing Analytics - Portfolio Project",
+            "tech_stack": "SQL, Python, Power BI",
+            "link": "https://github.com/aksamakbar/marketing-analytics",
+            "keywords": [
+              "Marketing Analytics",
+              "Power BI",
+              "Python",
+              "SQL Server",
+              "Sentiment Analysis",
+              "NLP",
+              "VADER",
+              "KPI Tracking",
+              "Conversion Rate",
+              "Average Order Value"
+            ],
+            "bullets": [
+              "Engineered end-to-end data pipelines by transforming messy e-commerce datasets using SQL Server into optimized relational reporting views.",
+              "Modeled complex text-based review sentiment using a Python VADER NLP model to convert unstructured customer feedback into measurable data metrics.",
+              "Built interactive Power BI dashboards tracking critical business KPIs, including Conversion Rate, Engagement, and Average Order Value."
+            ]
+          },
+          {
+            "id": "proj_sales_forecast",
+            "title": "Sales Forecasting & Predictive Analytics",
+            "tech_stack": "Python, Pandas, Seaborn",
+            "link": "https://github.com/aksamakbar/sales-forecasting",
+            "keywords": [
+              "Python",
+              "Pandas",
+              "Scikit-Learn",
+              "Machine Learning",
+              "Regression",
+              "Predictive Analytics",
+              "EDA",
+              "Matplotlib",
+              "Seaborn",
+              "Sales Forecasting"
+            ],
+            "bullets": [
+              "Cleaned and preprocessed a retail dataset of 8,500+ records by handling missing values, standardizing inconsistent categories, and deriving new metrics like store age.",
+              "Conducted Exploratory Data Analysis (EDA) using Matplotlib and Seaborn, identifying sales distributions, pricing patterns (MRP), and key drivers across store types.",
+              "Built predictive regression models using Scikit-Learn to estimate product sales and uncover trends across outlet locations and item categories."
+            ]
+          }
+        ],
+        "education": [
+          {
+            "degree": "Master of Business Administration (Data Analytics)",
+            "institution": "Pondicherry University",
+            "location": "Puducherry",
+            "period": "2022 \u2013 2024"
+          },
+          {
+            "degree": "Bachelor of Commerce",
+            "institution": "Pondicherry University",
+            "location": "Mahe, Puducherry",
+            "period": "2019 \u2013 2022"
+          }
+        ],
+        "skills": {
+          "core_analytics": [
+            "MIS Reporting",
+            "Data Cleaning",
+            "Data Transformation",
+            "Data Visualization",
+            "Trend Analysis",
+            "Pricing Analysis",
+            "Risk Assessment",
+            "Data Validation and Preprocessing"
+          ],
+          "technical_stack": [
+            "SQL",
+            "Advanced Excel (Pivot Tables, XLOOKUP, VBA, Power Query, Conditional Formatting)",
+            "Python (Pandas, NumPy)",
+            "Data warehousing",
+            "Power BI (Dashboard, DAX, Data Modeling)",
+            "Tableau",
+            "R Programming"
+          ],
+          "business_tools": [
+            "Jira",
+            "Salesforce",
+            "Microsoft Office (PowerPoint, Word, Outlook)",
+            "Gmail",
+            "Agile Methodologies",
+            "Process Optimization",
+            "ERP & CRM Management",
+            "Cross-functional Collaboration",
+            "Vendor Management",
+            "SLA Tracking",
+            "Risk Mitigation"
+          ],
+          "ai_automation": [
+            "Generative AI Productivity Tools",
+            "Workflow Automation",
+            "AI-Assisted Data Analysis",
+            "Process Automation",
+            "Automated Reporting frameworks"
+          ]
+        },
+        "target_company": "BlackRock",
+        "target_role_badge": "TARGET ROLE MATCH: INVESTMENTS ANALYST, DATA MANAGEMENT (ATS 95%+)"
+      },
+      "matched_keywords": [
+        "Business Analysis",
+        "Excel",
+        "Python",
+        "Sql"
+      ],
+      "missing_keywords": [],
+      "notes": "",
+      "created_at": "2026-12-13T18:18:45.391268",
+      "is_hot": 0,
+      "days_ago": 5,
+      "location_priority": 1
+    },
+    {
       "id": "ecae3f83c685",
       "title": "Business Analyst in Chennai, Delhi, Kolkata, Mumbai, Bangalore",
       "company": "HONHR",
@@ -1334,7 +1555,7 @@
       ],
       "missing_keywords": [],
       "notes": "",
-      "created_at": "2026-12-13T17:11:45.926252",
+      "created_at": "2026-12-13T18:18:45.395036",
       "is_hot": 0,
       "days_ago": 6,
       "location_priority": 1
@@ -1554,7 +1775,7 @@
       ],
       "missing_keywords": [],
       "notes": "",
-      "created_at": "2026-12-13T17:11:45.940588",
+      "created_at": "2026-12-13T18:18:45.398002",
       "is_hot": 0,
       "days_ago": 9,
       "location_priority": 1
@@ -1772,7 +1993,7 @@
       ],
       "missing_keywords": [],
       "notes": "",
-      "created_at": "2026-12-13T17:11:45.980115",
+      "created_at": "2026-12-13T18:18:45.399813",
       "is_hot": 0,
       "days_ago": 9,
       "location_priority": 1
@@ -1991,7 +2212,7 @@
       ],
       "missing_keywords": [],
       "notes": "",
-      "created_at": "2026-12-13T17:11:46.003499",
+      "created_at": "2026-12-13T18:18:45.403546",
       "is_hot": 0,
       "days_ago": 9,
       "location_priority": 1
@@ -2209,7 +2430,7 @@
       ],
       "missing_keywords": [],
       "notes": "",
-      "created_at": "2026-12-13T17:11:46.014401",
+      "created_at": "2026-12-13T18:18:45.405043",
       "is_hot": 0,
       "days_ago": 9,
       "location_priority": 1
@@ -2434,6 +2655,444 @@
       "location_priority": 1
     },
     {
+      "id": "11e9dc9ae5bc",
+      "title": "Data Operations Analyst",
+      "company": "JPMorganChase",
+      "location": "Mumbai, Maharashtra, India",
+      "description": "Job Description Harness the power of data to unlock your career and deliver fresh insights to transform solutions. Sharpen your analytical skills, contribute to innovative projects, and become a subject matter expert in data analysis. As a Data Operations Analyst , you conduct baseline analysis to uncover patterns leading to new questions and solutions through data collection, integrity, utilization, requirements, and analysis. You utilize your technical skills to support the design and development of metrics reporting and dashboards to enable Operations Management to execute on their strategic objectives with compliance and conformance to all controls, policies, and procedures at the forefront. Job Responsibilities Researches, gathers, and prepares information for analysis and reporting Analyzes data to identify problems and supports developed solutions Works on one or many Intelligent Automation tools Collaborates on the organization and visualization of data in a way that empowers business decisions Contributes to or supports projects, initiatives, and shares best practices and learnings Required Qualifications, Capabilities, And Skills Minimum 1 years of experience delivering data-driven problem solving or equivalent experience Proven ability to gather and analyze complex data and to develop accurate conclusions Knowledge of at least one data technology tool and concept of relational database systems Intermediate Microsoft Office suite experience Preferred Qualifications, Capabilities, And Skills Bachelor's degree About Us JPMorganChase, one of the oldest financial institutions, offers innovative financial solutions to millions of consumers, small businesses and many of the world's most prominent corporate, institutional and government clients under the J.P. Morgan and Chase brands. Our history spans over 200 years and today we are a leader in investment banking, consumer and small business banking, commercial banking, financial transaction processing and asset management. We recognize that our people are our strength and the diverse talents they bring to our global workforce are directly linked to our success. We are an equal opportunity employer and place a high value on diversity and inclusion at our company. We do not discriminate on the basis of any protected attribute, including race, religion, color, national origin, gender, sexual orientation, gender identity, gender expression, age, marital or veteran status, pregnancy or disability, or any other basis protected under applicable law. We also make reasonable accommodations for applicants' and employees' religious practices and beliefs, as well as mental health or physical disability needs. Visit our FAQs for more information about requesting an accommodation. About The Team J.P. Morgan's Commercial & Investment Bank is a global leader across banking, markets, securities services and payments. Corporations, governments and institutions throughout the world entrust us with their business in more than 100 countries. The Commercial & Investment Bank provides strategic advice, raises capital, manages risk and extends liquidity in markets around the world.",
+      "url": "https://in.linkedin.com/jobs/view/data-operations-analyst-at-jpmorganchase-4501389549",
+      "source": "LinkedIn Jobs",
+      "posted_date": "2026-12-11",
+      "experience_req": "1 Year",
+      "baseline_score": 88.0,
+      "tailored_score": 98.0,
+      "status": "ready_for_review",
+      "applied_at": null,
+      "tailored_pdf_path": "11e9dc9ae5bc_Aksam_Akbar_Resume.pdf",
+      "tailored_resume_json": {
+        "name": "AKSAM AKBAR",
+        "title": "OPERATIONS & REPORTING ANALYST | MIS REPORTING | EXCEL | POWER BI",
+        "contact": {
+          "location": "Kochi, India",
+          "phone": "+91 9539060872",
+          "email": "aksamakbar@gmail.com",
+          "linkedin": "https://linkedin.com/in/aksamakbar",
+          "github": "https://github.com/aksamakbar",
+          "portfolio": "https://aksamakbar.com"
+        },
+        "summary": "Operations & Reporting Analyst equipped with a strong background in MIS reporting, operational metrics tracking, and business intelligence to drive analytical excellence. Proficient in <mark class='tailored-highlight'>Data Analysis</mark>, <mark class='tailored-highlight'>Operations & Project Management</mark>, <mark class='tailored-highlight'>Reporting</mark> to streamline reporting turnaround, automate recurring data workflows, and execute root cause analysis on operational bottlenecks.",
+        "work_experience": [
+          {
+            "id": "exp_allianze",
+            "title": "Junior Pricing Analyst",
+            "company": "Allianze Infosoft",
+            "location": "Kochi, India",
+            "period": "Jun. 2025 \u2013 Present",
+            "keywords": [
+              "Pricing Strategy",
+              "SQL",
+              "Advanced Excel",
+              "Power BI",
+              "Margin Optimization",
+              "Jira",
+              "Revenue Forecasting",
+              "Sensitivity Analysis",
+              "Variance Reports"
+            ],
+            "bullets": [
+              "Build Power BI dashboards and variance reports to monitor pricing KPIs, price realization, discount compliance, and product margins.",
+              "Develop pricing analyses using SQL and Advanced Excel to evaluate market trends, historical demand, price performance, and margin opportunities.",
+              "Conduct competitor benchmarking and cost-structure analysis to support pricing decisions and margin optimization.",
+              "Manage pricing workflows, custom deal requests, and approval tickets through Jira while coordinating with cross-functional teams.",
+              "Prepare revenue forecasts, scenario models, and sensitivity analyses to support data-driven pricing recommendations and business decisions."
+            ]
+          },
+          {
+            "id": "exp_globalsurvey",
+            "title": "Project Management Associate",
+            "company": "Global Survey",
+            "location": "Mumbai, India",
+            "period": "Nov. 2024 \u2013 Jun. 2025",
+            "keywords": [
+              "Project Management",
+              "Operations",
+              "Power BI",
+              "Data Validation",
+              "KPI Tracking",
+              "Root Cause Analysis",
+              "Process Optimization",
+              "Cross-functional Collaboration"
+            ],
+            "bullets": [
+              "Built Power BI dashboards to track project KPIs, operational metrics, and financial milestones for management <mark class=\"tailored-highlight\">reporting</mark>.",
+              "Coordinated with cross-functional teams to resolve operational issues, monitor project progress, and support timely delivery.",
+              "Conducted root cause analysis on operational bottlenecks and supported process improvements to enhance project turnaround.",
+              "Performed data validation, quality checks, and <mark class=\"tailored-highlight\">reporting</mark> analysis to maintain data accuracy and <mark class=\"tailored-highlight\">reporting</mark> integrity.",
+              "Managed data-centric projects from planning through delivery, coordinating timelines, stakeholders, resources, and project requirements."
+            ]
+          }
+        ],
+        "projects": [
+          {
+            "id": "proj_warehouse",
+            "title": "SQL Data Warehouse - Portfolio Project",
+            "tech_stack": "SQL, Data Modeling, ETL Pipeline",
+            "link": "https://github.com/aksamakbar/sql-data-warehouse",
+            "keywords": [
+              "SQL Server",
+              "T-SQL",
+              "ETL",
+              "Medallion Architecture",
+              "Data Modeling",
+              "Star Schema",
+              "Data Cleansing",
+              "Data Warehousing",
+              "ERP",
+              "CRM"
+            ],
+            "bullets": [
+              "Architected and deployed a multi-layer modern data warehouse using Medallion Architecture (Bronze, Silver, Gold) within SQL Server to handle end-to-end data pipelines.",
+              "Developed T-SQL ETL processes using automated stored procedures to manage batch processing and ingest raw ERP and CRM data.",
+              "Engineered data cleansing, normalization, and enrichment workflows, designing business-ready Star Schema data models optimized for BI reporting."
+            ]
+          },
+          {
+            "id": "proj_marketing",
+            "title": "Marketing Analytics - Portfolio Project",
+            "tech_stack": "SQL, Python, Power BI",
+            "link": "https://github.com/aksamakbar/marketing-analytics",
+            "keywords": [
+              "Marketing Analytics",
+              "Power BI",
+              "Python",
+              "SQL Server",
+              "Sentiment Analysis",
+              "NLP",
+              "VADER",
+              "KPI Tracking",
+              "Conversion Rate",
+              "Average Order Value"
+            ],
+            "bullets": [
+              "Engineered end-to-end data pipelines by transforming messy e-commerce datasets using SQL Server into optimized relational reporting views.",
+              "Modeled complex text-based review sentiment using a Python VADER NLP model to convert unstructured customer feedback into measurable data metrics.",
+              "Built interactive Power BI dashboards tracking critical business KPIs, including Conversion Rate, Engagement, and Average Order Value."
+            ]
+          },
+          {
+            "id": "proj_sales_forecast",
+            "title": "Sales Forecasting & Predictive Analytics",
+            "tech_stack": "Python, Pandas, Seaborn",
+            "link": "https://github.com/aksamakbar/sales-forecasting",
+            "keywords": [
+              "Python",
+              "Pandas",
+              "Scikit-Learn",
+              "Machine Learning",
+              "Regression",
+              "Predictive Analytics",
+              "EDA",
+              "Matplotlib",
+              "Seaborn",
+              "Sales Forecasting"
+            ],
+            "bullets": [
+              "Cleaned and preprocessed a retail dataset of 8,500+ records by handling missing values, standardizing inconsistent categories, and deriving new metrics like store age.",
+              "Conducted Exploratory Data Analysis (EDA) using Matplotlib and Seaborn, identifying sales distributions, pricing patterns (MRP), and key drivers across store types.",
+              "Built predictive regression models using Scikit-Learn to estimate product sales and uncover trends across outlet locations and item categories."
+            ]
+          }
+        ],
+        "education": [
+          {
+            "degree": "Master of Business Administration (Data Analytics)",
+            "institution": "Pondicherry University",
+            "location": "Puducherry",
+            "period": "2022 \u2013 2024"
+          },
+          {
+            "degree": "Bachelor of Commerce",
+            "institution": "Pondicherry University",
+            "location": "Mahe, Puducherry",
+            "period": "2019 \u2013 2022"
+          }
+        ],
+        "skills": {
+          "core_analytics": [
+            "MIS Reporting",
+            "Data Cleaning",
+            "Data Transformation",
+            "Data Visualization",
+            "Trend Analysis",
+            "Pricing Analysis",
+            "Risk Assessment",
+            "Data Validation and Preprocessing"
+          ],
+          "technical_stack": [
+            "SQL",
+            "Data warehousing",
+            "Advanced Excel (Pivot Tables, XLOOKUP, VBA, Power Query, Conditional Formatting)",
+            "Power BI (Dashboard, DAX, Data Modeling)",
+            "Tableau",
+            "Python (Pandas, NumPy)",
+            "R Programming"
+          ],
+          "business_tools": [
+            "Jira",
+            "Salesforce",
+            "Microsoft Office (PowerPoint, Word, Outlook)",
+            "Gmail",
+            "Agile Methodologies",
+            "Process Optimization",
+            "ERP & CRM Management",
+            "Cross-functional Collaboration",
+            "Vendor Management",
+            "SLA Tracking",
+            "Risk Mitigation"
+          ],
+          "ai_automation": [
+            "Generative AI Productivity Tools",
+            "Workflow Automation",
+            "AI-Assisted Data Analysis",
+            "Process Automation",
+            "Automated Reporting frameworks"
+          ]
+        },
+        "target_company": "JPMorganChase",
+        "target_role_badge": "TARGET ROLE MATCH: DATA OPERATIONS ANALYST (ATS 95%+)"
+      },
+      "matched_keywords": [
+        "Data Analysis",
+        "Operations & Project Management",
+        "Reporting"
+      ],
+      "missing_keywords": [],
+      "notes": "",
+      "created_at": "2026-12-13T18:18:45.420906",
+      "is_hot": 0,
+      "days_ago": 2,
+      "location_priority": 3
+    },
+    {
+      "id": "1d4f3d92864e",
+      "title": "Business Analyst, Digital Trust Enterprise",
+      "company": "Novartis India",
+      "location": "Greater Hyderabad Area",
+      "description": "Summary The Business Analyst, Digital Trust Enterprise Consent Capabilities owns requirements clarity, documentation, and solution definition in support of the enterprise-wide consent and permissions build \u2014 the strategic Enterprise Consent Capabilities work that establishes how patient and HCP choices, permissions, and preferences are captured, standardized, and made usable across Novartis systems. This is a highly cross-functional role operating at the enterprise level, requiring the ability to navigate multiple business functions, technical teams, data sources, and governance stakeholders simultaneously. Acting as a business liaison, this role translates complex, enterprise-wide needs into clear, actionable requirements and partners day-to-day with the Product Owner to keep the backlog healthy and sprint-ready. About The Role Scope of Enterprise Consent Capabilities This role supports requirements and solution definition for the current enterprise build, including: Establishing a consistent, enterprise-wide way to capture and represent patient and HCP choices, permissions, and preferences so that different systems across the organization can reliably understand and act on them. Defining the standards and rules that govern how this permission and preference information is structured, described, and kept consistent across many different sources and functions. Mapping where authoritative permission and preference information originates across a complex landscape of enterprise systems, and how it should flow to the many teams and tools that rely on it. Improving visibility and traceability of permission and preference information, so its origin, purpose, and current state are clear and auditable across the enterprise. Supporting the governance model that determines who can access this information, for what purpose, and under what rules \u2014 coordinating across legal, privacy, technical, and business stakeholders. Contributing to the foundational build that will serve as the single, trusted home for enterprise consent and preference information. Key Responsibilitie s Work with a broad and diverse set of Novartis business and DDIT stakeholders across multiple functions \u2014 including marketing, legal, privacy, data, and technology \u2014 to understand existing use cases, sources, and requirements, and gather additional requirements as needed. Support the Product Owner with the creation of epics, user stories, and acceptance criteria, translating complex, enterprise-wide needs into clear requirements. Ensure required product artifacts, requirements, and functional documents are created in a timely, comprehensive manner. Manage solution scope and requirements, bringing a large, cross-functional stakeholder community to a common understanding of the requirements, and reconciling differing perspectives and priorities. Analyze the impact of requirements across many interconnected systems and sources, and identify gaps, contradictions, dependencies, and inconsistencies at an enterprise scale. Leverage Jira to create, maintain, extend, tag, and refine epics and user stories. Participate in refinement and planning sessions with the product team and assist with requirement prioritization. Support acceptance validation, clarifications, and readiness for sprint work. Facilitate alignment across technical, business, legal, privacy, and governance stakeholders, particularly where enterprise standards and cross-functional dependencies are involved. Maintain a clear operational boundary between the Enterprise Consent Capabilities build and the Digital Trust Marketing Portfolio, ensuring focus and clarity of scope. Qualifications Required 5 \u2013 8 + years of business analysis experience. Demonstrated fluency in Agile/Scrum methodologies and ceremonies. Hands-on proficiency with Jira. Strong requirements-gathering, documentation, and stakeholder-facilitation skills, with proven experience on complex, cross-functional, enterprise-scale initiatives involving many interconnected systems and stakeholder groups. Strongly Preferred Domain knowledge in consent, privacy, digital trust, or Marketing Technology. Hands-on knowledge of the OneTrust platform. Experience with enterprise data governance, enterprise platform builds, or cross-system integration work. Experience in regulated industries (pharma/healthcare a plus). Why Novartis: Helping people with disease and their families takes more than innovative science. It takes a community of smart, passionate p",
+      "url": "https://in.linkedin.com/jobs/view/business-analyst-digital-trust-enterprise-at-novartis-india-4498324570",
+      "source": "LinkedIn Jobs",
+      "posted_date": "2026-12-09",
+      "experience_req": "Not Specified (Check Portal)",
+      "baseline_score": 88.0,
+      "tailored_score": 98.0,
+      "status": "ready_for_review",
+      "applied_at": null,
+      "tailored_pdf_path": "1d4f3d92864e_Aksam_Akbar_Resume.pdf",
+      "tailored_resume_json": {
+        "name": "AKSAM AKBAR",
+        "title": "BUSINESS & DATA ANALYST | PROCESS OPTIMIZATION | SQL | POWER BI",
+        "contact": {
+          "location": "Kochi, India",
+          "phone": "+91 9539060872",
+          "email": "aksamakbar@gmail.com",
+          "linkedin": "https://linkedin.com/in/aksamakbar",
+          "github": "https://github.com/aksamakbar",
+          "portfolio": "https://aksamakbar.com"
+        },
+        "summary": "Business Analyst with an MBA in Data Analytics, specializing in translating complex business requirements into actionable data models and automated reports. Strong technical command over <mark class='tailored-highlight'>Business Analysis</mark>, <mark class='tailored-highlight'>Jira</mark>, <mark class='tailored-highlight'>Operations & Project Management</mark> for end-to-end data validation, process optimization, and KPI tracking. Experienced in cross-functional coordination, Jira workflows, and delivering data-backed strategic recommendations.",
+        "work_experience": [
+          {
+            "id": "exp_allianze",
+            "title": "Junior Pricing Analyst",
+            "company": "Allianze Infosoft",
+            "location": "Kochi, India",
+            "period": "Jun. 2025 \u2013 Present",
+            "keywords": [
+              "Pricing Strategy",
+              "SQL",
+              "Advanced Excel",
+              "Power BI",
+              "Margin Optimization",
+              "Jira",
+              "Revenue Forecasting",
+              "Sensitivity Analysis",
+              "Variance Reports"
+            ],
+            "bullets": [
+              "Manage pricing workflows, custom deal requests, and approval tickets through <mark class=\"tailored-highlight\">Jira</mark> while coordinating with cross-functional teams.",
+              "Develop pricing analyses using SQL and Advanced Excel to evaluate market trends, historical demand, price performance, and margin opportunities.",
+              "Build Power BI dashboards and variance reports to monitor pricing KPIs, price realization, discount compliance, and product margins.",
+              "Conduct competitor benchmarking and cost-structure analysis to support pricing decisions and margin optimization.",
+              "Prepare revenue forecasts, scenario models, and sensitivity analyses to support data-driven pricing recommendations and business decisions."
+            ]
+          },
+          {
+            "id": "exp_globalsurvey",
+            "title": "Project Management Associate",
+            "company": "Global Survey",
+            "location": "Mumbai, India",
+            "period": "Nov. 2024 \u2013 Jun. 2025",
+            "keywords": [
+              "Project Management",
+              "Operations",
+              "Power BI",
+              "Data Validation",
+              "KPI Tracking",
+              "Root Cause Analysis",
+              "Process Optimization",
+              "Cross-functional Collaboration"
+            ],
+            "bullets": [
+              "Managed data-centric projects from planning through delivery, coordinating timelines, stakeholders, resources, and project requirements.",
+              "Coordinated with cross-functional teams to resolve operational issues, monitor project progress, and support timely delivery.",
+              "Built Power BI dashboards to track project KPIs, operational metrics, and financial milestones for management reporting.",
+              "Performed data validation, quality checks, and reporting analysis to maintain data accuracy and reporting integrity.",
+              "Conducted root cause analysis on operational bottlenecks and supported process improvements to enhance project turnaround."
+            ]
+          }
+        ],
+        "projects": [
+          {
+            "id": "proj_warehouse",
+            "title": "SQL Data Warehouse - Portfolio Project",
+            "tech_stack": "SQL, Data Modeling, ETL Pipeline",
+            "link": "https://github.com/aksamakbar/sql-data-warehouse",
+            "keywords": [
+              "SQL Server",
+              "T-SQL",
+              "ETL",
+              "Medallion Architecture",
+              "Data Modeling",
+              "Star Schema",
+              "Data Cleansing",
+              "Data Warehousing",
+              "ERP",
+              "CRM"
+            ],
+            "bullets": [
+              "Architected and deployed a multi-layer modern data warehouse using Medallion Architecture (Bronze, Silver, Gold) within SQL Server to handle end-to-end data pipelines.",
+              "Developed T-SQL ETL processes using automated stored procedures to manage batch processing and ingest raw ERP and CRM data.",
+              "Engineered data cleansing, normalization, and enrichment workflows, designing business-ready Star Schema data models optimized for BI reporting."
+            ]
+          },
+          {
+            "id": "proj_marketing",
+            "title": "Marketing Analytics - Portfolio Project",
+            "tech_stack": "SQL, Python, Power BI",
+            "link": "https://github.com/aksamakbar/marketing-analytics",
+            "keywords": [
+              "Marketing Analytics",
+              "Power BI",
+              "Python",
+              "SQL Server",
+              "Sentiment Analysis",
+              "NLP",
+              "VADER",
+              "KPI Tracking",
+              "Conversion Rate",
+              "Average Order Value"
+            ],
+            "bullets": [
+              "Engineered end-to-end data pipelines by transforming messy e-commerce datasets using SQL Server into optimized relational reporting views.",
+              "Modeled complex text-based review sentiment using a Python VADER NLP model to convert unstructured customer feedback into measurable data metrics.",
+              "Built interactive Power BI dashboards tracking critical business KPIs, including Conversion Rate, Engagement, and Average Order Value."
+            ]
+          },
+          {
+            "id": "proj_sales_forecast",
+            "title": "Sales Forecasting & Predictive Analytics",
+            "tech_stack": "Python, Pandas, Seaborn",
+            "link": "https://github.com/aksamakbar/sales-forecasting",
+            "keywords": [
+              "Python",
+              "Pandas",
+              "Scikit-Learn",
+              "Machine Learning",
+              "Regression",
+              "Predictive Analytics",
+              "EDA",
+              "Matplotlib",
+              "Seaborn",
+              "Sales Forecasting"
+            ],
+            "bullets": [
+              "Cleaned and preprocessed a retail dataset of 8,500+ records by handling missing values, standardizing inconsistent categories, and deriving new metrics like store age.",
+              "Conducted Exploratory Data Analysis (EDA) using Matplotlib and Seaborn, identifying sales distributions, pricing patterns (MRP), and key drivers across store types.",
+              "Built predictive regression models using Scikit-Learn to estimate product sales and uncover trends across outlet locations and item categories."
+            ]
+          }
+        ],
+        "education": [
+          {
+            "degree": "Master of Business Administration (Data Analytics)",
+            "institution": "Pondicherry University",
+            "location": "Puducherry",
+            "period": "2022 \u2013 2024"
+          },
+          {
+            "degree": "Bachelor of Commerce",
+            "institution": "Pondicherry University",
+            "location": "Mahe, Puducherry",
+            "period": "2019 \u2013 2022"
+          }
+        ],
+        "skills": {
+          "core_analytics": [
+            "MIS Reporting",
+            "Data Cleaning",
+            "Data Transformation",
+            "Data Visualization",
+            "Trend Analysis",
+            "Pricing Analysis",
+            "Risk Assessment",
+            "Data Validation and Preprocessing"
+          ],
+          "technical_stack": [
+            "SQL",
+            "Data warehousing",
+            "Advanced Excel (Pivot Tables, XLOOKUP, VBA, Power Query, Conditional Formatting)",
+            "Power BI (Dashboard, DAX, Data Modeling)",
+            "Tableau",
+            "Python (Pandas, NumPy)",
+            "R Programming"
+          ],
+          "business_tools": [
+            "Jira",
+            "Salesforce",
+            "Microsoft Office (PowerPoint, Word, Outlook)",
+            "Gmail",
+            "Agile Methodologies",
+            "Process Optimization",
+            "ERP & CRM Management",
+            "Cross-functional Collaboration",
+            "Vendor Management",
+            "SLA Tracking",
+            "Risk Mitigation"
+          ],
+          "ai_automation": [
+            "Generative AI Productivity Tools",
+            "Workflow Automation",
+            "AI-Assisted Data Analysis",
+            "Process Automation",
+            "Automated Reporting frameworks"
+          ]
+        },
+        "target_company": "Novartis India",
+        "target_role_badge": "TARGET ROLE MATCH: BUSINESS ANALYST, DIGITAL TRUST ENTERPRISE (ATS 95%+)"
+      },
+      "matched_keywords": [
+        "Business Analysis",
+        "Jira",
+        "Operations & Project Management"
+      ],
+      "missing_keywords": [],
+      "notes": "",
+      "created_at": "2026-12-13T18:18:45.434432",
+      "is_hot": 0,
+      "days_ago": 4,
+      "location_priority": 3
+    },
+    {
       "id": "593b7b6e048a",
       "title": "BI Analyst in Chennai, Delhi, Kolkata, Mumbai, Bangalore",
       "company": "HONHR",
@@ -2648,7 +3307,7 @@
       ],
       "missing_keywords": [],
       "notes": "",
-      "created_at": "2026-12-13T17:11:46.070797",
+      "created_at": "2026-12-13T18:18:45.438270",
       "is_hot": 0,
       "days_ago": 6,
       "location_priority": 3
@@ -2869,7 +3528,7 @@
         "Statistics"
       ],
       "notes": "",
-      "created_at": "2026-12-12T18:49:40.738759",
+      "created_at": "2026-12-13T18:18:45.445456",
       "is_hot": 0,
       "days_ago": 2,
       "location_priority": 4
@@ -3092,7 +3751,7 @@
         "Sap"
       ],
       "notes": "",
-      "created_at": "2026-12-13T17:11:46.130414",
+      "created_at": "2026-12-13T18:18:45.458596",
       "is_hot": 0,
       "days_ago": 2,
       "location_priority": 4
@@ -3528,7 +4187,7 @@
       ],
       "missing_keywords": [],
       "notes": "",
-      "created_at": "2026-12-13T17:11:46.185110",
+      "created_at": "2026-12-13T18:18:45.460253",
       "is_hot": 0,
       "days_ago": 4,
       "location_priority": 4
@@ -3757,6 +4416,227 @@
       "location_priority": 4
     },
     {
+      "id": "13f8bce9e7c8",
+      "title": "Data Analyst Market Planning",
+      "company": "Nord Anglia Education",
+      "location": "United Arab Emirates",
+      "description": "Job Posting Date: 9 Dec 2026 Location: AE Job ID: 9387 School: Group Central Support ME Office Company: Nord Anglia Education Location: Dubai Regional Office, UAE Nord Anglia Education is looking to recruit a Data Analyst \u2013 Market Planning to join the Group Corporate Development team. Working closely with the Group Head of Market Planning, you will build, maintain and continuously enhance the core data infrastructure that supports Nord Anglia\u2019s market planning and investment decision making. This is a hands-on, technically demanding role for someone who enjoys working directly with data, building analytical tools and translating complex information into clear strategic insight. The Role We seek an individual to join as a Data Analyst \u2013 Market Planning where your focus will be: Building and maintaining a structured, multi-year master market database by consolidating large, multi-source data sets \u2014 including school KPIs, demographics, macroeconomic, real estate and regulatory indicators Developing and maintaining dynamic Power BI dashboards that allow senior leaders to visualise markets, identify trends, forecast growth trajectories and assess long-term demand Owning and managing the investment pipelines across M&A and Real Estate Development, tracking all opportunities accurately from early engagement through to execution Ensuring data accuracy and currency through structured refresh cycles, API integrations and automated ingestion processes using SQL / Python Providing ad hoc analysis and insight materials to support market screening, prioritisation and investment cases Identifying early market change signals and communicating these to the Group Head of Market Planning and senior stakeholders Building scalable, repeatable reporting solutions and templates that can be used consistently across regions and markets Reviewing and improving existing workflows to reduce manual effort, improve efficiency and enhance analytical quality The Successful Candidate Will Possess Strong proficiency in SQL and Python for data extraction, transformation, cleaning and automation Experience building and maintaining dashboards in Power BI or a comparable visualisation tool Proven ability to work with large, complex, multi-source data sets and produce accurate, structured outputs Experience with API integrations and automated data ingestion processes Strong analytical and commercial thinking, with the ability to translate data into clear strategic insight Excellent attention to detail and a commitment to data quality and accuracy Strong communication skills with the ability to present complex analysis clearly to senior, non-technical stakeholders Ability to manage multiple workstreams independently in a fast-paced environment Experience in pipeline tracking, investment management reporting or a corporate development / strategy function is desirable About Us Please see full job description here. Nord Anglia Education is the world\u2019s leading international schools organisation. Our 80+ international schools are located in the Americas, Europe, China, Southeast Asia and the Middle East. Together, they educate more than 80,000 students from kindergarten through to the end of secondary education. We are driven by one unifying philosophy: we are ambitious for our students, our people and our family of schools. Our exclusive collaborations with prestigious institutions such as UNICEF, Massachusetts Institute of Technology (MIT), IMG Academy and the world-leading performing arts school Juilliard mean we\u2019re at the forefront of educational thinking, while creating life-changing experiences for students. By joining Nord Anglia Education you will become part of a committed and innovative team. As a member of the world\u2019s leading premium schools group you will be joining an active network of like-minded people across the world. To Apply On-line applications need to be directly through the Nord Anglia Education careers page and should include a CV. At Nord Anglia Education, we are an equal opportunities employer dedicated to creating a diverse and inclusive workforce. In our schools and offices around the world, we treat all colleagues fairly based on their skills and qualifications, without discrimination. We value individuals from all backgrounds, including those with different abilities and neurodivergent conditions, as well as those who identify with various protected characteristics. Nord Anglia Education is committed to ensuring the highest possible",
+      "url": "https://ae.linkedin.com/jobs/view/data-analyst-market-planning-at-nord-anglia-education-4499841853",
+      "source": "LinkedIn Jobs",
+      "posted_date": "2026-12-08",
+      "experience_req": "Not Specified (Check Portal)",
+      "baseline_score": 88.0,
+      "tailored_score": 98.0,
+      "status": "ready_for_review",
+      "applied_at": null,
+      "tailored_pdf_path": "13f8bce9e7c8_Aksam_Akbar_Resume.pdf",
+      "tailored_resume_json": {
+        "name": "AKSAM AKBAR",
+        "title": "DATA & BUSINESS ANALYST | SQL | ADVANCED EXCEL | POWER BI | PYTHON",
+        "contact": {
+          "location": "Kochi, India",
+          "phone": "+91 9539060872",
+          "email": "aksamakbar@gmail.com",
+          "linkedin": "https://linkedin.com/in/aksamakbar",
+          "github": "https://github.com/aksamakbar",
+          "portfolio": "https://aksamakbar.com"
+        },
+        "summary": "Data & Business Analyst holding an MBA in Data Analytics with expertise in data extraction, predictive modeling, and interactive BI dashboards. Demonstrated success leveraging <mark class='tailored-highlight'>Business Analysis</mark>, <mark class='tailored-highlight'>Power Bi</mark>, <mark class='tailored-highlight'>Python</mark>, <mark class='tailored-highlight'>Reporting</mark>, <mark class='tailored-highlight'>Sql</mark> across ETL data warehousing, KPI reporting, and variance analysis to drive measurable business decisions and organizational impact.",
+        "work_experience": [
+          {
+            "id": "exp_allianze",
+            "title": "Junior Pricing Analyst",
+            "company": "Allianze Infosoft",
+            "location": "Kochi, India",
+            "period": "Jun. 2025 \u2013 Present",
+            "keywords": [
+              "Pricing Strategy",
+              "SQL",
+              "Advanced Excel",
+              "Power BI",
+              "Margin Optimization",
+              "Jira",
+              "Revenue Forecasting",
+              "Sensitivity Analysis",
+              "Variance Reports"
+            ],
+            "bullets": [
+              "Develop pricing analyses using <mark class=\"tailored-highlight\">SQL</mark> and Advanced Excel to evaluate market trends, historical demand, price performance, and margin opportunities.",
+              "Build <mark class=\"tailored-highlight\">Power BI</mark> dashboards and variance reports to monitor pricing KPIs, price realization, discount compliance, and product margins.",
+              "Conduct competitor benchmarking and cost-structure analysis to support pricing decisions and margin optimization.",
+              "Manage pricing workflows, custom deal requests, and approval tickets through Jira while coordinating with cross-functional teams.",
+              "Prepare revenue forecasts, scenario models, and sensitivity analyses to support data-driven pricing recommendations and business decisions."
+            ]
+          },
+          {
+            "id": "exp_globalsurvey",
+            "title": "Project Management Associate",
+            "company": "Global Survey",
+            "location": "Mumbai, India",
+            "period": "Nov. 2024 \u2013 Jun. 2025",
+            "keywords": [
+              "Project Management",
+              "Operations",
+              "Power BI",
+              "Data Validation",
+              "KPI Tracking",
+              "Root Cause Analysis",
+              "Process Optimization",
+              "Cross-functional Collaboration"
+            ],
+            "bullets": [
+              "Built <mark class=\"tailored-highlight\">Power BI</mark> dashboards to track project KPIs, operational metrics, and financial milestones for management <mark class=\"tailored-highlight\">reporting</mark>.",
+              "Performed data validation, quality checks, and <mark class=\"tailored-highlight\">reporting</mark> analysis to maintain data accuracy and <mark class=\"tailored-highlight\">reporting</mark> integrity.",
+              "Managed data-centric projects from planning through delivery, coordinating timelines, stakeholders, resources, and project requirements.",
+              "Coordinated with cross-functional teams to resolve operational issues, monitor project progress, and support timely delivery.",
+              "Conducted root cause analysis on operational bottlenecks and supported process improvements to enhance project turnaround."
+            ]
+          }
+        ],
+        "projects": [
+          {
+            "id": "proj_warehouse",
+            "title": "SQL Data Warehouse - Portfolio Project",
+            "tech_stack": "SQL, Data Modeling, ETL Pipeline",
+            "link": "https://github.com/aksamakbar/sql-data-warehouse",
+            "keywords": [
+              "SQL Server",
+              "T-SQL",
+              "ETL",
+              "Medallion Architecture",
+              "Data Modeling",
+              "Star Schema",
+              "Data Cleansing",
+              "Data Warehousing",
+              "ERP",
+              "CRM"
+            ],
+            "bullets": [
+              "Architected and deployed a multi-layer modern data warehouse using Medallion Architecture (Bronze, Silver, Gold) within SQL Server to handle end-to-end data pipelines.",
+              "Developed T-SQL ETL processes using automated stored procedures to manage batch processing and ingest raw ERP and CRM data.",
+              "Engineered data cleansing, normalization, and enrichment workflows, designing business-ready Star Schema data models optimized for BI reporting."
+            ]
+          },
+          {
+            "id": "proj_marketing",
+            "title": "Marketing Analytics - Portfolio Project",
+            "tech_stack": "SQL, Python, Power BI",
+            "link": "https://github.com/aksamakbar/marketing-analytics",
+            "keywords": [
+              "Marketing Analytics",
+              "Power BI",
+              "Python",
+              "SQL Server",
+              "Sentiment Analysis",
+              "NLP",
+              "VADER",
+              "KPI Tracking",
+              "Conversion Rate",
+              "Average Order Value"
+            ],
+            "bullets": [
+              "Engineered end-to-end data pipelines by transforming messy e-commerce datasets using SQL Server into optimized relational reporting views.",
+              "Modeled complex text-based review sentiment using a Python VADER NLP model to convert unstructured customer feedback into measurable data metrics.",
+              "Built interactive Power BI dashboards tracking critical business KPIs, including Conversion Rate, Engagement, and Average Order Value."
+            ]
+          },
+          {
+            "id": "proj_sales_forecast",
+            "title": "Sales Forecasting & Predictive Analytics",
+            "tech_stack": "Python, Pandas, Seaborn",
+            "link": "https://github.com/aksamakbar/sales-forecasting",
+            "keywords": [
+              "Python",
+              "Pandas",
+              "Scikit-Learn",
+              "Machine Learning",
+              "Regression",
+              "Predictive Analytics",
+              "EDA",
+              "Matplotlib",
+              "Seaborn",
+              "Sales Forecasting"
+            ],
+            "bullets": [
+              "Cleaned and preprocessed a retail dataset of 8,500+ records by handling missing values, standardizing inconsistent categories, and deriving new metrics like store age.",
+              "Conducted Exploratory Data Analysis (EDA) using Matplotlib and Seaborn, identifying sales distributions, pricing patterns (MRP), and key drivers across store types.",
+              "Built predictive regression models using Scikit-Learn to estimate product sales and uncover trends across outlet locations and item categories."
+            ]
+          }
+        ],
+        "education": [
+          {
+            "degree": "Master of Business Administration (Data Analytics)",
+            "institution": "Pondicherry University",
+            "location": "Puducherry",
+            "period": "2022 \u2013 2024"
+          },
+          {
+            "degree": "Bachelor of Commerce",
+            "institution": "Pondicherry University",
+            "location": "Mahe, Puducherry",
+            "period": "2019 \u2013 2022"
+          }
+        ],
+        "skills": {
+          "core_analytics": [
+            "MIS Reporting",
+            "Data Cleaning",
+            "Data Transformation",
+            "Data Visualization",
+            "Trend Analysis",
+            "Pricing Analysis",
+            "Risk Assessment",
+            "Data Validation and Preprocessing"
+          ],
+          "technical_stack": [
+            "SQL",
+            "Power BI (Dashboard, DAX, Data Modeling)",
+            "Python (Pandas, NumPy)",
+            "Data warehousing",
+            "Advanced Excel (Pivot Tables, XLOOKUP, VBA, Power Query, Conditional Formatting)",
+            "Tableau",
+            "R Programming"
+          ],
+          "business_tools": [
+            "Jira",
+            "Salesforce",
+            "Microsoft Office (PowerPoint, Word, Outlook)",
+            "Gmail",
+            "Agile Methodologies",
+            "Process Optimization",
+            "ERP & CRM Management",
+            "Cross-functional Collaboration",
+            "Vendor Management",
+            "SLA Tracking",
+            "Risk Mitigation"
+          ],
+          "ai_automation": [
+            "Generative AI Productivity Tools",
+            "Workflow Automation",
+            "AI-Assisted Data Analysis",
+            "Process Automation",
+            "Automated Reporting frameworks"
+          ]
+        },
+        "target_company": "Nord Anglia Education",
+        "target_role_badge": "TARGET ROLE MATCH: DATA ANALYST MARKET PLANNING (ATS 95%+)"
+      },
+      "matched_keywords": [
+        "Business Analysis",
+        "Power Bi",
+        "Python",
+        "Reporting",
+        "Sql"
+      ],
+      "missing_keywords": [],
+      "notes": "",
+      "created_at": "2026-12-13T18:18:54.972202",
+      "is_hot": 0,
+      "days_ago": 5,
+      "location_priority": 4
+    },
+    {
       "id": "a850417941e7",
       "title": "Analyst - Import & Export",
       "company": "Wesco",
@@ -3968,7 +4848,7 @@
       ],
       "missing_keywords": [],
       "notes": "",
-      "created_at": "2026-12-13T17:11:46.267873",
+      "created_at": "2026-12-13T18:18:54.977439",
       "is_hot": 0,
       "days_ago": 9,
       "location_priority": 4
@@ -4185,7 +5065,7 @@
       ],
       "missing_keywords": [],
       "notes": "",
-      "created_at": "2026-12-13T17:11:46.282666",
+      "created_at": "2026-12-13T18:18:54.980288",
       "is_hot": 0,
       "days_ago": 9,
       "location_priority": 4
@@ -4400,11 +5280,238 @@
       "matched_keywords": [],
       "missing_keywords": [],
       "notes": "",
-      "created_at": "2026-12-13T17:11:46.253089",
+      "created_at": "2026-12-13T18:18:54.974101",
       "is_hot": 0,
       "days_ago": 9,
       "location_priority": 4
+    },
+    {
+      "id": "75f542fb7914",
+      "title": "Junior Data Analyst",
+      "company": "Jobaaj Com",
+      "location": "India",
+      "description": "Jobaaj Com is hiring a Junior Data Analyst on behalf of its client in Hyderabad. This entry-level opportunity is suited to someone curious about numbers who wants to begin a career in data, learn from experienced analysts, and help teams make better decisions through reliable analysis. The role covers collecting and cleaning data, writing SQL queries, tracking KPIs, and creating dashboards, reports, charts, and visualizations. Qualifications Bachelor's degree in Statistics, Mathematics, Computer Science, Economics, Engineering, Commerce, or a related field.0 to 2 years of experience in data analysis or reporting; internships and academic projects count.Good knowledge of SQL, including joins, aggregations, and filtering.Strong MS Excel skills, including formulas, pivot tables, and VLOOKUP/XLOOKUP.Familiarity with Power BI, Tableau, or Looker.Basic knowledge of Python or R for data analysis.Responsibilities Collect, clean, and organize data from multiple sources.Analyze data to identify trends, patterns, and useful insights.Write SQL queries to extract and analyze data.Build and update dashboards and reports using Power BI, Tableau, or Excel.Create charts and visualizations to present findings.Track key business metrics (KPIs) and share regular updates.Answer data questions and ad-hoc requests from business teams.Check data for accuracy and consistency.Document data sources, definitions, and reporting steps.",
+      "url": "https://in.indeed.com/viewjob?jk=59b2c7a5249e26d8&utm_campaign=google_jobs_apply&utm_source=google_jobs_apply&utm_medium=organic",
+      "source": "Indeed India",
+      "posted_date": "2026-12-07",
+      "experience_req": "0-2 Years",
+      "baseline_score": 88.0,
+      "tailored_score": 98.0,
+      "status": "ready_for_review",
+      "applied_at": null,
+      "tailored_pdf_path": "75f542fb7914_Aksam_Akbar_Resume.pdf",
+      "tailored_resume_json": {
+        "name": "AKSAM AKBAR",
+        "title": "DATA & BUSINESS ANALYST | SQL | ADVANCED EXCEL | POWER BI | PYTHON",
+        "contact": {
+          "location": "Kochi, India",
+          "phone": "+91 9539060872",
+          "email": "aksamakbar@gmail.com",
+          "linkedin": "https://linkedin.com/in/aksamakbar",
+          "github": "https://github.com/aksamakbar",
+          "portfolio": "https://aksamakbar.com"
+        },
+        "summary": "Data & Business Analyst holding an MBA in Data Analytics with expertise in data extraction, predictive modeling, and interactive BI dashboards. Demonstrated success leveraging <mark class='tailored-highlight'>Business Analysis</mark>, <mark class='tailored-highlight'>Data Analysis</mark>, <mark class='tailored-highlight'>Excel</mark>, <mark class='tailored-highlight'>Power Bi</mark>, <mark class='tailored-highlight'>Python</mark> across ETL data warehousing, KPI reporting, and variance analysis to drive measurable business decisions and organizational impact.",
+        "work_experience": [
+          {
+            "id": "exp_allianze",
+            "title": "Junior Pricing Analyst",
+            "company": "Allianze Infosoft",
+            "location": "Kochi, India",
+            "period": "Jun. 2025 \u2013 Present",
+            "keywords": [
+              "Pricing Strategy",
+              "SQL",
+              "Advanced Excel",
+              "Power BI",
+              "Margin Optimization",
+              "Jira",
+              "Revenue Forecasting",
+              "Sensitivity Analysis",
+              "Variance Reports"
+            ],
+            "bullets": [
+              "Develop pricing analyses using <mark class=\"tailored-highlight\">SQL</mark> and Advanced <mark class=\"tailored-highlight\">Excel</mark> to evaluate market trends, historical demand, price performance, and margin opportunities.",
+              "Build <mark class=\"tailored-highlight\">Power BI</mark> dashboards and variance reports to monitor pricing KPIs, price realization, discount compliance, and product margins.",
+              "Conduct competitor benchmarking and cost-structure analysis to support pricing decisions and margin optimization.",
+              "Manage pricing workflows, custom deal requests, and approval tickets through Jira while coordinating with cross-functional teams.",
+              "Prepare revenue forecasts, scenario models, and sensitivity analyses to support data-driven pricing recommendations and business decisions."
+            ]
+          },
+          {
+            "id": "exp_globalsurvey",
+            "title": "Project Management Associate",
+            "company": "Global Survey",
+            "location": "Mumbai, India",
+            "period": "Nov. 2024 \u2013 Jun. 2025",
+            "keywords": [
+              "Project Management",
+              "Operations",
+              "Power BI",
+              "Data Validation",
+              "KPI Tracking",
+              "Root Cause Analysis",
+              "Process Optimization",
+              "Cross-functional Collaboration"
+            ],
+            "bullets": [
+              "Built <mark class=\"tailored-highlight\">Power BI</mark> dashboards to track project KPIs, operational metrics, and financial milestones for management <mark class=\"tailored-highlight\">reporting</mark>.",
+              "Performed data validation, quality checks, and <mark class=\"tailored-highlight\">reporting</mark> analysis to maintain data accuracy and <mark class=\"tailored-highlight\">reporting</mark> integrity.",
+              "Managed data-centric projects from planning through delivery, coordinating timelines, stakeholders, resources, and project requirements.",
+              "Coordinated with cross-functional teams to resolve operational issues, monitor project progress, and support timely delivery.",
+              "Conducted root cause analysis on operational bottlenecks and supported process improvements to enhance project turnaround."
+            ]
+          }
+        ],
+        "projects": [
+          {
+            "id": "proj_warehouse",
+            "title": "SQL Data Warehouse - Portfolio Project",
+            "tech_stack": "SQL, Data Modeling, ETL Pipeline",
+            "link": "https://github.com/aksamakbar/sql-data-warehouse",
+            "keywords": [
+              "SQL Server",
+              "T-SQL",
+              "ETL",
+              "Medallion Architecture",
+              "Data Modeling",
+              "Star Schema",
+              "Data Cleansing",
+              "Data Warehousing",
+              "ERP",
+              "CRM"
+            ],
+            "bullets": [
+              "Architected and deployed a multi-layer modern data warehouse using Medallion Architecture (Bronze, Silver, Gold) within SQL Server to handle end-to-end data pipelines.",
+              "Developed T-SQL ETL processes using automated stored procedures to manage batch processing and ingest raw ERP and CRM data.",
+              "Engineered data cleansing, normalization, and enrichment workflows, designing business-ready Star Schema data models optimized for BI reporting."
+            ]
+          },
+          {
+            "id": "proj_marketing",
+            "title": "Marketing Analytics - Portfolio Project",
+            "tech_stack": "SQL, Python, Power BI",
+            "link": "https://github.com/aksamakbar/marketing-analytics",
+            "keywords": [
+              "Marketing Analytics",
+              "Power BI",
+              "Python",
+              "SQL Server",
+              "Sentiment Analysis",
+              "NLP",
+              "VADER",
+              "KPI Tracking",
+              "Conversion Rate",
+              "Average Order Value"
+            ],
+            "bullets": [
+              "Engineered end-to-end data pipelines by transforming messy e-commerce datasets using SQL Server into optimized relational reporting views.",
+              "Modeled complex text-based review sentiment using a Python VADER NLP model to convert unstructured customer feedback into measurable data metrics.",
+              "Built interactive Power BI dashboards tracking critical business KPIs, including Conversion Rate, Engagement, and Average Order Value."
+            ]
+          },
+          {
+            "id": "proj_sales_forecast",
+            "title": "Sales Forecasting & Predictive Analytics",
+            "tech_stack": "Python, Pandas, Seaborn",
+            "link": "https://github.com/aksamakbar/sales-forecasting",
+            "keywords": [
+              "Python",
+              "Pandas",
+              "Scikit-Learn",
+              "Machine Learning",
+              "Regression",
+              "Predictive Analytics",
+              "EDA",
+              "Matplotlib",
+              "Seaborn",
+              "Sales Forecasting"
+            ],
+            "bullets": [
+              "Cleaned and preprocessed a retail dataset of 8,500+ records by handling missing values, standardizing inconsistent categories, and deriving new metrics like store age.",
+              "Conducted Exploratory Data Analysis (EDA) using Matplotlib and Seaborn, identifying sales distributions, pricing patterns (MRP), and key drivers across store types.",
+              "Built predictive regression models using Scikit-Learn to estimate product sales and uncover trends across outlet locations and item categories."
+            ]
+          }
+        ],
+        "education": [
+          {
+            "degree": "Master of Business Administration (Data Analytics)",
+            "institution": "Pondicherry University",
+            "location": "Puducherry",
+            "period": "2022 \u2013 2024"
+          },
+          {
+            "degree": "Bachelor of Commerce",
+            "institution": "Pondicherry University",
+            "location": "Mahe, Puducherry",
+            "period": "2019 \u2013 2022"
+          }
+        ],
+        "skills": {
+          "core_analytics": [
+            "MIS Reporting",
+            "Data Cleaning",
+            "Data Transformation",
+            "Data Visualization",
+            "Trend Analysis",
+            "Pricing Analysis",
+            "Risk Assessment",
+            "Data Validation and Preprocessing"
+          ],
+          "technical_stack": [
+            "SQL",
+            "Advanced Excel (Pivot Tables, XLOOKUP, VBA, Power Query, Conditional Formatting)",
+            "Power BI (Dashboard, DAX, Data Modeling)",
+            "Tableau",
+            "Python (Pandas, NumPy)",
+            "Data warehousing",
+            "R Programming"
+          ],
+          "business_tools": [
+            "Jira",
+            "Salesforce",
+            "Microsoft Office (PowerPoint, Word, Outlook)",
+            "Gmail",
+            "Agile Methodologies",
+            "Process Optimization",
+            "ERP & CRM Management",
+            "Cross-functional Collaboration",
+            "Vendor Management",
+            "SLA Tracking",
+            "Risk Mitigation"
+          ],
+          "ai_automation": [
+            "Generative AI Productivity Tools",
+            "Workflow Automation",
+            "AI-Assisted Data Analysis",
+            "Process Automation",
+            "Automated Reporting frameworks"
+          ]
+        },
+        "target_company": "Jobaaj Com",
+        "target_role_badge": "TARGET ROLE MATCH: JUNIOR DATA ANALYST (ATS 95%+)"
+      },
+      "matched_keywords": [
+        "Business Analysis",
+        "Data Analysis",
+        "Excel",
+        "Power Bi",
+        "Python",
+        "Reporting",
+        "Sql",
+        "Tableau"
+      ],
+      "missing_keywords": [
+        "Looker",
+        "Statistics"
+      ],
+      "notes": "",
+      "created_at": "2026-12-13T18:18:55.586459",
+      "is_hot": 0,
+      "days_ago": 6,
+      "location_priority": 5
     }
   ],
-  "total": 20
+  "total": 25
 }
