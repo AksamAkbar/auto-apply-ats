@@ -12,15 +12,15 @@ from ..config import (
 )
 from ..database import get_all_jobs
 
-def get_top_daily_jobs(limit: int = 15) -> List[Dict[str, Any]]:
+def get_top_daily_jobs(limit: int = 20) -> List[Dict[str, Any]]:
     """
-    Retrieve top-priority relevant jobs for the daily cycle (default 15 roles).
+    Retrieve top-priority relevant jobs for the daily cycle (default 20 roles).
     Guarantees balanced representation across all 4 target priorities:
-      - Priority 1: Bengaluru (5 roles)
-      - Priority 2: Kochi & Kerala (4 roles)
-      - Priority 3: Metro Hubs (3 roles)
-      - Priority 4: GCC Countries (3 roles)
-      Total = 15 roles.
+      - Priority 1: Bengaluru (6 roles)
+      - Priority 2: Kochi & Kerala (5 roles)
+      - Priority 3: Metro Hubs (5 roles)
+      - Priority 4: GCC Countries (4 roles)
+      Total = 20 roles.
     Within each priority, jobs are ordered by freshness (days_ago: 0 first) and tailored ATS score.
     """
     all_jobs = get_all_jobs(status_filter="ready_for_review")
@@ -45,6 +45,8 @@ def get_top_daily_jobs(limit: int = 15) -> List[Dict[str, Any]]:
     # Balanced allocation targets:
     if limit == 15:
         targets = {1: 5, 2: 4, 3: 3, 4: 3}
+    elif limit == 20:
+        targets = {1: 6, 2: 5, 3: 5, 4: 4}
     elif limit == 24:
         targets = {1: 7, 2: 6, 3: 6, 4: 5}
     else:
@@ -82,7 +84,7 @@ def get_top_daily_jobs(limit: int = 15) -> List[Dict[str, Any]]:
     return selected_jobs[:limit]
 
 def get_top_24_daily_jobs() -> List[Dict[str, Any]]:
-    return get_top_daily_jobs(limit=15)
+    return get_top_daily_jobs(limit=20)
 
 def generate_daily_digest_html(jobs: List[Dict[str, Any]], recipient: str = DEFAULT_NOTIFICATION_EMAIL) -> str:
     today_str = datetime.now().strftime("%A, %d %B %Y")

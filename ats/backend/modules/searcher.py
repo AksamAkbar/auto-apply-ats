@@ -6,9 +6,9 @@ from datetime import datetime, timedelta, date
 from typing import List, Dict, Any
 
 from ..config import (
-    TARGET_ROLES, TARGET_LOCATIONS, MAX_POSTING_AGE_DAYS,
+    TARGET_ROLES, TARGET_LOCATIONS, MAX_POSTING_AGE_DAYS, UNAPPLIED_RETENTION_DAYS,
     MAX_EXPERIENCE_YEARS, MIN_BASELINE_ATS_SCORE, TARGET_TAILORED_ATS_SCORE,
-    RESUMES_DIR, TARGET_OPENINGS_POOL_SIZE, INDEED_SOURCE_RATIO, LINKEDIN_SOURCE_RATIO
+    RESUMES_DIR, TARGET_OPENINGS_POOL_SIZE
 )
 from .ats_scorer import analyze_job_keywords
 from .resume_tailorer import tailor_resume_for_job
@@ -629,51 +629,57 @@ def get_daily_rotated_jobs() -> List[Dict[str, Any]]:
 
     return rotated_all
 
-def apply_source_quota(jobs: List[Dict[str, Any]], max_results: int) -> List[Dict[str, Any]]:
+def select_daily_openings(jobs: List[Dict[str, Any]], max_results: int) -> List[Dict[str, Any]]:
     """
-    Enforces the 60% Indeed / 40% LinkedIn source cap while keeping balanced
-    India and Dubai/UAE representation within each source bucket.
+    Selects up to `TARGET_OPENINGS_POOL_SIZE` (20) daily openings strictly from
+    LinkedIn and Indeed with NO fixed source proportion, balancing India and
+    Dubai/UAE roles sorted by freshness, location priority, and ATS match.
     """
     target_total = min(max_results, TARGET_OPENINGS_POOL_SIZE)
-    indeed_cap = round(target_total * INDEED_SOURCE_RATIO)
-    linkedin_cap = max(0, target_total - indeed_cap)
+    if target_total <= 0:
+        return []
 
-    indeed_pool = [j for j in jobs if "indeed" in (j.get("source") or "").lower()]
-    linkedin_pool = [j for j in jobs if "linkedin" in (j.get("source") or "").lower()]
+    eligible = [
+        j for j in jobs
+        if any(s in (j.get("source") or "").lower() for s in ("indeed", "linkedin"))
+    ]
+    if not eligible:
+        return []
 
-    def _pick_balanced(bucket: List[Dict[str, Any]], cap: int) -> List[Dict[str, Any]]:
-        if cap <= 0 or not bucket:
-            return []
-        dubai_items = [j for j in bucket if calculate_location_priority(j.get("location", "")) == 4]
-        india_items = [j for j in bucket if calculate_location_priority(j.get("location", "")) != 4]
-        # Reserve up to ~35% of the bucket for Dubai/UAE when available, rest India
-        dubai_target = min(len(dubai_items), max(1, round(cap * 0.35))) if dubai_items else 0
-        india_target = min(len(india_items), cap - dubai_target)
-        selected = india_items[:india_target] + dubai_items[:dubai_target]
-        if len(selected) < cap:
-            used_ids = {j["id"] for j in selected}
-            leftover = [j for j in bucket if j["id"] not in used_ids]
-            selected.extend(leftover[: cap - len(selected)])
-        return selected[:cap]
+    # Rank newest first, then priority hub (Bengaluru -> Kerala -> Metros -> Dubai), then ATS score
+    ranked = sorted(
+        eligible,
+        key=lambda x: (
+            int(x.get("days_ago", 99)),
+            calculate_location_priority(x.get("location", "")),
+            -float(x.get("tailored_score", 0.0)),
+        ),
+    )
 
-    selected_indeed = _pick_balanced(indeed_pool, indeed_cap)
-    # Keep exact 60/40 balance when Indeed has valid postings below indeed_cap
-    effective_linkedin_cap = linkedin_cap
-    if selected_indeed and INDEED_SOURCE_RATIO > 0:
-        effective_linkedin_cap = min(
-            linkedin_cap,
-            max(1, round(len(selected_indeed) * (LINKEDIN_SOURCE_RATIO / INDEED_SOURCE_RATIO))),
-        )
-    selected_linkedin = _pick_balanced(linkedin_pool, effective_linkedin_cap)
-    combined = selected_indeed + selected_linkedin
-    combined.sort(
+    dubai_items = [j for j in ranked if calculate_location_priority(j.get("location", "")) == 4]
+    india_items = [j for j in ranked if calculate_location_priority(j.get("location", "")) != 4]
+
+    dubai_target = min(len(dubai_items), max(1, round(target_total * 0.35))) if dubai_items else 0
+    india_target = min(len(india_items), target_total - dubai_target)
+    selected = india_items[:india_target] + dubai_items[:dubai_target]
+
+    if len(selected) < target_total:
+        used_ids = {j["id"] for j in selected}
+        leftover = [j for j in ranked if j["id"] not in used_ids]
+        selected.extend(leftover[: target_total - len(selected)])
+
+    selected = selected[:target_total]
+    selected.sort(
         key=lambda x: (
             calculate_location_priority(x.get("location", "")),
             int(x.get("days_ago", 99)),
             -float(x.get("tailored_score", 0.0)),
         )
     )
-    return combined
+    return selected
+
+
+apply_source_quota = select_daily_openings
 
 
 def _process_candidate_pool(pool: List[Dict[str, Any]], max_results: int, is_live: bool) -> List[Dict[str, Any]]:
@@ -694,7 +700,11 @@ def _process_candidate_pool(pool: List[Dict[str, Any]], max_results: int, is_liv
         title = raw_job.get("title", "")
         location = raw_job.get("location", "")
         description = raw_job.get("description", "")
+        source_lower = (raw_job.get("source") or "").lower()
 
+        # 0. Strict platform check: only LinkedIn and Indeed
+        if is_live and "linkedin" not in source_lower and "indeed" not in source_lower:
+            continue
         # 1. Role & domain match
         if not matches_target_role(title):
             continue
@@ -714,7 +724,7 @@ def _process_candidate_pool(pool: List[Dict[str, Any]], max_results: int, is_liv
         seen_ids.add(job_id)
 
         days_ago = int(raw_job.get("days_ago", 0))
-        if days_ago > MAX_POSTING_AGE_DAYS:
+        if days_ago > UNAPPLIED_RETENTION_DAYS:
             continue
 
         posted_date = raw_job.get("posted_date") or (datetime.now() - timedelta(days=days_ago)).strftime("%Y-%m-%d")
@@ -763,7 +773,7 @@ def _process_candidate_pool(pool: List[Dict[str, Any]], max_results: int, is_liv
         processed_jobs.append(job_record)
 
     if is_live:
-        processed_jobs = apply_source_quota(processed_jobs, max_results=max_results)
+        processed_jobs = select_daily_openings(processed_jobs, max_results=max_results)
     else:
         processed_jobs = processed_jobs[:max_results]
 
@@ -773,22 +783,24 @@ def _process_candidate_pool(pool: List[Dict[str, Any]], max_results: int, is_liv
     return processed_jobs
 
 
-def search_and_process_jobs(max_results: int = 50, prefer_live: bool = True) -> List[Dict[str, Any]]:
+def search_and_process_jobs(max_results: int = TARGET_OPENINGS_POOL_SIZE, prefer_live: bool = True) -> List[Dict[str, Any]]:
     """
-    Fetches live openings from public ATS boards and remote feeds (<=7 days, 0-2 YOE),
-    tailors resumes to 90%+ ATS match, and prunes expired unapplied openings.
-    Falls back to curated offline listings only if live fetching returns nothing.
+    Fetches up to 20 daily openings from LinkedIn and Indeed (0-2 YOE),
+    tailors resumes to 90%+ ATS match, retains unapplied jobs for 14 days
+    (and until marked applied), and prunes only unapplied jobs older than 14 days.
     """
     if prefer_live:
-        live_raw = fetch_all_live_jobs(max_age_days=MAX_POSTING_AGE_DAYS)
+        live_raw = fetch_all_live_jobs(
+            max_age_days=MAX_POSTING_AGE_DAYS,
+            cache_retention_days=UNAPPLIED_RETENTION_DAYS,
+        )
         if live_raw:
             live_processed = _process_candidate_pool(live_raw, max_results=max_results, is_live=True)
             if live_processed:
-                active_ids = [j["id"] for j in live_processed]
-                prune_stale_unapplied_jobs(active_ids)
+                prune_stale_unapplied_jobs(retention_days=UNAPPLIED_RETENTION_DAYS)
                 return live_processed
 
-    # Fallback when offline / sandboxed with no network access
+    prune_stale_unapplied_jobs(retention_days=UNAPPLIED_RETENTION_DAYS)
     fallback_pool = get_daily_rotated_jobs()
     return _process_candidate_pool(fallback_pool, max_results=max_results, is_live=False)
 

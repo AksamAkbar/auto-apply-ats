@@ -33,12 +33,12 @@ def run_daily_cycle(recipient: Optional[str] = None):
     init_db()
 
     # 2. Discover, filter, and score new openings with daily rotation
-    print("[2/4] Scanning fresh openings across platforms (Indeed, LinkedIn, Greenhouse, Portals)...")
-    new_jobs = search_and_process_jobs(max_results=80)
-    print(f"      Scanned, dynamically rotated, and evaluated {len(new_jobs)} openings (Fresher-2 YOE, 90%+ ATS).")
+    print("[2/4] Scanning fresh openings from LinkedIn & Indeed (daily 20 target, 14-day unapplied retention)...")
+    new_jobs = search_and_process_jobs(max_results=20)
+    print(f"      Scanned and evaluated {len(new_jobs)} openings (Fresher-2 YOE, 90%+ ATS).")
 
-    # 3. Compile top 15 daily openings and generate digest
-    print("[3/4] Compiling top 15 openings sorted by priority (Bengaluru -> Kerala -> Metros -> GCC)...")
+    # 3. Compile top 20 daily openings and generate digest
+    print("[3/4] Compiling top 20 openings sorted by priority (Bengaluru -> Kerala -> Metros -> GCC)...")
     top_jobs = get_top_24_daily_jobs()
     print(f"      Selected top {len(top_jobs)} prioritized openings.")
     
@@ -54,7 +54,7 @@ def run_daily_cycle(recipient: Optional[str] = None):
     export_static_site()
 
     print("=" * 65)
-    print("[SUCCESS] Daily cycle complete! All 15 curated openings are refreshed.")
+    print("[SUCCESS] Daily cycle complete! All 20 daily curated openings are refreshed.")
     print("=" * 65)
     return digest_result
 

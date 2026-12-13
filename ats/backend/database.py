@@ -2,7 +2,7 @@ import sqlite3
 import json
 from datetime import datetime, date
 from typing import List, Dict, Optional, Any
-from .config import DB_PATH, DAILY_APPLICATION_CAP
+from .config import DB_PATH, DAILY_APPLICATION_CAP, UNAPPLIED_RETENTION_DAYS
 
 def get_connection():
     conn = sqlite3.connect(DB_PATH)
@@ -169,12 +169,21 @@ def get_all_jobs(status_filter: Optional[str] = None) -> List[Dict[str, Any]]:
     conn.close()
     
     results = []
+    today = date.today()
     for r in rows:
         data = dict(r)
         data["tailored_resume_json"] = json.loads(data["tailored_resume_json"] or "{}")
         data["matched_keywords"] = json.loads(data["matched_keywords"] or "[]")
         data["missing_keywords"] = json.loads(data["missing_keywords"] or "[]")
         data["location_priority"] = calculate_location_priority(data.get("location", ""))
+        posted_str = (data.get("posted_date") or "")[:10]
+        if posted_str:
+            try:
+                computed_days = max(0, (today - date.fromisoformat(posted_str)).days)
+                data["days_ago"] = computed_days
+                data["is_hot"] = 1 if computed_days <= 1 else 0
+            except Exception:
+                pass
         results.append(data)
         
     # Sort strictly by Location Priority (1st Bengaluru -> 2nd Kerala -> 3rd Metro Hubs -> 4th GCC), then freshness (days_ago), then highest ATS score
@@ -284,26 +293,42 @@ def get_skill_gaps(limit: int = 25) -> List[Dict[str, Any]]:
     return results
 
 
-def prune_stale_unapplied_jobs(active_ids: List[str]) -> int:
+def prune_stale_unapplied_jobs(
+    active_ids: Optional[List[str]] = None,
+    retention_days: int = UNAPPLIED_RETENTION_DAYS,
+) -> int:
     """
-    Removes unapplied jobs (discovered / ready_for_review) that are no longer
-    present in the latest live fetch so the Apply Hub always stays fresh.
-    Applied, interview, offer, and rejected records are always preserved.
+    Keeps unapplied jobs (discovered / ready_for_review) in the dashboard for
+    up to `retention_days` (default 14 days) and deletes only those older than
+    that window. Jobs already marked applied, interview, offer, or rejected are
+    always preserved.
     """
-    if not active_ids:
-        return 0
     conn = get_connection()
     cursor = conn.cursor()
-    placeholders = ",".join("?" for _ in active_ids)
     cursor.execute(
-        f"""
-        DELETE FROM jobs
-        WHERE status IN ('discovered', 'ready_for_review')
-          AND id NOT IN ({placeholders})
-        """,
-        tuple(active_ids),
+        "SELECT id, posted_date, created_at, days_ago FROM jobs WHERE status IN ('discovered', 'ready_for_review')"
     )
-    deleted = cursor.rowcount
+    rows = cursor.fetchall()
+    today = date.today()
+    expired_ids = []
+    for r in rows:
+        ref_str = ((r["posted_date"] or "")[:10]) or ((r["created_at"] or "")[:10])
+        age_days = None
+        if ref_str:
+            try:
+                age_days = (today - date.fromisoformat(ref_str)).days
+            except Exception:
+                age_days = None
+        if age_days is None:
+            age_days = int(r["days_ago"] or 0)
+        if age_days > retention_days:
+            expired_ids.append(r["id"])
+
+    deleted = 0
+    if expired_ids:
+        placeholders = ",".join("?" for _ in expired_ids)
+        cursor.execute(f"DELETE FROM jobs WHERE id IN ({placeholders})", tuple(expired_ids))
+        deleted = cursor.rowcount
     conn.commit()
     conn.close()
     return deleted

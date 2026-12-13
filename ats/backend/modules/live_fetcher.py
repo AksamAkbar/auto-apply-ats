@@ -1438,7 +1438,7 @@ def fetch_indeed_cached_jobs(max_age_days: int = 7) -> List[Dict[str, Any]]:
     return results
 
 
-def fetch_all_live_jobs(max_age_days: int = 7) -> List[Dict[str, Any]]:
+def fetch_all_live_jobs(max_age_days: int = 7, cache_retention_days: int = 14) -> List[Dict[str, Any]]:
     """
     Fetches live job postings strictly from LinkedIn and Indeed across India and Dubai/UAE.
     """
@@ -1450,7 +1450,7 @@ def fetch_all_live_jobs(max_age_days: int = 7) -> List[Dict[str, Any]]:
         tasks.append(executor.submit(fetch_indeed_rss_jobs, max_age_days))
         tasks.append(executor.submit(fetch_indeed_via_serpapi, max_age_days))
         tasks.append(executor.submit(fetch_indeed_via_jsearch, max_age_days))
-        tasks.append(executor.submit(fetch_indeed_cached_jobs, max_age_days))
+        tasks.append(executor.submit(fetch_indeed_cached_jobs, cache_retention_days))
 
         for future in concurrent.futures.as_completed(tasks):
             try:
