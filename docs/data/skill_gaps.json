@@ -2,7 +2,7 @@
   "skill_gaps": [
     {
       "skill_name": "Looker",
-      "frequency": 40,
+      "frequency": 43,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -21,8 +21,28 @@
       "youtube_query": "Looker tutorial for data analyst full course"
     },
     {
+      "skill_name": "Statistics",
+      "frequency": 40,
+      "category": "Analytical & Business Tools",
+      "demand": "Moderate",
+      "gcc_countries": [
+        "Dubai (UAE)"
+      ],
+      "is_gcc_priority": true,
+      "is_uae_dubai": true,
+      "is_completed": false,
+      "why_it_matters": "Requested in current job market postings to complement core SQL/Excel stack.",
+      "estimated_hours": "10 Hours",
+      "recommended_project": "Implement a focused mini-case study demonstrating application in pricing or reporting.",
+      "learning_resources": [
+        "Online documentation & official quickstart guides"
+      ],
+      "gemini_prompt": "Act as a senior data analytics coach. Teach me Statistics specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
+      "youtube_query": "Statistics tutorial for data analyst full course"
+    },
+    {
       "skill_name": "Azure",
-      "frequency": 36,
+      "frequency": 38,
       "category": "Cloud Infrastructure",
       "demand": "Very High in India & Middle East",
       "gcc_countries": [
@@ -42,28 +62,8 @@
       "youtube_query": "Azure Data Fundamentals DP-900 full course"
     },
     {
-      "skill_name": "Statistics",
-      "frequency": 36,
-      "category": "Analytical & Business Tools",
-      "demand": "Moderate",
-      "gcc_countries": [
-        "Dubai (UAE)"
-      ],
-      "is_gcc_priority": true,
-      "is_uae_dubai": true,
-      "is_completed": false,
-      "why_it_matters": "Requested in current job market postings to complement core SQL/Excel stack.",
-      "estimated_hours": "10 Hours",
-      "recommended_project": "Implement a focused mini-case study demonstrating application in pricing or reporting.",
-      "learning_resources": [
-        "Online documentation & official quickstart guides"
-      ],
-      "gemini_prompt": "Act as a senior data analytics coach. Teach me Statistics specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
-      "youtube_query": "Statistics tutorial for data analyst full course"
-    },
-    {
       "skill_name": "Sap",
-      "frequency": 32,
+      "frequency": 33,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -83,7 +83,7 @@
     },
     {
       "skill_name": "Aws",
-      "frequency": 15,
+      "frequency": 16,
       "category": "Cloud Infrastructure",
       "demand": "High",
       "gcc_countries": [
@@ -104,7 +104,7 @@
     },
     {
       "skill_name": "Google Analytics",
-      "frequency": 13,
+      "frequency": 15,
       "category": "Digital & Product Analytics",
       "demand": "High for E-commerce & Startups",
       "gcc_countries": [
@@ -204,6 +204,26 @@
       "youtube_query": "dbt tutorial for beginners Data with Zach"
     },
     {
+      "skill_name": "Bigquery",
+      "frequency": 5,
+      "category": "Cloud Analytics",
+      "demand": "High",
+      "gcc_countries": [
+        "Dubai (UAE)"
+      ],
+      "is_gcc_priority": true,
+      "is_uae_dubai": true,
+      "is_completed": false,
+      "why_it_matters": "Google Cloud's serverless data warehouse; standard for marketing and ecommerce analytics (Swiggy, Noon, Zomato).",
+      "estimated_hours": "10-15 Hours",
+      "recommended_project": "Query Google Analytics 4 public e-commerce datasets using BigQuery SQL.",
+      "learning_resources": [
+        "Google Cloud Skills Boost BigQuery Quest"
+      ],
+      "gemini_prompt": "Act as a senior data analytics coach. Teach me Bigquery specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
+      "youtube_query": "Google BigQuery tutorial for business analyst Luke Barousse"
+    },
+    {
       "skill_name": "Alteryx",
       "frequency": 4,
       "category": "Automated ETL & Prep",
@@ -223,26 +243,6 @@
       ],
       "gemini_prompt": "Act as a senior data analytics coach. Teach me Alteryx specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
       "youtube_query": "Alteryx full course tutorial for beginner data analyst"
-    },
-    {
-      "skill_name": "Bigquery",
-      "frequency": 4,
-      "category": "Cloud Analytics",
-      "demand": "High",
-      "gcc_countries": [
-        "Dubai (UAE)"
-      ],
-      "is_gcc_priority": true,
-      "is_uae_dubai": true,
-      "is_completed": false,
-      "why_it_matters": "Google Cloud's serverless data warehouse; standard for marketing and ecommerce analytics (Swiggy, Noon, Zomato).",
-      "estimated_hours": "10-15 Hours",
-      "recommended_project": "Query Google Analytics 4 public e-commerce datasets using BigQuery SQL.",
-      "learning_resources": [
-        "Google Cloud Skills Boost BigQuery Quest"
-      ],
-      "gemini_prompt": "Act as a senior data analytics coach. Teach me Bigquery specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
-      "youtube_query": "Google BigQuery tutorial for business analyst Luke Barousse"
     }
   ],
   "total": 12
