@@ -2,7 +2,7 @@
   "skill_gaps": [
     {
       "skill_name": "Looker",
-      "frequency": 45,
+      "frequency": 46,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -22,7 +22,7 @@
     },
     {
       "skill_name": "Statistics",
-      "frequency": 42,
+      "frequency": 43,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -42,7 +42,7 @@
     },
     {
       "skill_name": "Azure",
-      "frequency": 40,
+      "frequency": 41,
       "category": "Cloud Infrastructure",
       "demand": "Very High in India & Middle East",
       "gcc_countries": [
@@ -63,7 +63,7 @@
     },
     {
       "skill_name": "Sap",
-      "frequency": 34,
+      "frequency": 35,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -83,7 +83,7 @@
     },
     {
       "skill_name": "Aws",
-      "frequency": 18,
+      "frequency": 19,
       "category": "Cloud Infrastructure",
       "demand": "High",
       "gcc_countries": [
@@ -104,7 +104,7 @@
     },
     {
       "skill_name": "Google Analytics",
-      "frequency": 16,
+      "frequency": 17,
       "category": "Digital & Product Analytics",
       "demand": "High for E-commerce & Startups",
       "gcc_countries": [
@@ -141,6 +141,26 @@
       "youtube_query": "Gcp tutorial for data analyst full course"
     },
     {
+      "skill_name": "Bigquery",
+      "frequency": 8,
+      "category": "Cloud Analytics",
+      "demand": "High",
+      "gcc_countries": [
+        "Dubai (UAE)"
+      ],
+      "is_gcc_priority": true,
+      "is_uae_dubai": true,
+      "is_completed": false,
+      "why_it_matters": "Google Cloud's serverless data warehouse; standard for marketing and ecommerce analytics (Swiggy, Noon, Zomato).",
+      "estimated_hours": "10-15 Hours",
+      "recommended_project": "Query Google Analytics 4 public e-commerce datasets using BigQuery SQL.",
+      "learning_resources": [
+        "Google Cloud Skills Boost BigQuery Quest"
+      ],
+      "gemini_prompt": "Act as a senior data analytics coach. Teach me Bigquery specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
+      "youtube_query": "Google BigQuery tutorial for business analyst Luke Barousse"
+    },
+    {
       "skill_name": "Snowflake",
       "frequency": 7,
       "category": "Cloud Data Warehousing",
@@ -161,26 +181,6 @@
       ],
       "gemini_prompt": "Act as a senior data analytics coach. Teach me Snowflake specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
       "youtube_query": "Snowflake for Data Analyst full course tutorial freeCodeCamp"
-    },
-    {
-      "skill_name": "Bigquery",
-      "frequency": 7,
-      "category": "Cloud Analytics",
-      "demand": "High",
-      "gcc_countries": [
-        "Dubai (UAE)"
-      ],
-      "is_gcc_priority": true,
-      "is_uae_dubai": true,
-      "is_completed": false,
-      "why_it_matters": "Google Cloud's serverless data warehouse; standard for marketing and ecommerce analytics (Swiggy, Noon, Zomato).",
-      "estimated_hours": "10-15 Hours",
-      "recommended_project": "Query Google Analytics 4 public e-commerce datasets using BigQuery SQL.",
-      "learning_resources": [
-        "Google Cloud Skills Boost BigQuery Quest"
-      ],
-      "gemini_prompt": "Act as a senior data analytics coach. Teach me Bigquery specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
-      "youtube_query": "Google BigQuery tutorial for business analyst Luke Barousse"
     },
     {
       "skill_name": "Power Automate",
