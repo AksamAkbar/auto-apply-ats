@@ -2,7 +2,7 @@
   "skill_gaps": [
     {
       "skill_name": "Looker",
-      "frequency": 48,
+      "frequency": 49,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -63,7 +63,7 @@
     },
     {
       "skill_name": "Sap",
-      "frequency": 36,
+      "frequency": 37,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -142,7 +142,7 @@
     },
     {
       "skill_name": "Bigquery",
-      "frequency": 10,
+      "frequency": 11,
       "category": "Cloud Analytics",
       "demand": "High",
       "gcc_countries": [
