@@ -22,7 +22,7 @@
     },
     {
       "skill_name": "Statistics",
-      "frequency": 44,
+      "frequency": 46,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -42,7 +42,7 @@
     },
     {
       "skill_name": "Azure",
-      "frequency": 42,
+      "frequency": 43,
       "category": "Cloud Infrastructure",
       "demand": "Very High in India & Middle East",
       "gcc_countries": [
@@ -83,7 +83,7 @@
     },
     {
       "skill_name": "Aws",
-      "frequency": 20,
+      "frequency": 21,
       "category": "Cloud Infrastructure",
       "demand": "High",
       "gcc_countries": [
@@ -124,7 +124,7 @@
     },
     {
       "skill_name": "Bigquery",
-      "frequency": 12,
+      "frequency": 13,
       "category": "Cloud Analytics",
       "demand": "High",
       "gcc_countries": [
@@ -144,12 +144,14 @@
     },
     {
       "skill_name": "Gcp",
-      "frequency": 11,
+      "frequency": 12,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
-      "gcc_countries": [],
-      "is_gcc_priority": false,
-      "is_uae_dubai": false,
+      "gcc_countries": [
+        "Dubai (UAE)"
+      ],
+      "is_gcc_priority": true,
+      "is_uae_dubai": true,
       "is_completed": false,
       "why_it_matters": "Requested in current job market postings to complement core SQL/Excel stack.",
       "estimated_hours": "10 Hours",
@@ -162,7 +164,7 @@
     },
     {
       "skill_name": "Snowflake",
-      "frequency": 7,
+      "frequency": 8,
       "category": "Cloud Data Warehousing",
       "demand": "Very High",
       "gcc_countries": [
@@ -181,6 +183,26 @@
       ],
       "gemini_prompt": "Act as a senior data analytics coach. Teach me Snowflake specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
       "youtube_query": "Snowflake for Data Analyst full course tutorial freeCodeCamp"
+    },
+    {
+      "skill_name": "Dbt",
+      "frequency": 6,
+      "category": "Data Transformation & Engineering",
+      "demand": "Rapidly Growing",
+      "gcc_countries": [
+        "Dubai (UAE)"
+      ],
+      "is_gcc_priority": true,
+      "is_uae_dubai": true,
+      "is_completed": false,
+      "why_it_matters": "Allows analysts to write modular SQL transformations with built-in version control and testing.",
+      "estimated_hours": "12 Hours",
+      "recommended_project": "Build dbt models on top of PostgreSQL/SQL Server with schema tests.",
+      "learning_resources": [
+        "dbt Fundamentals Free Certification (getdbt.com)"
+      ],
+      "gemini_prompt": "Act as a senior data analytics coach. Teach me Dbt specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
+      "youtube_query": "dbt tutorial for beginners Data with Zach"
     },
     {
       "skill_name": "Power Automate",
@@ -202,26 +224,6 @@
       ],
       "gemini_prompt": "Act as a senior data analytics coach. Teach me Power Automate specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
       "youtube_query": "Power Automate desktop tutorial for excel automation"
-    },
-    {
-      "skill_name": "Dbt",
-      "frequency": 5,
-      "category": "Data Transformation & Engineering",
-      "demand": "Rapidly Growing",
-      "gcc_countries": [
-        "Dubai (UAE)"
-      ],
-      "is_gcc_priority": true,
-      "is_uae_dubai": true,
-      "is_completed": false,
-      "why_it_matters": "Allows analysts to write modular SQL transformations with built-in version control and testing.",
-      "estimated_hours": "12 Hours",
-      "recommended_project": "Build dbt models on top of PostgreSQL/SQL Server with schema tests.",
-      "learning_resources": [
-        "dbt Fundamentals Free Certification (getdbt.com)"
-      ],
-      "gemini_prompt": "Act as a senior data analytics coach. Teach me Dbt specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
-      "youtube_query": "dbt tutorial for beginners Data with Zach"
     },
     {
       "skill_name": "Alteryx",
