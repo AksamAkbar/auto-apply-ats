@@ -42,7 +42,7 @@
     },
     {
       "skill_name": "Azure",
-      "frequency": 47,
+      "frequency": 48,
       "category": "Cloud Infrastructure",
       "demand": "Very High in India & Middle East",
       "gcc_countries": [
@@ -63,7 +63,7 @@
     },
     {
       "skill_name": "Sap",
-      "frequency": 44,
+      "frequency": 45,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -83,7 +83,7 @@
     },
     {
       "skill_name": "Aws",
-      "frequency": 21,
+      "frequency": 22,
       "category": "Cloud Infrastructure",
       "demand": "High",
       "gcc_countries": [
@@ -121,6 +121,28 @@
       ],
       "gemini_prompt": "Act as a senior data analytics coach. Teach me Google Analytics specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
       "youtube_query": "GA4 Google Analytics 4 tutorial for analysts"
+    },
+    {
+      "skill_name": "Snowflake",
+      "frequency": 13,
+      "category": "Cloud Data Warehousing",
+      "demand": "Very High",
+      "gcc_countries": [
+        "Dubai (UAE)",
+        "Saudi Arabia (Riyadh)"
+      ],
+      "is_gcc_priority": true,
+      "is_uae_dubai": true,
+      "is_completed": false,
+      "why_it_matters": "Builds directly on your SQL Server & Star Schema expertise. Top enterprise requirement for cloud analytics in Bengaluru, Mumbai, and GCC.",
+      "estimated_hours": "15-20 Hours",
+      "recommended_project": "Replicate your Medallion SQL Data Warehouse into a free Snowflake 30-day trial instance using SnowSQL.",
+      "learning_resources": [
+        "Snowflake Hands-on Essentials Badge (Free)",
+        "Coursera Snowflake for Data Engineers"
+      ],
+      "gemini_prompt": "Act as a senior data analytics coach. Teach me Snowflake specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
+      "youtube_query": "Snowflake for Data Analyst full course tutorial freeCodeCamp"
     },
     {
       "skill_name": "Bigquery",
@@ -163,30 +185,8 @@
       "youtube_query": "Gcp tutorial for data analyst full course"
     },
     {
-      "skill_name": "Snowflake",
-      "frequency": 12,
-      "category": "Cloud Data Warehousing",
-      "demand": "Very High",
-      "gcc_countries": [
-        "Dubai (UAE)",
-        "Saudi Arabia (Riyadh)"
-      ],
-      "is_gcc_priority": true,
-      "is_uae_dubai": true,
-      "is_completed": false,
-      "why_it_matters": "Builds directly on your SQL Server & Star Schema expertise. Top enterprise requirement for cloud analytics in Bengaluru, Mumbai, and GCC.",
-      "estimated_hours": "15-20 Hours",
-      "recommended_project": "Replicate your Medallion SQL Data Warehouse into a free Snowflake 30-day trial instance using SnowSQL.",
-      "learning_resources": [
-        "Snowflake Hands-on Essentials Badge (Free)",
-        "Coursera Snowflake for Data Engineers"
-      ],
-      "gemini_prompt": "Act as a senior data analytics coach. Teach me Snowflake specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
-      "youtube_query": "Snowflake for Data Analyst full course tutorial freeCodeCamp"
-    },
-    {
       "skill_name": "Power Automate",
-      "frequency": 9,
+      "frequency": 10,
       "category": "Workflow Automation",
       "demand": "High in Enterprise Operations",
       "gcc_countries": [
