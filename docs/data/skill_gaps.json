@@ -2,7 +2,7 @@
   "skill_gaps": [
     {
       "skill_name": "Statistics",
-      "frequency": 53,
+      "frequency": 54,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -19,6 +19,27 @@
       ],
       "gemini_prompt": "Act as a senior data analytics coach. Teach me Statistics specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
       "youtube_query": "Statistics tutorial for data analyst full course"
+    },
+    {
+      "skill_name": "Azure",
+      "frequency": 50,
+      "category": "Cloud Infrastructure",
+      "demand": "Very High in India & Middle East",
+      "gcc_countries": [
+        "Dubai (UAE)",
+        "Saudi Arabia (Riyadh)"
+      ],
+      "is_gcc_priority": true,
+      "is_uae_dubai": true,
+      "is_completed": false,
+      "why_it_matters": "Native ecosystem for Power BI, SQL Server, and Synapse Analytics.",
+      "estimated_hours": "20 Hours",
+      "recommended_project": "Connect Power BI Desktop to Azure SQL Database with scheduled automated refresh.",
+      "learning_resources": [
+        "Microsoft Learn DP-900 (Azure Data Fundamentals)"
+      ],
+      "gemini_prompt": "Act as a senior data analytics coach. Teach me Azure specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
+      "youtube_query": "Azure Data Fundamentals DP-900 full course"
     },
     {
       "skill_name": "Looker",
@@ -41,29 +62,8 @@
       "youtube_query": "Looker tutorial for data analyst full course"
     },
     {
-      "skill_name": "Azure",
-      "frequency": 49,
-      "category": "Cloud Infrastructure",
-      "demand": "Very High in India & Middle East",
-      "gcc_countries": [
-        "Dubai (UAE)",
-        "Saudi Arabia (Riyadh)"
-      ],
-      "is_gcc_priority": true,
-      "is_uae_dubai": true,
-      "is_completed": false,
-      "why_it_matters": "Native ecosystem for Power BI, SQL Server, and Synapse Analytics.",
-      "estimated_hours": "20 Hours",
-      "recommended_project": "Connect Power BI Desktop to Azure SQL Database with scheduled automated refresh.",
-      "learning_resources": [
-        "Microsoft Learn DP-900 (Azure Data Fundamentals)"
-      ],
-      "gemini_prompt": "Act as a senior data analytics coach. Teach me Azure specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
-      "youtube_query": "Azure Data Fundamentals DP-900 full course"
-    },
-    {
       "skill_name": "Sap",
-      "frequency": 47,
+      "frequency": 50,
       "category": "Analytical & Business Tools",
       "demand": "Moderate",
       "gcc_countries": [
@@ -124,7 +124,7 @@
     },
     {
       "skill_name": "Snowflake",
-      "frequency": 14,
+      "frequency": 15,
       "category": "Cloud Data Warehousing",
       "demand": "Very High",
       "gcc_countries": [
@@ -186,7 +186,7 @@
     },
     {
       "skill_name": "Power Automate",
-      "frequency": 11,
+      "frequency": 12,
       "category": "Workflow Automation",
       "demand": "High in Enterprise Operations",
       "gcc_countries": [
