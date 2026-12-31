@@ -22,7 +22,7 @@
     },
     {
       "skill_name": "Azure",
-      "frequency": 50,
+      "frequency": 51,
       "category": "Cloud Infrastructure",
       "demand": "Very High in India & Middle East",
       "gcc_countries": [
@@ -40,6 +40,26 @@
       ],
       "gemini_prompt": "Act as a senior data analytics coach. Teach me Azure specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
       "youtube_query": "Azure Data Fundamentals DP-900 full course"
+    },
+    {
+      "skill_name": "Sap",
+      "frequency": 51,
+      "category": "Analytical & Business Tools",
+      "demand": "Moderate",
+      "gcc_countries": [
+        "Dubai (UAE)"
+      ],
+      "is_gcc_priority": true,
+      "is_uae_dubai": true,
+      "is_completed": false,
+      "why_it_matters": "Requested in current job market postings to complement core SQL/Excel stack.",
+      "estimated_hours": "10 Hours",
+      "recommended_project": "Implement a focused mini-case study demonstrating application in pricing or reporting.",
+      "learning_resources": [
+        "Online documentation & official quickstart guides"
+      ],
+      "gemini_prompt": "Act as a senior data analytics coach. Teach me Sap specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
+      "youtube_query": "Sap tutorial for data analyst full course"
     },
     {
       "skill_name": "Looker",
@@ -60,26 +80,6 @@
       ],
       "gemini_prompt": "Act as a senior data analytics coach. Teach me Looker specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
       "youtube_query": "Looker tutorial for data analyst full course"
-    },
-    {
-      "skill_name": "Sap",
-      "frequency": 50,
-      "category": "Analytical & Business Tools",
-      "demand": "Moderate",
-      "gcc_countries": [
-        "Dubai (UAE)"
-      ],
-      "is_gcc_priority": true,
-      "is_uae_dubai": true,
-      "is_completed": false,
-      "why_it_matters": "Requested in current job market postings to complement core SQL/Excel stack.",
-      "estimated_hours": "10 Hours",
-      "recommended_project": "Implement a focused mini-case study demonstrating application in pricing or reporting.",
-      "learning_resources": [
-        "Online documentation & official quickstart guides"
-      ],
-      "gemini_prompt": "Act as a senior data analytics coach. Teach me Sap specifically for a Junior to Mid Business & Data Analyst. Provide: 1) Core fundamentals and how it fits with SQL/Excel/Power BI, 2) The top 5 business/pricing use cases asked in job interviews, 3) Step-by-step practical implementation code/templates, and 4) A resume-ready weekend project I can build to showcase mastery.",
-      "youtube_query": "Sap tutorial for data analyst full course"
     },
     {
       "skill_name": "Aws",
