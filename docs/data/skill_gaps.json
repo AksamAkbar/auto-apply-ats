@@ -22,7 +22,7 @@
     },
     {
       "skill_name": "Azure",
-      "frequency": 51,
+      "frequency": 52,
       "category": "Cloud Infrastructure",
       "demand": "Very High in India & Middle East",
       "gcc_countries": [
@@ -83,7 +83,7 @@
     },
     {
       "skill_name": "Aws",
-      "frequency": 22,
+      "frequency": 23,
       "category": "Cloud Infrastructure",
       "demand": "High",
       "gcc_countries": [
@@ -124,7 +124,7 @@
     },
     {
       "skill_name": "Snowflake",
-      "frequency": 15,
+      "frequency": 16,
       "category": "Cloud Data Warehousing",
       "demand": "Very High",
       "gcc_countries": [
